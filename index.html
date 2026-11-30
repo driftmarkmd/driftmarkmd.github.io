@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Driftmark · Websites for auto repair shops and detailers</title>
-<meta name="description" content="Driftmark builds fast, mobile-first websites for auto repair shops and detailers in Indian Head, Waldorf and La Plata, Maryland. $349 to launch, free mockup first.">
-<meta property="og:title" content="Driftmark · Websites for local auto shops">
-<meta property="og:description" content="Mobile-first websites for auto repair shops and detailers in Southern Maryland. See live example sites.">
+<title>Driftmark · Websites for local businesses in the DMV</title>
+<meta name="description" content="Driftmark builds fast, mobile-first websites for local businesses across DC, Maryland and Virginia. Based in Southern Maryland. $349 to launch, free mockup first.">
+<meta property="og:title" content="Driftmark · Websites for local businesses in the DMV">
+<meta property="og:description" content="Mobile-first websites for local businesses across the DMV. See live example sites.">
 <meta property="og:image" content="img/repair-desk.jpg">
 <meta name="theme-color" content="#111113">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111113'/%3E%3Cpath d='M7 5h9.5a11 11 0 010 22H7z' fill='%237c5cff'/%3E%3Cpath d='M7 21c5 0 6-10 12-10M7 26c7 0 8-10 15-10' fill='none' stroke='%23111113' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -70,6 +70,11 @@ header nav a:hover{text-decoration:underline;text-decoration-color:var(--purple)
 .lead{font-size:clamp(19px,1.8vw,22px);line-height:1.5;margin:20px 0 26px;max-width:36ch}
 .terms{list-style:none;margin:24px 0 0;padding:0;font:500 15.5px/1.4 var(--sans);color:var(--soft);display:grid;gap:6px}
 .terms b{color:var(--ink)}
+.terms .fo{color:var(--ink);border-left:3px solid var(--purple);padding-left:12px;margin-top:6px}
+.spots{display:inline-flex;gap:4px;vertical-align:-2px;margin-right:8px}
+.spots i{width:14px;height:14px;border:2px solid var(--purple);display:block}
+.spots i.open{background:var(--purple)}
+.plan .value{color:var(--ink);margin-top:8px}
 .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
 .pair figure{margin:0}
 .pair figure:last-child{margin-top:44px}
@@ -196,6 +201,11 @@ footer nav{display:flex;gap:20px}
 @media(max-width:860px){
   header nav{display:none}
   .hero .btns .btn{flex:1 1 100%}
+  .hero .wrap{gap:0}
+  .hero .wrap>div:first-child{display:contents}
+  .hero .where{order:1}.hero h1{order:2}.hero .pair{order:3;margin:22px 0 4px}.hero .lead{order:4}.hero .btns{order:5}.hero .terms{order:6}
+  .hero .pair figure:last-child{margin-top:0}
+  .hero .pair img{aspect-ratio:600/640}
   .split,.viewer,.plans,.contact .wrap,.row{grid-template-columns:minmax(0,1fr)}
   .screen{order:-1}
   .rowlist .in{grid-column:1;grid-row:auto}
@@ -223,10 +233,10 @@ footer nav{display:flex;gap:20px}
   <div class="wrap">
     <div>
       <p class="where" data-c="area"></p>
-      <h1>Websites for auto shops and detailers in Southern Maryland.</h1>
-      <p class="lead">I'm <span data-c="name"></span>. I live in Indian Head and I build simple, fast websites that get local shops more calls. You see yours before you pay anything.</p>
+      <h1>Websites for local businesses in the DMV.</h1>
+      <p class="lead">I'm Trushaun. I live in Indian Head, Maryland, and I build simple, fast websites that get local businesses more calls. You see yours before you pay anything.</p>
       <div class="btns"><a class="btn primary" href="#contact">Get a free mockup</a><a class="btn ghost" href="#work">See example sites</a></div>
-      <ul class="terms"><li><b>$349 flat</b> to build and launch. No contract.</li><li><b>Free mockup first.</b> Pay only if you like it.</li><li><b>You deal with me,</b> not a call center.</li></ul>
+      <ul class="terms"><li><b>$349 flat</b> to build and launch. No contract.</li><li><b>Free mockup first.</b> Pay only if you like it.</li><li><b>Local.</b> Based in Southern Maryland. I meet in person nearby and work by call and text across DC, Maryland and Virginia.</li><li class="fo" id="foHero" hidden></li></ul>
     </div>
     <div class="pair">
       <figure><a href="#work"><img src="img/repair-phone.jpg" alt="Phone view of the Hilltop Auto Repair example site" width="600" height="1298"></a><figcaption><b>Auto repair example</b>Phone and hours on top, prices listed.</figcaption></figure>
@@ -238,10 +248,10 @@ footer nav{display:flex;gap:20px}
 <section class="band wash" id="work">
   <div class="wrap">
     <h2>Two example sites you can try</h2>
-    <p class="sub">These are working websites for two made-up shops. Scroll them and tap the buttons. Yours gets built the same way, with your name, photos, prices and reviews.</p>
+    <p class="sub">These are working websites for two made-up shops, an auto repair shop and a mobile detailer. Scroll them and tap the buttons. Yours gets built the same way, with your name, photos, prices and reviews.</p>
     <div class="tabs" role="tablist" aria-label="Example sites" id="tabs"></div>
     <div id="panel" role="tabpanel"></div>
-    <p class="note">Run a body shop, tire shop or towing company? Same idea. <a href="#contact">Ask me</a>.</p>
+    <p class="note">Not an auto shop? Same idea for salons, barbers, contractors, restaurants, landscapers and other local businesses. <a href="#contact">Ask me</a>.</p>
     <noscript><p class="note">Open the examples: <a href="https://driftmarkmd.com/driftmark-demo/#repair">auto repair</a> · <a href="https://driftmarkmd.com/driftmark-demo/#detailing">detailing</a></p></noscript>
   </div>
 </section>
@@ -258,7 +268,7 @@ footer nav{display:flex;gap:20px}
     <h2>What it costs</h2>
     <p class="sub">Two things, and you only need the first. Shop Launch gets your site built and online for one payment. Shop Care is optional monthly upkeep after that.</p>
     <div class="plans" id="plans"></div>
-    <p class="note"><b>Launch only?</b> That works. You pay $349 once ($249 if you are one of the first 5 shops) plus about $12 a year for your domain, and the site stays online. <b>Rather not deal with the domain?</b> I register and renew it for you, in your name, for a flat $25 a year. It is free while you are on Shop Care. <b>Want Shop Care later?</b> Add it or drop it any month.</p>
+    <p class="note"><b>Launch only?</b> That works. You pay $349 once<span class="fo-only"> ($249 if you are one of the first 5 businesses)</span> plus about $12 a year for your domain, and the site stays online. <b>After day 30 without Shop Care?</b> Nothing changes and nothing is switched off. If you need an update later, text me and I quote it before I touch anything. <b>Rather not deal with the domain?</b> I register and renew it for you, in your name, for a flat $25 a year. It is free while you are on Shop Care. <b>Want Shop Care later?</b> Add it or drop it any month.</p>
   </div>
 </section>
 
@@ -272,9 +282,9 @@ footer nav{display:flex;gap:20px}
 <section class="band wash about" id="about">
   <div class="wrap">
     <h2>Who you're working with</h2>
-    <blockquote>“I'm <span data-c="name"></span>. I live in Indian Head and build websites for the shops in our area. You work with me from the first mockup through launch, and I'm the one who answers when you call or text.”</blockquote>
+    <blockquote>“I'm <span data-c="name"></span>. I live in Indian Head and build websites for local businesses across the DMV. You work with me from the first mockup through launch, and I'm the one who answers when you call or text.”</blockquote>
     <p class="sig"><b data-c="name"></b>, Driftmark · <span data-c="town"></span></p>
-    <div class="vals"><div><b>No fake reviews, no ranking promises</b><span>Your real Google reviews only. Nobody can honestly guarantee the top spot.</span></div><div><b>Built for phones first</b><span>Most people find a shop on their phone, so that is where every site gets designed.</span></div><div><b>Yours to keep</b><span>Your domain, photos and content stay in your name.</span></div></div>
+    <div class="vals"><div><b>No fake reviews, no ranking promises</b><span>Your real Google reviews only. Nobody can honestly guarantee the top spot.</span></div><div><b>Built for phones first</b><span>Most people find a local business on their phone, so that is where every site gets designed.</span></div><div><b>Yours to keep</b><span>Your domain, photos and content stay in your name.</span></div></div>
   </div>
 </section>
 
@@ -288,15 +298,15 @@ footer nav{display:flex;gap:20px}
 <section class="band contact" id="contact">
   <div class="wrap">
     <div>
-      <h2>See your shop's site before you spend a dollar</h2>
-      <p class="sub">Send me your shop's name. I build a sample site around your services and text you a link to look at on your phone. No cost, no obligation.</p>
+      <h2>See your site before you spend a dollar</h2>
+      <p class="sub">Send me your business name. I build a sample site around your services and text you a link to look at on your phone. No cost, no obligation.</p>
       <div class="ways" id="ways"></div>
     </div>
     <form id="form" novalidate>
       <h3>Request your free mockup</h3>
       <p class="small">Sending opens a text message with your details filled in.</p>
-      <div class="row"><label>Your name<input name="n" autocomplete="name"></label><label>Shop name<input name="s"></label></div>
-      <div class="row"><label>Type of shop<select name="t"><option>Auto repair</option><option>Detailing</option><option>Body shop</option><option>Tires</option><option>Something else</option></select></label><label>Town<input name="w" placeholder="Waldorf"></label></div>
+      <div class="row"><label>Your name<input name="n" autocomplete="name"></label><label>Business name<input name="s"></label></div>
+      <div class="row"><label>Type of business<select name="t"><option>Auto repair</option><option>Detailing</option><option>Salon or barber</option><option>Contractor or home services</option><option>Restaurant or food</option><option>Something else</option></select></label><label>Town<input name="w" placeholder="Waldorf"></label></div>
       <label>Anything else I should know?<textarea name="m" placeholder="We have a Facebook page but no website."></textarea></label>
       <button class="btn primary" type="submit">Request my mockup</button>
     </form>
@@ -324,7 +334,7 @@ footer nav{display:flex;gap:20px}
    ===================================================================== */
 const CONTACT={
   name:'Trushaun',town:'Based in Indian Head, MD',
-  area:'Indian Head · Waldorf · La Plata',
+  area:'Serving the DMV · Based in Southern Maryland',
   phone:'(854) 855-2155',tel:'+18548552155',
   email:'driftmarkmd@gmail.com',
   hours:'The fastest way to reach me'
@@ -360,17 +370,22 @@ const SERVICES=[
   {icon:'star',name:'Review requests',text:'A simple way to ask every customer for a Google review. No incentives, no fake reviews.',inc:'Shop Care'}
 ];
 
+/* FOUNDING OFFER. When a shop signs, lower `left` by one (5, 4, 3 ...).
+   At 0 the offer disappears from the whole page by itself. */
+const FOUNDING={total:5,left:5,price:'$249'};
+
 const PLANS=[
   {name:'Shop Launch',price:'$349',per:'one time',featured:true,tag:'Start here',
-   text:'I build your shop\'s website and put it online.',
-   who:'For a shop with no website, or one that is out of date.',
+   text:'I build your business a website and put it online.',
+   who:'For a business with no website, or one that is out of date.',
    items:['One mobile-first website with your services, prices, hours, photos and reviews','Tap-to-call button and a quote form that sends requests to your phone','Service area and map','Google Business Profile tune-up: hours, services, photos and your website link','Set up on your own domain name','Hosting included. No monthly fee to keep the site online','Fixes and small changes for 30 days after launch'],
    not:['Your domain name (about $12 a year if you buy it yourself, or $25 a year if I handle it for you). Registered in your name either way','Changes after the first 30 days (that is what Shop Care is for)','Paid ads, logo design or photo shoots','Any promise about Google rankings'],
-   offer:'Founding offer: the first 5 shops pay $249 instead of $349. In return I ask for your OK to show your site as an example and a short quote about working with me for this site.',
+   offer:true,
    cta:'Request my free mockup'},
   {name:'Shop Care',price:'$79',per:'per month, optional',
    text:'I keep the site and your Google profile up to date so you never have to touch them.',
-   who:'For a shop that already has its Driftmark site and wants it kept current.',
+   who:'For a business that already has its Driftmark site and wants it kept current.',
+   value:'That is about $2.60 a day. A wrong holiday hour or an old price on Google can cost you a customer. I keep those right, so the site is one thing you never have to think about.',
    items:['Changes whenever you text me: prices, hours, holiday closures, photos, services','Google Business Profile kept current','A simple way to ask every real customer for a Google review','One-page report each month: what changed, quote requests and new reviews','Domain handling included (normally $25 a year)'],
    not:['A full redesign or a second website','Paid ads','Any promise about Google rankings'],
    fine:'Month to month. Cancel any time and your site stays online and stays yours.',
@@ -378,18 +393,19 @@ const PLANS=[
 ];
 
 const STEPS=[
-  ['Ask for a mockup.','Tell me your shop name. I build a sample site around your services, free.'],
+  ['Ask for a mockup.','Tell me your business name. I build a sample site around your services, free.'],
   ['Send me your details.','Photos, prices, hours and where quote requests should go. I give you a short checklist.'],
   ['Look it over, then launch.','You approve the final site. It goes live, I update your Google profile, and requests start reaching your phone.'],
   ['Keep it current.','If you want Shop Care, I handle updates, review requests and a one-page monthly report.']
 ];
 
 const FAQS=[
-  ['What does it cost?','Shop Launch is a flat $349, paid once. The first 5 shops pay $249 in exchange for permission to show their site as an example and a short quote for this site. It covers building the site, putting it online and 30 days of fixes. Shop Care is optional at $79 a month for ongoing changes, Google profile upkeep, review requests and a monthly report. Your domain name costs about $12 a year and is registered in your name. You can buy it yourself, or I handle it for a flat $25 a year. That fee is waived while you are on Shop Care.'],
+  ['What does it cost?','Shop Launch is a flat $349, paid once. '+(FOUNDING.left>0?'The first '+FOUNDING.total+' businesses pay '+FOUNDING.price+' in exchange for permission to show their site as an example and a short quote for this site ('+FOUNDING.left+' of '+FOUNDING.total+' spots left). ':'')+'It covers building the site, putting it online and 30 days of fixes. Shop Care is optional at $79 a month for ongoing changes, Google profile upkeep, review requests and a monthly report. Your domain name costs about $12 a year and is registered in your name. You can buy it yourself, or I handle it for a flat $25 a year. That fee is waived while you are on Shop Care.'],
   ['Do I have to sign up for Shop Care?','No. Shop Launch stands on its own and your site stays online with no monthly fee. Shop Care is there if you want me to keep it updated. It is month to month and you can cancel any time.'],
+  ['What happens after the first 30 days if I skip Shop Care?','Your site stays online exactly as it is, with no monthly fee. If you need a change later, text me and I give you a price before doing anything. You can also start Shop Care in any month.'],
   ['Do I pay before I see anything?','No. You receive a free mockup of your site first. You pay only if you decide to move forward.'],
-  ['Will this put my shop at the top of Google?','No one can honestly guarantee rankings. Your site and Google Business Profile are set up correctly, so customers searching for a shop like yours can find you and get in touch.'],
-  ['What do you need from me?','A logo or shop photo, 5 to 10 photos of your work, your services with prices (or "call for quote"), your hours and service area, and where quote requests should be sent.'],
+  ['Will this put my business at the top of Google?','No one can honestly guarantee rankings. Your site and Google Business Profile are set up correctly, so customers searching for a business like yours can find you and get in touch.'],
+  ['What do you need from me?','A logo or a photo of your business, 5 to 10 photos of your work, your services with prices (or "call for quote"), your hours and service area, and where quote requests should be sent.'],
   ['Who owns the website?','You do. Your domain is registered in your name, and your photos and content remain yours.'],
   ['I already have a Facebook page. Why add a website?','Keep the Facebook page. A website appears when customers search Google, reaches people who do not use Facebook, and puts your prices, hours and quote form in one place.']
 ];
@@ -419,8 +435,13 @@ $('#ways').innerHTML=[
 /* services */
 $('#svc').innerHTML=SERVICES.map(s=>`<article class="s${s.status==='soon'?' soon':''}"><span class="ic">${svg(ICONS[s.icon]||ICONS.spark)}</span><h3>${esc(s.name)}</h3><p>${esc(s.text)}</p><span class="in">${s.status==='soon'?'Coming soon':'Included in '+esc(s.inc)}</span></article>`).join('');
 
+/* founding offer counter */
+const foHTML=`<span class="spots" aria-hidden="true">${Array.from({length:FOUNDING.total},(_,i)=>`<i class="${i<FOUNDING.total-FOUNDING.left?'':'open'}"></i>`).join('')}</span><b>${FOUNDING.left} of ${FOUNDING.total} founding spots left.</b>`;
+if(FOUNDING.left>0){const h=$('#foHero');h.hidden=false;h.innerHTML=foHTML+` ${FOUNDING.price} instead of $349 for the first ${FOUNDING.total} businesses.`}
+else document.querySelectorAll('.fo-only').forEach(e=>e.remove());
+
 /* plans */
-$('#plans').innerHTML=PLANS.map(p=>`<article class="plan${p.featured?' feat':''}">${p.tag?`<span class="tag">${esc(p.tag)}</span>`:''}<h3>${esc(p.name)}</h3><div class="amt"><b>${esc(p.price)}</b>${esc(p.per)}</div>${p.offer?`<p class="fineprint offer">${esc(p.offer)}</p>`:''}<p>${esc(p.text)}</p><p class="who">${esc(p.who)}</p><h4>What you get</h4><ul>${p.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul><h4>Not included</h4><ul class="not">${p.not.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>${p.fine?`<p class="fineprint">${esc(p.fine)}</p>`:''}<a class="btn ${p.featured?'primary':'ghost'}" href="#contact">${esc(p.cta)}</a></article>`).join('');
+$('#plans').innerHTML=PLANS.map(p=>`<article class="plan${p.featured?' feat':''}">${p.tag?`<span class="tag">${esc(p.tag)}</span>`:''}<h3>${esc(p.name)}</h3><div class="amt"><b>${esc(p.price)}</b>${esc(p.per)}</div>${p.offer&&FOUNDING.left>0?`<p class="fineprint offer">${foHTML} The first ${FOUNDING.total} businesses pay ${FOUNDING.price} instead of ${esc(p.price)}. In return I ask for your OK to show your site as an example and a short quote about working with me for this site.</p>`:''}<p>${esc(p.text)}</p><p class="who">${esc(p.who)}</p>${p.value?`<p class="value">${esc(p.value)}</p>`:''}<h4>What you get</h4><ul>${p.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul><h4>Not included</h4><ul class="not">${p.not.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>${p.fine?`<p class="fineprint">${esc(p.fine)}</p>`:''}<a class="btn ${p.featured?'primary':'ghost'}" href="#contact">${esc(p.cta)}</a></article>`).join('');
 
 /* steps + faq */
 $('#steps').innerHTML=STEPS.map(([h,p])=>`<li><b>${esc(h)}</b> ${esc(p)}</li>`).join('');
@@ -447,7 +468,7 @@ function select(w){
   panel.innerHTML=`<div class="viewer">
     <div class="info"><span class="kind">${esc(w.kind)} · example</span><h3>${esc(w.name)}</h3><p>${esc(w.blurb)}</p>
       <ul>${w.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>
-      <div class="btns"><a class="btn primary" href="${esc(w.url)}" target="_blank" rel="noopener">Open full site</a><a class="btn ghost" href="#contact">Request one for my shop</a></div>
+      <div class="btns"><a class="btn primary" href="${esc(w.url)}" target="_blank" rel="noopener">Open full site</a><a class="btn ghost" href="#contact">Request one for my business</a></div>
       <p class="disc">Sample business, photos and reviews, shown for demonstration. Designed and built by Driftmark.</p></div>
     <div class="screen">
       <div class="devs"><div class="seg" role="group" aria-label="Preview size">
@@ -490,7 +511,7 @@ select(WORK[0]);
 /* form: opens a text to Trushaun with the details filled in */
 $('#form').addEventListener('submit',e=>{
   e.preventDefault();const d=new FormData(e.target);
-  const body=`Hi ${CONTACT.name}, I'd like a free website mockup.\nName: ${d.get('n')||'-'}\nShop: ${d.get('s')||'-'} (${d.get('t')})\nTown: ${d.get('w')||'-'}\n${d.get('m')||''}`.trim();
+  const body=`Hi ${CONTACT.name}, I'd like a free website mockup.\nName: ${d.get('n')||'-'}\nBusiness: ${d.get('s')||'-'} (${d.get('t')})\nTown: ${d.get('w')||'-'}\n${d.get('m')||''}`.trim();
   location.href=`${smsLink}${/iPhone|iPad|Mac/.test(navigator.userAgent)?'&':'?'}body=${encodeURIComponent(body)}`;
 });
 
