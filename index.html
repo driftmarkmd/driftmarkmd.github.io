@@ -133,6 +133,7 @@ header nav a:hover{text-decoration:underline;text-decoration-color:var(--purple)
 .plan ul{margin:6px 0 0;padding:0 0 0 20px}
 .plan ul.not{color:var(--soft);list-style:'–  '}
 .plan .fineprint{font:500 15px/1.45 var(--sans);color:var(--ink);margin-top:16px;border-left:3px solid var(--purple);padding-left:12px}
+.plan .fineprint.offer{margin:0 0 14px;max-width:40ch}
 .plan .btn{margin-top:22px}
 .plan li{padding:2px 0}
 
@@ -257,7 +258,7 @@ footer nav{display:flex;gap:20px}
     <h2>What it costs</h2>
     <p class="sub">Two things, and you only need the first. Shop Launch gets your site built and online for one payment. Shop Care is optional monthly upkeep after that.</p>
     <div class="plans" id="plans"></div>
-    <p class="note"><b>Launch only?</b> That works. You pay $349 once plus about $12 a year for your domain, and the site stays online. <b>Rather not deal with the domain?</b> I register and renew it for you, in your name, for a flat $25 a year. It is free while you are on Shop Care. <b>Want Shop Care later?</b> Add it or drop it any month.</p>
+    <p class="note"><b>Launch only?</b> That works. You pay $349 once ($249 if you are one of the first 5 shops) plus about $12 a year for your domain, and the site stays online. <b>Rather not deal with the domain?</b> I register and renew it for you, in your name, for a flat $25 a year. It is free while you are on Shop Care. <b>Want Shop Care later?</b> Add it or drop it any month.</p>
   </div>
 </section>
 
@@ -365,6 +366,7 @@ const PLANS=[
    who:'For a shop with no website, or one that is out of date.',
    items:['One mobile-first website with your services, prices, hours, photos and reviews','Tap-to-call button and a quote form that sends requests to your phone','Service area and map','Google Business Profile tune-up: hours, services, photos and your website link','Set up on your own domain name','Hosting included. No monthly fee to keep the site online','Fixes and small changes for 30 days after launch'],
    not:['Your domain name (about $12 a year if you buy it yourself, or $25 a year if I handle it for you). Registered in your name either way','Changes after the first 30 days (that is what Shop Care is for)','Paid ads, logo design or photo shoots','Any promise about Google rankings'],
+   offer:'Founding offer: the first 5 shops pay $249 instead of $349. In return I ask for an honest Google review and your OK to show your site as an example.',
    cta:'Request my free mockup'},
   {name:'Shop Care',price:'$79',per:'per month, optional',
    text:'I keep the site and your Google profile up to date so you never have to touch them.',
@@ -383,7 +385,7 @@ const STEPS=[
 ];
 
 const FAQS=[
-  ['What does it cost?','Shop Launch is a flat $349, paid once. It covers building the site, putting it online and 30 days of fixes. Shop Care is optional at $79 a month for ongoing changes, Google profile upkeep, review requests and a monthly report. Your domain name costs about $12 a year and is registered in your name. You can buy it yourself, or I handle it for a flat $25 a year. That fee is waived while you are on Shop Care.'],
+  ['What does it cost?','Shop Launch is a flat $349, paid once. The first 5 shops pay $249 in exchange for an honest Google review and permission to show their site as an example. It covers building the site, putting it online and 30 days of fixes. Shop Care is optional at $79 a month for ongoing changes, Google profile upkeep, review requests and a monthly report. Your domain name costs about $12 a year and is registered in your name. You can buy it yourself, or I handle it for a flat $25 a year. That fee is waived while you are on Shop Care.'],
   ['Do I have to sign up for Shop Care?','No. Shop Launch stands on its own and your site stays online with no monthly fee. Shop Care is there if you want me to keep it updated. It is month to month and you can cancel any time.'],
   ['Do I pay before I see anything?','No. You receive a free mockup of your site first. You pay only if you decide to move forward.'],
   ['Will this put my shop at the top of Google?','No one can honestly guarantee rankings. Your site and Google Business Profile are set up correctly, so customers searching for a shop like yours can find you and get in touch.'],
@@ -418,7 +420,7 @@ $('#ways').innerHTML=[
 $('#svc').innerHTML=SERVICES.map(s=>`<article class="s${s.status==='soon'?' soon':''}"><span class="ic">${svg(ICONS[s.icon]||ICONS.spark)}</span><h3>${esc(s.name)}</h3><p>${esc(s.text)}</p><span class="in">${s.status==='soon'?'Coming soon':'Included in '+esc(s.inc)}</span></article>`).join('');
 
 /* plans */
-$('#plans').innerHTML=PLANS.map(p=>`<article class="plan${p.featured?' feat':''}">${p.tag?`<span class="tag">${esc(p.tag)}</span>`:''}<h3>${esc(p.name)}</h3><div class="amt"><b>${esc(p.price)}</b>${esc(p.per)}</div><p>${esc(p.text)}</p><p class="who">${esc(p.who)}</p><h4>What you get</h4><ul>${p.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul><h4>Not included</h4><ul class="not">${p.not.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>${p.fine?`<p class="fineprint">${esc(p.fine)}</p>`:''}<a class="btn ${p.featured?'primary':'ghost'}" href="#contact">${esc(p.cta)}</a></article>`).join('');
+$('#plans').innerHTML=PLANS.map(p=>`<article class="plan${p.featured?' feat':''}">${p.tag?`<span class="tag">${esc(p.tag)}</span>`:''}<h3>${esc(p.name)}</h3><div class="amt"><b>${esc(p.price)}</b>${esc(p.per)}</div>${p.offer?`<p class="fineprint offer">${esc(p.offer)}</p>`:''}<p>${esc(p.text)}</p><p class="who">${esc(p.who)}</p><h4>What you get</h4><ul>${p.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul><h4>Not included</h4><ul class="not">${p.not.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>${p.fine?`<p class="fineprint">${esc(p.fine)}</p>`:''}<a class="btn ${p.featured?'primary':'ghost'}" href="#contact">${esc(p.cta)}</a></article>`).join('');
 
 /* steps + faq */
 $('#steps').innerHTML=STEPS.map(([h,p])=>`<li><b>${esc(h)}</b> ${esc(p)}</li>`).join('');
