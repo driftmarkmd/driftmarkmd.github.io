@@ -3,18 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Driftmark · Websites for local businesses in the DMV</title>
-<meta name="description" content="Driftmark builds fast, mobile-first websites for local businesses across DC, Maryland and Virginia. Based in Southern Maryland. $349 to launch, free mockup first.">
-<meta property="og:title" content="Driftmark · Websites for local businesses in the DMV">
-<meta property="og:description" content="Mobile-first websites for local businesses across the DMV. See live example sites.">
+<title>Driftmark · Websites for small businesses in the DMV</title>
+<meta name="description" content="Driftmark builds fast, detailed, mobile-first websites for small businesses across DC, Maryland and Virginia. Based in Southern Maryland. $349 to launch, free mockup first.">
+<meta property="og:title" content="Driftmark · Websites for small businesses in the DMV">
+<meta property="og:description" content="Websites your customers can actually use, for small businesses across the DMV. Try four live example sites.">
 <meta property="og:image" content="https://driftmarkmd.com/img/repair-desk.jpg">
-<meta name="theme-color" content="#111113">
+<meta property="og:url" content="https://driftmarkmd.com/">
+<meta name="theme-color" content="#0d0d10">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   "name": "Driftmark",
-  "description": "Mobile-first websites for local businesses across DC, Maryland and Virginia.",
+  "description": "Mobile-first websites for small businesses across DC, Maryland and Virginia.",
   "url": "https://driftmarkmd.com/",
   "logo": "https://driftmarkmd.com/logo/driftmark-icon.svg",
   "image": "https://driftmarkmd.com/img/repair-desk.jpg",
@@ -28,311 +29,712 @@
   ]
 }
 </script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111113'/%3E%3Cpath d='M7 5h9.5a11 11 0 010 22H7z' fill='%237c5cff'/%3E%3Cpath d='M7 21c5 0 6-10 12-10M7 26c7 0 8-10 15-10' fill='none' stroke='%23111113' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d0d10'/%3E%3Cpath d='M7 5h9.5a11 11 0 010 22H7z' fill='%237c5cff'/%3E%3Cpath d='M7 21c5 0 6-10 12-10M7 26c7 0 8-10 15-10' fill='none' stroke='%230d0d10' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/bricolage-grotesque-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/libre-franklin-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
 <style>
-/* Driftmark hub.
-   Reads like one local person's business, not a software product: dark charcoal page, off-white type,
-   the Driftmark purple used flat and sparingly, phone number in the header, first-person copy.
-   Libre Franklin for headings and labels, Source Serif for reading text. No glows, gradients,
-   icon grids or scroll effects. Everything listed on the page comes from the DATA block in the script. */
+/* Driftmark hub, Nov 30 2026 rebuild.
+   Direction: night studio, drift lines. Charcoal and bone, the Driftmark purple used flat, the two
+   drift lines from the logo as the running motif. Bricolage Grotesque (narrow, heavy) for display,
+   Libre Franklin for text, Source Serif italic for Trushaun's own words.
+   Signature: the site planner (#plan). Type a business name, pick a type, get a sketch and a section plan.
+   All copy is in the HTML. Two settings live at the top of the script: CONTACT and FOUNDING_LEFT. */
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:200 800;font-stretch:75% 100%;font-display:swap;src:url(fonts/bricolage-grotesque-latin-wdth-normal.woff2) format("woff2")}
+@font-face{font-family:"Libre Franklin";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/libre-franklin-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/source-serif-4-latin-400-italic.woff2) format("woff2")}
+@property --prog{syntax:"<number>";inherits:true;initial-value:0}
 *{box-sizing:border-box;min-width:0}
-:root{color-scheme:dark;--bg:#111113;--ink:#f2f1ee;--soft:#a9a9a6;--line:#303033;--wash:#19191c;--purple:#a78bfa;--btn:#6a4be8;--btn-dk:#5a3bd6;--sans:"Libre Franklin",system-ui,sans-serif;--serif:"Source Serif 4",Georgia,serif}
-::selection{background:var(--purple);color:var(--bg)}
-input,select,textarea{caret-color:var(--purple);accent-color:var(--btn)}
-html{scroll-behavior:smooth;scroll-padding-top:16px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 var(--serif);overflow-x:clip}
-h1,h2,h3,p{margin:0}
-h1,h2,h3{font-family:var(--sans);text-wrap:balance}
-h1{font-weight:800;font-size:clamp(36px,9.6vw,68px);line-height:1.02;letter-spacing:-.025em}
-h2{font-weight:800;font-size:clamp(28px,4.2vw,42px);line-height:1.08;letter-spacing:-.02em}
-h3{font-weight:700;font-size:18px;line-height:1.3}
-:is(h1,h2) em{font-style:normal}
+:root{color-scheme:dark;--ink:#0d0d10;--coal:#15151a;--coal2:#1c1c23;--line:#2e2e37;--bone:#f1ede4;--paper:#e6e0d2;--soft:#aaa8a2;--mute:#57544c;--rule:#cfc8b8;--purple:#7c5cff;--lilac:#a78bfa;--btn:#6a4be8;--btn-dk:#5a3bd6;--deep:#4a2fcf;
+  --disp:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif;--sans:"Libre Franklin",system-ui,sans-serif;--serif:"Source Serif 4",Georgia,serif;--pad:max(5vw,20px);--navh:68px}
+::selection{background:var(--purple);color:#fff}
+html{background:#0d0d10;scroll-behavior:smooth;scroll-padding-top:calc(var(--navh) + 12px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--bone);font:400 17.5px/1.55 var(--sans);overflow-x:clip}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure,blockquote{margin:0}
+h1,h2,.disp{font-family:var(--disp);font-stretch:78%;font-weight:800;letter-spacing:-.022em;text-wrap:balance}
+h1{font-size:clamp(46px,12.6vw,112px);line-height:.92}
+h2{font-size:clamp(38px,6.4vw,76px);line-height:.95}
+h3{font:700 19px/1.3 var(--sans)}
 a{color:inherit}
-img{display:block;max-width:100%}
-button,input,select,textarea{font:inherit}
-.wrap{max-width:1100px;margin:0 auto}
-.band{padding:clamp(52px,7vw,92px) max(5vw,20px)}
-.band.wash{background:var(--wash)}
-.sub{margin-top:14px;color:var(--soft);max-width:48ch}
-.note{font:500 14.5px/1.5 var(--sans);color:var(--soft);margin-top:18px}
-.qa{margin:34px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px 32px;border-top:1px solid var(--line);padding-top:22px}
-.qa dt{font:700 15.5px/1.35 var(--sans)}
-.qa dd{margin:4px 0 0;font:500 15px/1.5 var(--sans);color:var(--soft)}
-.split{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:28px clamp(32px,6vw,88px);align-items:start}
-.tlink{font:700 16px var(--sans);text-decoration:underline;text-decoration-color:var(--purple);text-decoration-thickness:2px;text-underline-offset:4px}
-.tlink:hover{color:var(--purple)}
-:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
+img{display:block;max-width:100%;height:auto}
+button,input,select,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--lilac);outline-offset:3px}
+.light :focus-visible{outline-color:var(--deep)}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(64px,9vw,128px) var(--pad);position:relative}
+.coal{background:var(--coal)}
+.light{background:var(--bone);color:var(--ink);color-scheme:light}
+.sub{margin-top:18px;color:var(--soft);max-width:54ch;font-size:clamp(17px,1.5vw,19.5px)}
+.light .sub{color:var(--mute)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--bone);color:var(--ink);padding:12px 16px;z-index:99;font-weight:700}
+.skip:focus{left:8px}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 24px;border-radius:4px;font:700 17px var(--sans);text-decoration:none;border:2px solid transparent;cursor:pointer;white-space:nowrap}
-.btn.sm{min-height:44px;padding:0 16px;font-size:15.5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;font:700 16.5px var(--sans);text-decoration:none;border:2px solid transparent;cursor:pointer;white-space:nowrap;transition:transform .2s,background-color .2s,color .2s}
+.btn:active{transform:scale(.97)}
+.btn.sm{min-height:44px;padding:0 18px;font-size:15px}
 .btn.primary{background:var(--btn);color:#fff}
 .btn.primary:hover{background:var(--btn-dk)}
-.btn.ghost{border-color:var(--ink);background:transparent;color:var(--ink)}
-.btn.ghost:hover{background:var(--ink);color:var(--bg)}
+.btn.ghost{border-color:currentColor;background:transparent}
+.btn.ghost:hover{background:var(--bone);color:var(--ink);border-color:var(--bone)}
+.light .btn.ghost:hover{background:var(--ink);color:var(--bone);border-color:var(--ink)}
+.btn.bone{background:var(--bone);color:var(--ink)}
+.btn.bone:hover{background:#fff}
+.btn svg{width:18px;height:18px;flex:none}
 .btns{display:flex;flex-wrap:wrap;gap:10px}
+.tlink{font-weight:700;text-decoration:underline;text-decoration-color:var(--lilac);text-decoration-thickness:2px;text-underline-offset:4px}
+.light .tlink{text-decoration-color:var(--deep)}
 
-/* header */
-header{padding:0 max(5vw,20px);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;gap:14px 28px;min-height:72px}
-.logo{display:flex;align-items:center;gap:9px;text-decoration:none;margin-right:auto}
+/* reveal on scroll (only when JS is on) */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .rv.seen{opacity:1;transform:none}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:40;padding:0 var(--pad);background:rgba(13,13,16,.88);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav .wrap{display:flex;align-items:center;gap:10px 26px;height:var(--navh)}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;margin-right:auto;min-height:44px}
 .logo svg{width:30px;height:30px;flex:none}
 .wm{font:800 23px/1 var(--sans);letter-spacing:-.03em}
-header nav{display:flex;gap:22px;font:500 15.5px var(--sans)}
-header nav a{text-decoration:none}
-header nav a:hover{text-decoration:underline;text-decoration-color:var(--purple);text-decoration-thickness:2px;text-underline-offset:5px}
-.hcall{font:700 15px/1.25 var(--sans);text-decoration:none;text-align:right;white-space:nowrap}
-.hcall small{display:block;font-weight:500;font-size:12.5px;color:var(--soft)}
-.hcall span{font-size:18px}
+.nav nav{display:flex;gap:4px;font:500 15px var(--sans)}
+.nav nav a{text-decoration:none;padding:13px 10px;border-radius:8px;color:var(--soft);position:relative;transition:color .2s}
+.nav nav a:hover{color:var(--bone)}
+.nav nav a::after{content:"";position:absolute;left:10px;right:10px;bottom:6px;height:2px;background:var(--lilac);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s}
+.nav nav a[aria-current]{color:var(--bone)}
+.nav nav a[aria-current]::after{transform:none}
+.hcall{font:700 15px/1.2 var(--sans);text-decoration:none;white-space:nowrap;min-height:44px;display:flex;flex-direction:column;justify-content:center;text-align:right}
+.hcall small{font-weight:500;font-size:12px;color:var(--soft)}
+.burger{display:none;width:48px;height:48px;border:0;background:none;cursor:pointer;margin-right:-10px;position:relative}
+.burger i{position:absolute;left:12px;right:12px;height:2px;background:var(--bone);transition:transform .25s,opacity .2s}
+.burger i:nth-child(1){top:17px}.burger i:nth-child(2){top:23px}.burger i:nth-child(3){top:29px}
+.burger[aria-expanded=true] i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded=true] i:nth-child(2){opacity:0}
+.burger[aria-expanded=true] i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.menu{position:fixed;inset:var(--navh) 0 0;z-index:39;background:rgba(13,13,16,.96);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);padding:18px var(--pad) 32px;display:flex;flex-direction:column;overflow:auto;visibility:hidden;opacity:0;transform:translateY(-10px);transition:opacity .25s,transform .25s,visibility 0s .25s}
+.menu.open{visibility:visible;opacity:1;transform:none;transition:opacity .25s,transform .25s}
+.menu a.m{font:800 clamp(34px,10vw,48px)/1.05 var(--disp);font-stretch:78%;letter-spacing:-.02em;text-decoration:none;padding:11px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline}
+.menu a.m span{font:500 14px var(--sans);letter-spacing:0;color:var(--soft)}
+.menu .btns{margin-top:auto;padding-top:24px}
+.menu .btns .btn{flex:1 1 100%}
 
 /* hero */
-.hero{padding:clamp(32px,5vw,64px) max(5vw,20px) clamp(40px,6vw,72px)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:36px}
-.where{font:600 clamp(15.5px,1.5vw,17px)/1.4 var(--sans);color:var(--ink);margin-top:14px}
-.lead{font-size:clamp(19px,1.8vw,22px);line-height:1.5;margin:20px 0 26px;max-width:36ch}
-.terms{list-style:none;margin:24px 0 0;padding:0;font:500 15.5px/1.4 var(--sans);color:var(--soft);display:grid;gap:6px}
-.terms b{color:var(--ink)}
-.terms .fo{color:var(--ink);border:1px solid var(--line);background:var(--wash);border-radius:4px;padding:10px 12px;margin-top:8px}
+.hero{padding:clamp(28px,5vw,72px) var(--pad) 0;position:relative;overflow:clip}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);position:relative}
+.drift{position:absolute;inset:-6% -12% auto auto;width:min(1100px,130%);pointer-events:none;color:var(--purple);opacity:.5}
+.drift path{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round}
+.js .drift{clip-path:inset(0 100% 0 0);animation:draw 1.8s .25s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes draw{to{clip-path:inset(0 0 0 0)}}
+.where{font:600 15px/1.4 var(--sans);color:var(--lilac);display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.where::before{content:"";width:28px;height:2px;background:currentColor}
+.hero h1 span{display:block}
+.js .hero h1 span{opacity:0;transform:translateY(.35em);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i)*.09s + .05s)}
+@keyframes rise{to{opacity:1;transform:none}}
+.hero h1 em{font-style:normal;color:var(--lilac)}
+.lead{font-size:clamp(18px,1.7vw,21.5px);line-height:1.5;margin:26px 0 28px;max-width:40ch;color:#dedbd3}
+.terms{list-style:none;margin:30px 0 0;padding:0;font:500 15px/1.45 var(--sans);color:var(--soft);display:grid;gap:8px;max-width:54ch}
+.terms b{color:var(--bone)}
+.fo{color:var(--bone);border:1px solid rgba(167,139,250,.45);background:rgba(124,92,255,.12);border-radius:12px;padding:12px 14px;margin-top:8px}
+.light .fo{color:var(--ink);border-color:rgba(74,47,207,.4);background:rgba(106,75,232,.09)}
 .spots{display:inline-flex;gap:4px;vertical-align:-2px;margin-right:8px}
-.spots i{width:14px;height:14px;border:2px solid var(--purple);display:block}
-.spots i.open{background:var(--purple)}
-.plan .value{color:var(--ink);margin-top:8px}
-.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
-.pair figure{margin:0}
-.pair figure:last-child{margin-top:44px}
-.pair a{display:block;border:1px solid var(--soft);border-radius:3px;overflow:hidden}
-.pair img{width:100%;height:auto;aspect-ratio:600/1100;object-fit:cover;object-position:top}
-.pair figcaption{font:500 14px/1.4 var(--sans);color:var(--soft);margin-top:8px}
-.pair figcaption b{color:var(--ink);display:block}
+.spots i{width:14px;height:14px;border:2px solid var(--lilac);display:block;border-radius:3px}
+.spots i.open{background:var(--lilac)}
+.light .spots i{border-color:var(--deep)}.light .spots i.open{background:var(--deep)}
+.fan{position:relative;margin-top:30px;padding-top:34px;height:clamp(330px,88vw,460px)}
+.fan a{position:absolute;display:block;width:44%;max-width:270px;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.22);background:var(--coal);box-shadow:0 30px 60px -20px rgba(0,0,0,.8);transform:translate3d(0,calc(var(--p,0)*var(--k,0)*1px),0) rotate(var(--r,0deg));transition:transform .5s cubic-bezier(.2,.7,.2,1);will-change:transform}
+.fan a:hover{transform:translate3d(0,calc(var(--p,0)*var(--k,0)*1px - 10px),0) rotate(0deg)}
+.fan img{width:100%;aspect-ratio:600/1298;object-fit:cover;object-position:top}
+.fan a:nth-child(1){left:0;top:60px;--r:-6deg;--k:-50}
+.fan a:nth-child(2){left:28%;top:34px;z-index:2;--k:-110}
+.fan a:nth-child(3){left:56%;top:68px;--r:6deg;--k:-30}
+.js .fan a{opacity:0;animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+.js .fan a:nth-child(1){animation-delay:.55s}.js .fan a:nth-child(2){animation-delay:.4s}.js .fan a:nth-child(3){animation-delay:.7s}
+.fan figcaption{position:absolute;left:0;top:0;font:600 13.5px/1.3 var(--sans);color:var(--soft)}
 
-/* example sites */
-.tabs{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);margin:26px 0 28px}
-.tabs::-webkit-scrollbar{display:none}
-.tab{flex:none;text-align:left;border:0;border-bottom:3px solid transparent;background:none;padding:0 0 12px;cursor:pointer;color:var(--soft);margin-bottom:-1px}
-.tab .sw{display:none}
-.tab b{display:block;font:700 17px/1.25 var(--sans);color:inherit}
-.tab small{font:500 13.5px var(--sans)}
-.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--purple)}
-.viewer{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(24px,4vw,56px);align-items:start}
-.info .kind{display:block;font:600 14.5px var(--sans);color:var(--soft);margin:-4px 0 10px}
-.info h3{font-size:26px;font-weight:800;letter-spacing:-.02em;margin:6px 0 10px}
-.info p{color:var(--soft)}
-.info ul{margin:16px 0 22px;padding:0 0 0 20px}
-.info li{padding:2px 0}
+.ticker{border-block:1px solid var(--line);overflow:hidden;background:var(--ink);position:relative;z-index:2}
+.ticker div{display:flex;width:max-content;animation:slide 38s linear infinite}
+.ticker span{font:800 clamp(22px,3vw,34px)/1 var(--disp);font-stretch:78%;padding:16px 0;white-space:nowrap;color:var(--soft)}
+.ticker span::after{content:"";display:inline-block;width:26px;height:10px;margin:0 22px;vertical-align:middle;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 10'%3E%3Cpath d='M1 9c8 0 10-8 24-8' fill='none' stroke='%237c5cff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E")}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* work */
+.workhead{display:grid;gap:18px 60px;grid-template-columns:minmax(0,1fr);align-items:end}
+.picks{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:34px calc(var(--pad)*-1) 0;padding:2px var(--pad) 6px}
+.picks::-webkit-scrollbar{display:none}
+.pick{flex:none;text-align:left;border:1px solid var(--line);background:transparent;border-radius:14px;padding:12px 16px 12px 14px;cursor:pointer;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center;min-height:60px;transition:background-color .25s,border-color .25s}
+.pick i{grid-row:1/3;width:14px;height:14px;border-radius:50%;background:var(--sw);border:2px solid rgba(255,255,255,.35)}
+.pick b{font:700 16px/1.2 var(--sans)}
+.pick small{font:500 13px/1.2 var(--sans);color:var(--soft)}
+.pick:hover{border-color:var(--soft)}
+.pick[aria-selected=true]{background:var(--bone);color:var(--ink);border-color:var(--bone)}
+.pick[aria-selected=true] small{color:var(--mute)}
+.pick[aria-selected=true] i{border-color:rgba(0,0,0,.25)}
+.site{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;margin-top:30px;padding-top:30px;border-top:1px solid var(--line)}
+.js .site{border-top:0;padding-top:0}
+.js .site[hidden]{display:none}
+.js .site.show .stage{animation:stagein .6s cubic-bezier(.2,.7,.2,1)}
+.js .site.show .info>*{animation:rise .55s cubic-bezier(.2,.7,.2,1) both}
+.js .site.show .info>*:nth-child(2){animation-delay:.05s}.js .site.show .info>*:nth-child(3){animation-delay:.1s}.js .site.show .info>*:nth-child(4){animation-delay:.15s}.js .site.show .info>*:nth-child(5){animation-delay:.2s}.js .site.show .info>*:nth-child(6){animation-delay:.25s}
+@keyframes stagein{from{opacity:0;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+.stage{position:relative;padding:0 0 9% 0}
+.shot{display:block;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.18);background:var(--coal2);box-shadow:0 40px 80px -30px rgba(0,0,0,.9)}
+.shot .bar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#22222a;font:500 12.5px var(--sans);color:var(--soft)}
+.shot .bar::before{content:"";width:9px;height:9px;border-radius:50%;background:#55555f;box-shadow:15px 0 #55555f,30px 0 #55555f;margin-right:38px}
+.shot img{width:100%;aspect-ratio:1280/800;object-fit:cover;object-position:top;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+a.shot:hover img,button.shot:hover img{transform:scale(1.03)}
+.stage .ph{position:absolute;right:4%;bottom:0;width:23%;min-width:104px;border-radius:16px;overflow:hidden;border:3px solid #0a0a0c;outline:1px solid rgba(255,255,255,.28);box-shadow:0 30px 50px -18px rgba(0,0,0,.9)}
+.stage .ph img{width:100%;aspect-ratio:600/1298;object-fit:cover;object-position:top}
+button.shot{padding:0;width:100%;cursor:pointer;text-align:left;color:inherit}
+.try{position:absolute;left:16px;bottom:calc(9% + 16px);z-index:2;font:700 14px var(--sans);background:rgba(13,13,16,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:10px 16px;pointer-events:none;display:flex;align-items:center;gap:8px}
+.try::before{content:"";width:8px;height:8px;border-radius:50%;background:#6ee7a0}
+.info .kind{font:600 14.5px var(--sans);color:var(--lilac)}
+.info h3{font:800 clamp(34px,4.4vw,52px)/1 var(--disp);font-stretch:78%;letter-spacing:-.02em;margin:6px 0 12px}
+.info p{color:var(--soft);max-width:46ch}
+.info ul{list-style:none;margin:20px 0 26px;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.info li{padding:11px 0 11px 30px;border-bottom:1px solid var(--line);position:relative;font-weight:500}
+.info li::before{content:"";position:absolute;left:0;top:19px;width:18px;height:8px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 10'%3E%3Cpath d='M1 9c8 0 10-8 24-8' fill='none' stroke='%23a78bfa' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E")}
 .info .disc{font:500 13.5px/1.5 var(--sans);margin-top:18px}
-.devs{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;font:600 14.5px var(--sans)}
-.seg{display:flex;border:1px solid var(--ink);border-radius:4px;overflow:hidden}
-.seg button{border:0;background:var(--bg);color:var(--ink);font:600 14.5px var(--sans);min-height:40px;padding:0 14px;cursor:pointer}
-.seg button svg{display:none}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.frame{border:1px solid var(--soft);border-radius:4px;overflow:hidden;background:var(--bg)}
-.frame .bar{font:500 13px var(--sans);color:var(--soft);padding:8px 12px;border-bottom:1px solid var(--line);background:var(--wash);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.frame .bar i{display:none}
-.port{position:relative;overflow:hidden;background:var(--wash)}
+.note{font:500 15px/1.5 var(--sans);color:var(--soft);margin-top:34px}
+
+/* live viewer dialog */
+dialog{border:0;padding:0;background:var(--coal);color:var(--bone);border-radius:18px;width:min(1240px,96vw);max-width:none;max-height:94dvh;overflow:hidden}
+dialog::backdrop{background:rgba(5,5,8,.7);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+dialog[open]{animation:pop .3s cubic-bezier(.2,.7,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.98)}}
+.dhead{display:flex;align-items:center;gap:10px 16px;padding:10px 12px 10px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.dhead b{font:700 16px var(--sans);margin-right:auto}
+.dhead b small{display:block;font:500 12.5px var(--sans);color:var(--soft)}
+.seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;padding:3px;gap:2px}
+.seg button{border:0;background:none;font:600 14px var(--sans);min-height:38px;padding:0 14px;cursor:pointer;border-radius:999px;color:var(--soft)}
+.seg button[aria-pressed=true]{background:var(--bone);color:var(--ink)}
+.x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;cursor:pointer;font-size:22px;line-height:1}
+.x:hover{background:var(--bone);color:var(--ink)}
+.dbody{padding:14px;background:#08080a;overflow:hidden}
+.port{position:relative;overflow:hidden;margin:0 auto;background:var(--coal2);border-radius:10px}
 .port iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0;background:#fff}
 .port .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
-.port.loaded .poster{opacity:0;pointer-events:none}
-.frame.is-phone{max-width:392px;margin:0 auto}
-.frame.is-phone .bar{display:none}
-.spin{display:none}
-.soonbox{border:1px dashed var(--soft);border-radius:4px;padding:40px 24px}
-.soonbox p{color:var(--soft);max-width:40ch;margin:10px 0 20px}
+.port.loaded .poster{opacity:0;pointer-events:none;transition:opacity .3s}
 
-/* what's included: a list, not an icon grid */
-.rowlist .s{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-items:baseline;padding:16px 0;border-top:1px solid var(--line)}
-.rowlist .s:first-child{border-top:2px solid var(--ink)}
-.rowlist .ic{display:none}
-.rowlist p{grid-column:1;color:var(--soft);max-width:52ch}
-.rowlist .in{grid-column:2;grid-row:1;font:500 13.5px var(--sans);color:var(--soft);white-space:nowrap}
-.rowlist .soon{opacity:.7}
+/* planner (signature) */
+.plan-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:36px clamp(32px,5vw,72px);margin-top:40px;align-items:start}
+.pl-in{display:grid;gap:22px}
+.fld{display:grid;gap:8px;font:700 15px var(--sans)}
+.fld input{font:600 20px var(--sans);background:#fff;border:2px solid var(--ink);border-radius:12px;padding:12px 16px;min-height:56px;width:100%;color:var(--ink)}
+.fld input:focus{outline:none;border-color:var(--deep);box-shadow:0 0 0 3px rgba(106,75,232,.3)}
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--ink);background:transparent;border-radius:999px;min-height:44px;padding:0 16px;font:600 15px var(--sans);cursor:pointer;color:var(--ink);transition:background-color .2s,color .2s,transform .15s}
+.chip:hover{background:rgba(13,13,16,.08)}
+.chip:active{transform:scale(.96)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bone)}
+.pl-out{display:grid;gap:22px;border-top:2px solid var(--ink);padding-top:22px;align-self:start}
+.pl-out h3{font:700 14.5px var(--sans);color:var(--mute);margin-bottom:8px}
+.asks{list-style:none;padding:0;display:grid;gap:6px}
+.asks li{font:400 clamp(21px,2.3vw,26px)/1.25 var(--serif);font-style:italic}
+.gets{list-style:none;padding:0;border-top:1px solid var(--rule)}
+.gets li{display:flex;justify-content:space-between;gap:14px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--rule);font-weight:600}
+.gets li span{flex:1}
+.gets li em{flex:none;font:700 12.5px var(--sans);font-style:normal;color:#fff;background:var(--btn);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.pl-note{font:500 14px/1.5 var(--sans);color:var(--mute)}
+.phone{width:min(320px,100%);margin:0 auto;border-radius:38px;background:#0a0a0c;padding:10px;box-shadow:0 50px 90px -40px rgba(13,13,16,.75),0 0 0 1px rgba(0,0,0,.4);position:sticky;top:calc(var(--navh) + 24px)}
+.phone::before{content:"";position:absolute;top:18px;left:50%;width:74px;height:20px;margin-left:-37px;border-radius:12px;background:#0a0a0c;z-index:2}
+.scr{border-radius:29px;overflow:hidden;background:var(--s-bg);color:var(--s-ink);height:620px;display:flex;flex-direction:column;transition:background-color .45s,color .45s;font-family:var(--sans)}
+.scr .top{display:flex;justify-content:space-between;align-items:center;padding:42px 16px 12px;font:800 13px var(--sans);gap:10px}
+.scr .top b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.scr .top i{flex:none;width:18px;height:10px;border-block:2px solid currentColor}
+.scr .hero2{background:var(--s-ac);color:var(--s-on);padding:22px 16px 18px;transition:background-color .45s,color .45s}
+.scr .hero2 small{font:600 11px var(--sans);opacity:.85}
+.scr .nm{font:800 34px/.95 var(--disp);font-stretch:76%;letter-spacing:-.02em;margin:6px 0 10px;overflow-wrap:anywhere}
+.scr .ln{font:500 12.5px/1.4 var(--sans);opacity:.92}
+.scr .act{display:inline-block;margin-top:14px;background:var(--s-on);color:var(--s-ac);font:800 12.5px var(--sans);border-radius:999px;padding:9px 16px}
+.scr .blocks{padding:6px 16px 16px;display:grid;gap:0;overflow:hidden}
+.scr .bl{padding:11px 0;border-bottom:1px solid color-mix(in srgb,var(--s-ink) 18%,transparent);display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;animation:rise .45s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*.05s)}
+.scr .bl b{font:700 12.5px var(--sans)}
+.scr .bl u{text-decoration:none;font:700 9.5px var(--sans);border:1px solid currentColor;border-radius:999px;padding:2px 7px;opacity:.8}
+.scr .bl s{grid-column:1/-1;text-decoration:none;height:6px;border-radius:3px;background:color-mix(in srgb,var(--s-ink) 14%,transparent);width:var(--w,70%)}
+.scr .bl .tiles{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.scr .bl .tiles i{aspect-ratio:1;border-radius:5px;background:color-mix(in srgb,var(--s-ink) 14%,transparent)}
+.scr .bl .tiles i:nth-child(2){background:color-mix(in srgb,var(--s-ac) 55%,transparent)}
+.scr .bl .rows{grid-column:1/-1;display:grid;gap:5px}
+.scr .bl .rows i{height:6px;border-radius:3px;background:linear-gradient(90deg,color-mix(in srgb,var(--s-ink) 14%,transparent) 0 62%,transparent 62% 84%,color-mix(in srgb,var(--s-ac) 70%,transparent) 84%)}
+.scr .bl .rows i:nth-child(2){background:linear-gradient(90deg,color-mix(in srgb,var(--s-ink) 14%,transparent) 0 48%,transparent 48% 84%,color-mix(in srgb,var(--s-ac) 70%,transparent) 84%)}
 
-/* pricing: two plain blocks, uneven */
-.plans{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px clamp(32px,6vw,80px);margin-top:30px}
-.plan{border-top:2px solid var(--ink);padding-top:20px;position:relative}
-.plan .tag{font:600 14px var(--sans);color:var(--purple);margin-left:10px;letter-spacing:0}
-.plan h3{font-size:22px;font-weight:800}
-.amt{font:500 15.5px var(--sans);color:var(--soft);margin:6px 0 12px}
-.amt b{font:800 clamp(52px,7vw,76px)/1 var(--sans);letter-spacing:-.04em;color:var(--ink);margin-right:8px}
-.plan:not(.feat) .amt b{font-size:clamp(40px,5vw,52px)}
-.plan p{color:var(--soft);max-width:44ch}
-.plan .who{color:var(--ink);margin-top:8px}
-.plan h4{font:700 14.5px var(--sans);margin:20px 0 0}
-.plan ul{margin:6px 0 0;padding:0 0 0 20px}
-.plan ul.not{color:var(--soft);list-style:'–  '}
-.plan .fineprint{font:500 15px/1.45 var(--sans);color:var(--ink);margin-top:16px;border:1px solid var(--line);background:var(--bg);border-radius:4px;padding:10px 12px}
-.plan .fineprint.offer{margin:0 0 14px;max-width:40ch}
-.plan .btn{margin-top:22px}
-.plan li{padding:2px 0}
+/* services */
+.split{display:grid;grid-template-columns:minmax(0,1fr);gap:32px clamp(32px,6vw,96px);align-items:start}
+.svc{list-style:none;padding:0;counter-reset:s}
+.svc li{counter-increment:s;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 22px;padding:24px 0;border-top:1px solid var(--line);position:relative}
+.svc li:last-child{border-bottom:1px solid var(--line)}
+.svc li::before{content:counter(s,decimal-leading-zero);font:800 clamp(34px,4vw,46px)/1 var(--disp);font-stretch:76%;color:var(--line);grid-row:1/4;transition:color .4s}
+.svc li.seen::before{color:var(--lilac)}
+.svc h3{font-size:clamp(20px,2.1vw,24px);font-weight:700}
+.svc p{color:var(--soft);max-width:52ch}
+.svc .inc{font:600 13px var(--sans);color:var(--lilac);margin-top:6px}
 
-/* steps */
-.steps{margin:0;padding:0 0 0 26px;display:grid;gap:16px}
-.steps li::marker{font:700 18px var(--sans);color:var(--purple)}
-.steps li{padding-left:6px;color:var(--soft)}
-.steps b{font-family:var(--sans);color:var(--ink)}
+/* pricing */
+.plans{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:40px}
+.plan{border:2px solid var(--ink);border-radius:22px;padding:clamp(22px,3vw,36px);background:#f8f5ee;position:relative}
+.plan.feat{background:var(--ink);color:var(--bone);color-scheme:dark}
+.plan .tag{font:700 13px var(--sans);background:var(--btn);color:#fff;border-radius:999px;padding:5px 12px;margin-left:10px;vertical-align:4px;letter-spacing:0}
+.plan h3{font:800 clamp(28px,3vw,36px)/1 var(--disp);font-stretch:78%;letter-spacing:-.015em}
+.amt{font:500 15.5px var(--sans);color:var(--mute);margin:10px 0 14px}
+.feat .amt{color:var(--soft)}
+.amt b{font:800 clamp(72px,10vw,120px)/.85 var(--disp);font-stretch:76%;letter-spacing:-.04em;color:var(--ink);margin-right:10px}
+.feat .amt b{color:var(--bone)}
+.plan:not(.feat) .amt b{font-size:clamp(56px,7vw,84px)}
+.plan p{max-width:46ch}
+.plan .who,.plan .value{margin-top:8px}
+.plan .txt{color:var(--mute)}.feat .txt{color:var(--soft)}
+.plan h4{font:700 14.5px var(--sans);margin:22px 0 0}
+.plan ul{margin:8px 0 0;padding:0 0 0 20px}
+.plan li{padding:3px 0}
+.plan ul.not{color:var(--mute);list-style:'–  '}
+.feat ul.not{color:var(--soft)}
+.plan .fineprint{font:500 15px/1.45 var(--sans);margin-top:18px;border:1px solid var(--rule);border-radius:12px;padding:12px 14px}
+.plan .fo{font:500 15px/1.45 var(--sans);margin:0 0 16px;max-width:44ch}
+.feat .fo{color:var(--bone);border-color:rgba(167,139,250,.45);background:rgba(124,92,255,.14)}
+.feat .spots i{border-color:var(--lilac)}.feat .spots i.open{background:var(--lilac)}
+.plan .btn{margin-top:24px}
+.calc{margin-top:18px;border-radius:22px;background:var(--paper);padding:clamp(22px,3vw,36px);display:grid;grid-template-columns:minmax(0,1fr);gap:28px clamp(28px,5vw,64px)}
+.calc h3{font:800 clamp(28px,3vw,36px)/1 var(--disp);font-stretch:78%}
+.calc fieldset{border:0;padding:0;margin:18px 0 0;display:grid;gap:8px}
+.calc legend{font:700 15px var(--sans);padding:0;margin-bottom:8px}
+.opt{display:flex;gap:12px;align-items:center;min-height:48px;padding:8px 14px;border:1.5px solid var(--rule);border-radius:12px;cursor:pointer;font-weight:500;background:#f8f5ee;transition:border-color .2s}
+.opt:has(input:checked){border-color:var(--ink)}
+.opt input{width:20px;height:20px;accent-color:var(--btn);flex:none;margin:0}
+.rcpt{background:#fffdf8;border-radius:6px;padding:22px 20px 26px;box-shadow:0 20px 40px -24px rgba(13,13,16,.5);font-variant-numeric:tabular-nums;align-self:start;position:relative}
+.rcpt::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:10px;background:linear-gradient(135deg,#fffdf8 50%,transparent 50%) 0 0/14px 10px repeat-x,linear-gradient(-135deg,#fffdf8 50%,transparent 50%) 0 0/14px 10px repeat-x}
+.rcpt h4{font:800 15px var(--sans);display:flex;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:10px}
+.rcpt dl{display:grid;gap:0}
+.rcpt dl div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px dashed var(--rule)}
+.rcpt dt{font-weight:500}.rcpt dd{font-weight:700;text-align:right}
+.rcpt .tot{border-bottom:0;padding-top:16px;align-items:baseline}
+.rcpt .tot dt{font-weight:700}
+.rcpt .tot dd{font:800 46px/1 var(--disp);font-stretch:78%}
+.rcpt p{font:500 14px/1.5 var(--sans);color:var(--mute);margin-top:6px}
+.qa{margin:44px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:22px 32px;border-top:2px solid var(--ink);padding-top:24px}
+.qa dt{font:700 16px/1.35 var(--sans)}
+.qa dd{margin:4px 0 0;font:500 15px/1.5 var(--sans);color:var(--mute)}
 
-/* about: a short note */
-.about .wrap{max-width:760px}
-.about blockquote{margin:14px 0 0;font-size:clamp(21px,2.5vw,26px);line-height:1.45}
-.sig{font:500 16px var(--sans);margin-top:18px;color:var(--soft)}
-.sig b{color:var(--ink)}
-.vals{margin-top:30px;display:grid;gap:0}
-.vals div{border-top:1px solid var(--line);padding:12px 0}
-.vals div:first-child{border-top:2px solid var(--ink)}
-.vals b{display:block;font:700 17px var(--sans)}
+/* process */
+.side h2+.sub{margin-top:14px}
+.steps{list-style:none;padding:0 0 0 clamp(54px,7vw,84px);position:relative;display:grid;gap:0}
+.rail{position:absolute;left:clamp(18px,2.4vw,28px);top:14px;bottom:14px;width:2px;background:var(--line)}
+.rail i{position:absolute;inset:0;background:var(--lilac);transform-origin:50% 0;transform:scaleY(var(--prog))}
+.steps li{padding:clamp(22px,4vw,44px) 0;position:relative}
+.js .steps li:not(.on) b{color:#8f8d88}
+.steps li::before{content:"";position:absolute;left:calc(clamp(18px,2.4vw,28px) - clamp(54px,7vw,84px) - 7px);top:calc(clamp(22px,4vw,44px) + 16px);width:16px;height:16px;border-radius:50%;background:var(--ink);border:2px solid var(--line);transition:background-color .3s,border-color .3s,transform .3s}
+.coal .steps li::before{background:var(--coal)}
+.steps li.on::before{background:var(--lilac);border-color:var(--lilac);transform:scale(1.2)}
+.steps b{transition:color .4s;display:block;font:800 clamp(30px,4.2vw,50px)/1 var(--disp);font-stretch:78%;letter-spacing:-.02em;margin-bottom:10px}
+.steps span{color:var(--soft);display:block;max-width:44ch;font-size:clamp(17px,1.5vw,19px)}
+.steps small{font:600 13.5px var(--sans);color:var(--lilac);display:block;margin-bottom:8px}
+
+/* about */
+.about blockquote{font:400 clamp(26px,4.1vw,50px)/1.22 var(--serif);font-style:italic;max-width:24em;letter-spacing:-.01em}
+.about blockquote span{opacity:.46;transition:opacity .35s}
+.about blockquote span.lit{opacity:1}
+html:not(.js) .about blockquote span{opacity:1}
+.sig{font:500 16px var(--sans);margin-top:26px;color:var(--soft);display:flex;align-items:center;gap:14px}
+.sig svg{width:38px;height:38px;flex:none}
+.sig b{color:var(--bone)}
+.vals{margin-top:clamp(40px,6vw,72px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:0 36px}
+.vals div{border-top:2px solid var(--bone);padding:16px 0 20px}
+.vals b{display:block;font:700 19px/1.3 var(--sans);margin-bottom:4px}
 .vals span{color:var(--soft)}
 
 /* faq */
 details{border-top:1px solid var(--line)}
-details:first-child{border-top:2px solid var(--ink)}
 details:last-child{border-bottom:1px solid var(--line)}
-summary{list-style:none;cursor:pointer;padding:16px 0;font:700 17.5px/1.35 var(--sans);display:flex;justify-content:space-between;gap:20px;align-items:baseline}
+summary{list-style:none;cursor:pointer;padding:20px 0;font:700 clamp(18px,1.8vw,21px)/1.3 var(--sans);display:flex;justify-content:space-between;gap:20px;align-items:center;min-height:44px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-weight:500;font-size:24px;line-height:.8;color:var(--purple)}
-details[open] summary::after{content:"\2212"}
-details p{color:var(--soft);padding:0 30px 20px 0;max-width:60ch}
+summary::after{content:"";flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:no-repeat center/14px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M7 1v12M1 7h12' stroke='%23a78bfa' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");transition:transform .3s,background-color .3s}
+details[open] summary::after{transform:rotate(45deg);background-color:var(--coal2)}
+summary:hover::after{background-color:var(--coal2)}
+details p{color:var(--soft);padding:0 54px 24px 0;max-width:62ch}
+details[open] p{animation:rise .35s cubic-bezier(.2,.7,.2,1)}
 
 /* contact */
-.contact{background:#0a0a0b;color:var(--ink);border-top:1px solid var(--line)}
-.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:start}
-.contact .sub{color:rgba(255,255,255,.78)}
-.ways{margin-top:26px;display:grid}
-.way{display:block;padding:13px 0;border-top:1px solid rgba(255,255,255,.22);text-decoration:none;font-family:var(--sans)}
-.way .ic{display:none}
-.way b{display:block;font-size:19px}
-.way small{font-size:14.5px;color:rgba(255,255,255,.66)}
-form{background:var(--wash);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:clamp(20px,3vw,32px);display:grid;gap:14px}
-form h3{font-size:22px;font-weight:800}
+.contact{background:var(--btn-dk);color:#fff;overflow:clip}
+.contact .drift2{position:absolute;right:-10%;top:-20%;width:90%;max-width:1000px;color:#fff;opacity:.16;pointer-events:none}
+.contact .drift2 path{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:36px clamp(28px,5vw,72px);align-items:start;position:relative}
+.contact .sub{color:#ebe6ff}
+.contact :focus-visible{outline-color:#fff}
+.ways{margin-top:30px;display:grid}
+.way{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;border-top:1px solid rgba(255,255,255,.3);text-decoration:none;min-height:44px}
+.way:last-child{border-bottom:1px solid rgba(255,255,255,.3)}
+.way b{display:block;font:800 clamp(24px,3vw,32px)/1.1 var(--disp);font-stretch:80%;overflow-wrap:anywhere}
+.way small{font:500 14.5px var(--sans);color:#e6e0ff}
+.way i{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);display:grid;place-items:center;font-style:normal;font-size:20px;transition:transform .3s,background-color .3s,color .3s}
+.way:hover i{background:#fff;color:var(--btn-dk);transform:translateX(4px)}
+form{background:var(--ink);color:var(--bone);border-radius:22px;padding:clamp(22px,3vw,36px);display:grid;gap:16px;box-shadow:0 40px 80px -40px rgba(0,0,0,.7)}
+form h3{font:800 clamp(28px,3vw,36px)/1 var(--disp);font-stretch:78%}
 form .small{font:500 14.5px var(--sans);color:var(--soft);margin-top:-8px}
-label{font:600 15px var(--sans);display:grid;gap:6px}
-input,select,textarea{font:17px var(--sans);color:inherit;background:var(--bg);border:1.5px solid #6a6a70;border-radius:3px;padding:11px 12px;min-height:50px;width:100%}
-:is(input,select,textarea):focus{outline:none;border-color:var(--purple);box-shadow:0 0 0 2px var(--purple)}
-textarea{min-height:92px;resize:vertical}
+label.f{font:600 15px var(--sans);display:grid;gap:6px}
+form input,form select,form textarea{font:17px var(--sans);background:var(--coal2);border:1.5px solid #6d6d78;border-radius:10px;padding:11px 12px;min-height:52px;width:100%;color:var(--bone)}
+form :is(input,select,textarea):focus{outline:none;border-color:var(--lilac);box-shadow:0 0 0 2px var(--lilac)}
+form ::placeholder{color:#9a98a2}
+textarea{min-height:96px;resize:vertical}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
 
-footer{border-top:1px solid var(--line);padding:26px max(5vw,20px) calc(26px + env(safe-area-inset-bottom));font:500 14.5px var(--sans);color:var(--soft)}
-footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px}
-footer nav{display:flex;gap:20px}
+/* footer */
+footer{padding:clamp(48px,6vw,80px) var(--pad) 0;overflow:clip;border-top:1px solid var(--line)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:32px}
+.fgrid h3{font:700 14px var(--sans);color:var(--soft);margin-bottom:10px}
+.fgrid ul{list-style:none;padding:0;display:grid}
+.fgrid a{text-decoration:none;display:inline-flex;min-height:36px;align-items:center}
+.fgrid a:hover{color:var(--lilac)}
+.fgrid p{color:var(--soft);max-width:30ch}
+.legal{font:500 14px var(--sans);color:var(--soft);margin-top:40px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.bigwm{font:800 23.4vw/.74 var(--disp);font-stretch:76%;letter-spacing:-.04em;text-align:center;margin:clamp(28px,4vw,48px) -4vw 0;color:var(--coal2);white-space:nowrap;-webkit-user-select:none;user-select:none;transform:translateY(calc((1 - var(--foot,1))*60px))}
 
-.mbar{position:fixed;left:0;right:0;bottom:0;display:none;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);z-index:20;transform:translateY(110%);transition:transform .2s}
+.mbar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));display:none;gap:8px;padding:8px;background:rgba(21,21,26,.78);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.14);border-radius:999px;z-index:30;transform:translateY(160%);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 .mbar.on{transform:none}
-.mbar .btn{flex:1;min-height:50px;padding:0 10px}
+.mbar .btn{flex:1;min-height:48px;padding:0 6px;font-size:15px}
 
-@media(min-width:861px){
-  .hero .wrap{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,80px);align-items:start}
-  .side{position:sticky;top:24px}
+@media(min-width:900px){
+  .hero .wrap{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:start}
+  .hero{padding-bottom:0}
+  .hero .wrap{grid-template-columns:minmax(0,6.4fr) minmax(0,5.6fr)}
+  .hero h1{font-size:clamp(46px,7.3vw,100px)}.hero h1 span{white-space:nowrap}
+  .fan{margin-top:0;height:auto;aspect-ratio:1/1.2}
+  .fan a{max-width:none;width:50%}
+  .fan a:nth-child(1){top:16%}.fan a:nth-child(2){left:25%;top:7%}.fan a:nth-child(3){left:50%;top:22%}
+  .heroText{padding-bottom:clamp(40px,6vw,84px)}
+  .workhead{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .site{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center}
+  .plan-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);grid-template-rows:auto 1fr}
+  .pl-in{grid-column:1;grid-row:1}.pl-out{grid-column:1;grid-row:2}.plan-grid .phone{grid-column:2;grid-row:1/3}
+  .split{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}
+  .side{position:sticky;top:calc(var(--navh) + 28px)}
+  .plans{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+  .calc{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+  .contact .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
 }
-@media(max-width:860px){
-  header nav{display:none}
+@media(max-width:1020px){.nav nav,.hcall{display:none}.burger{display:block}}
+@media(max-width:899px){
+  .nav .btn{display:none}
   .hero .btns .btn{flex:1 1 100%}
-  .hero .wrap{gap:0}
-  .hero .wrap>div:first-child{display:contents}
-  .hero h1{order:1}.hero .where{order:2}.hero .pair{order:3;margin:22px 0 4px}.hero .lead{order:4}.hero .btns{order:5}.hero .terms{order:6}
-  .hero .pair figure:last-child{margin-top:0}
-  .hero .pair img{aspect-ratio:600/640}
-  .split,.viewer,.plans,.contact .wrap,.row{grid-template-columns:minmax(0,1fr)}
-  .screen{order:-1}
-  .rowlist .in{grid-column:1;grid-row:auto}
+  .two,.row{grid-template-columns:minmax(0,1fr)}
   .mbar{display:flex}
-  footer{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
   details p{padding-right:0}
+  .phone{position:relative;top:0}
+  .stage{padding-bottom:14%}
+  .stage .ph{width:27%}
+  .try{bottom:calc(14% + 12px);left:12px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv,.js .hero h1 span,.js .fan a{opacity:1;transform:none}
+  .js .drift{clip-path:none}
+  .fan a{transform:rotate(var(--r,0deg))}
+  .about blockquote span{opacity:1}
+  .bigwm{transform:none}
+}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<header id="hdr"><div class="wrap">
+<header class="nav" id="hdr"><div class="wrap">
   <a class="logo" href="#top" aria-label="Driftmark home">
-    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 5h9.5a11 11 0 010 22H7z" fill="#7c5cff"/><path d="M7 21c5 0 6-10 12-10M7 26c7 0 8-10 15-10" fill="none" stroke="#111113" stroke-width="2.6" stroke-linecap="round"/></svg>
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 5h9.5a11 11 0 010 22H7z" fill="#7c5cff"/><path d="M7 21c5 0 6-10 12-10M7 26c7 0 8-10 15-10" fill="none" stroke="#0d0d10" stroke-width="2.6" stroke-linecap="round"/></svg>
     <span class="wm">Driftmark</span>
   </a>
-  <nav aria-label="Main"><a href="#work">Example sites</a><a href="#services">What you get</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a></nav>
-  <a class="hcall" data-c="telLink" href="#contact"><small>Call or text Trushaun</small><span data-c="phone"></span></a>
+  <nav aria-label="Main" id="mainnav"><a href="#work">Example sites</a><a href="#plan">Plan yours</a><a href="#services">What you get</a><a href="#pricing">Pricing</a><a href="#process">How it goes</a><a href="#faq">Questions</a></nav>
+  <a class="hcall" href="tel:+18548552155"><small>Call or text Trushaun</small><span>(854) 855-2155</span></a>
+  <a class="btn primary sm" href="#contact">Free mockup</a>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i><i></i></button>
 </div></header>
+<div class="menu" id="menu">
+  <a class="m" href="#work">Example sites <span>4 to try</span></a>
+  <a class="m" href="#plan">Plan yours <span>30 seconds</span></a>
+  <a class="m" href="#services">What you get</a>
+  <a class="m" href="#pricing">Pricing <span>$349 flat</span></a>
+  <a class="m" href="#process">How it goes</a>
+  <a class="m" href="#faq">Questions</a>
+  <div class="btns"><a class="btn ghost" href="tel:+18548552155">Call (854) 855-2155</a><a class="btn primary" href="#contact">Get a free mockup</a></div>
+</div>
 
-<main id="top">
+<main id="main">
+<span id="top"></span>
 
-<section class="hero">
+<section class="hero" id="hero">
+  <svg class="drift" viewBox="0 0 1100 520" aria-hidden="true"><path d="M-20 430C330 430 400 90 1120 90"/><path d="M-20 510C380 510 470 170 1120 170"/></svg>
   <div class="wrap">
-    <div>
-      <h1>Websites for local businesses in the DMV.</h1>
-      <p class="where" data-c="area"></p>
-      <p class="lead">I'm Trushaun. I live in Indian Head, Maryland, and I build simple, fast websites that get local businesses more calls. You see yours before you pay anything.</p>
+    <div class="heroText">
+      <p class="where">Serving the DMV · Based in Southern Maryland</p>
+      <h1><span style="--i:0">Your business</span><span style="--i:1">deserves better</span><span style="--i:2">than a <em>plain</em></span><span style="--i:3">website.</span></h1>
+      <p class="lead">I'm Trushaun. I live in Indian Head, Maryland, and I build fast, detailed websites your customers can use: prices, booking, photos and answers. You see yours before you pay anything.</p>
       <div class="btns"><a class="btn primary" href="#contact">Get a free mockup</a><a class="btn ghost" href="#work">See example sites</a></div>
-      <ul class="terms"><li><b>$349 flat</b> to build and launch. No contract.</li><li><b>Free mockup first.</b> Pay only if you like it.</li><li><b>Local.</b> Based in Southern Maryland. I meet in person nearby and work by call and text across DC, Maryland and Virginia.</li><li class="fo" id="foHero" hidden></li></ul>
+      <ul class="terms"><li><b>$349 flat</b> to build and launch. No contract.</li><li><b>Free mockup first.</b> Pay only if you like it.</li><li><b>Local.</b> Based in Southern Maryland. I meet in person nearby and work by call and text across DC, Maryland and Virginia.</li><li class="fo fo-only"><span class="spots" aria-hidden="true"></span><b><span class="fo-left">5</span> of 5 founding spots left.</b> $249 instead of $349 for the first 5 businesses.</li></ul>
     </div>
-    <div class="pair">
-      <figure><a href="#work"><img src="img/repair-phone.jpg" alt="Phone view of the Hilltop Auto Repair example site" width="600" height="1298"></a><figcaption><b>Auto repair example</b>Phone and hours on top, prices listed.</figcaption></figure>
-      <figure><a href="#work"><img src="img/detailing-phone.jpg" alt="Phone view of the Riverside Shine example site" width="600" height="1298" loading="lazy"></a><figcaption><b>Mobile detailing example</b>Packages, photos and booking.</figcaption></figure>
-    </div>
+    <figure class="fan" id="fan">
+      <a href="#work" data-pick="mirrorline"><img src="img/mirrorline-phone.webp" alt="Phone view of the Mirrorline Mobile Detail example site" width="600" height="1298"></a>
+      <a href="#work" data-pick="longhand"><img src="img/longhand-phone.webp" alt="Phone view of the Longhand Coffee Roasters example site" width="600" height="1298" fetchpriority="high"></a>
+      <a href="#work" data-pick="larkmoor"><img src="img/larkmoor-phone.webp" alt="Phone view of the Larkmoor Interiors example site" width="600" height="1298"></a>
+      <figcaption>Example sites. Tap one to try it.</figcaption>
+    </figure>
   </div>
 </section>
 
-<section class="band wash" id="work">
+<div class="ticker" aria-hidden="true"><div>
+  <span>Auto repair</span><span>Detailers</span><span>Salons</span><span>Barbers</span><span>Contractors</span><span>Restaurants</span><span>Carryouts</span><span>Landscapers</span><span>Roasters</span><span>Bakeries</span><span>Studios</span><span>Shops that ship</span>
+  <span>Auto repair</span><span>Detailers</span><span>Salons</span><span>Barbers</span><span>Contractors</span><span>Restaurants</span><span>Carryouts</span><span>Landscapers</span><span>Roasters</span><span>Bakeries</span><span>Studios</span><span>Shops that ship</span>
+</div></div>
+
+<section class="band coal" id="work">
   <div class="wrap">
-    <h2>Two example sites you can try</h2>
-    <p class="sub">These are working websites for two made-up shops, an auto repair shop and a mobile detailer. Scroll them and tap the buttons. Yours gets built the same way, with your name, photos, prices and reviews.</p>
-    <div class="tabs" role="tablist" aria-label="Example sites" id="tabs"></div>
-    <div id="panel" role="tabpanel"></div>
-    <p class="note">Not an auto shop? Same idea for salons, barbers, contractors, restaurants, landscapers and other local businesses. <a href="#contact">Ask me</a>.</p>
-    <noscript><p class="note">Open the examples: <a href="https://driftmarkmd.com/driftmark-demo/#repair">auto repair</a> · <a href="https://driftmarkmd.com/driftmark-demo/#detailing">detailing</a></p></noscript>
+    <div class="workhead">
+      <h2 class="rv">Four example sites you can try</h2>
+      <p class="sub rv" style="--d:.08s">These are working websites for four made-up businesses: a mobile detailer, a coffee roaster that ships to all 50 states, an interior design studio and an auto repair shop. Scroll them and tap the buttons. Yours gets built the same way, with your name, photos, prices and reviews.</p>
+    </div>
+    <div class="picks rv" role="tablist" aria-label="Example sites" id="picks" hidden>
+      <button class="pick" role="tab" id="pick-mirrorline" aria-controls="site-mirrorline" aria-selected="true" style="--sw:#e0261b"><i></i><b>Mirrorline</b><small>Mobile detailing</small></button>
+      <button class="pick" role="tab" id="pick-longhand" aria-controls="site-longhand" aria-selected="false" tabindex="-1" style="--sw:#e8501c"><i></i><b>Longhand</b><small>Coffee roaster, ships</small></button>
+      <button class="pick" role="tab" id="pick-larkmoor" aria-controls="site-larkmoor" aria-selected="false" tabindex="-1" style="--sw:#b8623f"><i></i><b>Larkmoor</b><small>Interior design studio</small></button>
+      <button class="pick" role="tab" id="pick-hilltop" aria-controls="site-hilltop" aria-selected="false" tabindex="-1" style="--sw:#c8271a"><i></i><b>Hilltop</b><small>Auto repair shop</small></button>
+    </div>
+
+    <article class="site" id="site-mirrorline" role="tabpanel" aria-labelledby="pick-mirrorline" data-url="work/mobile-detailing/" data-name="Mirrorline Mobile Detail">
+      <div class="stage">
+        <a class="shot" href="work/mobile-detailing/" data-live><span class="bar">driftmarkmd.com/work/mobile-detailing</span><img src="img/mirrorline-desk.webp" alt="Desktop view of the Mirrorline Mobile Detail example site" width="1280" height="800" loading="lazy"></a>
+        <span class="ph"><img src="img/mirrorline-phone.webp" alt="" width="600" height="1298" loading="lazy"></span>
+        <span class="try" hidden>Tap to try it live</span>
+      </div>
+      <div class="info">
+        <span class="kind">Mobile detailing · example</span>
+        <h3>Mirrorline Mobile Detail</h3>
+        <p>For a mobile detailer who wants the calendar full without answering the same questions all day.</p>
+        <ul><li>Quote builder that prices the job and texts it</li><li>Before and after slider</li><li>ZIP check for the service area</li><li>Open-now status and a four-step walk-through</li></ul>
+        <div class="btns"><a class="btn primary" href="work/mobile-detailing/" data-live>Try it here</a><a class="btn ghost" href="work/mobile-detailing/" target="_blank" rel="noopener">Open full site</a></div>
+        <p class="disc">Sample business, photos and prices, shown for demonstration. Designed and built by Driftmark.</p>
+      </div>
+    </article>
+
+    <article class="site" id="site-longhand" role="tabpanel" aria-labelledby="pick-longhand" data-url="work/coffee-roaster/" data-name="Longhand Coffee Roasters">
+      <div class="stage">
+        <a class="shot" href="work/coffee-roaster/" data-live><span class="bar">driftmarkmd.com/work/coffee-roaster</span><img src="img/longhand-desk.webp" alt="Desktop view of the Longhand Coffee Roasters example site" width="1280" height="800" loading="lazy"></a>
+        <span class="ph"><img src="img/longhand-phone.webp" alt="" width="600" height="1298" loading="lazy"></span>
+        <span class="try" hidden>Tap to try it live</span>
+      </div>
+      <div class="info">
+        <span class="kind">Coffee roaster that ships nationwide · example</span>
+        <h3>Longhand Coffee Roasters</h3>
+        <p>For a brand that sells online and ships, and still has a counter people walk up to.</p>
+        <ul><li>Shop with a roast filter and a bag</li><li>Subscription builder</li><li>Brew calculator with a timer</li><li>Next roast day and café hours</li></ul>
+        <div class="btns"><a class="btn primary" href="work/coffee-roaster/" data-live>Try it here</a><a class="btn ghost" href="work/coffee-roaster/" target="_blank" rel="noopener">Open full site</a></div>
+        <p class="disc">Sample business, photos and prices, shown for demonstration. Designed and built by Driftmark.</p>
+      </div>
+    </article>
+
+    <article class="site" id="site-larkmoor" role="tabpanel" aria-labelledby="pick-larkmoor" data-url="work/interior-studio/" data-name="Larkmoor Interiors">
+      <div class="stage">
+        <a class="shot" href="work/interior-studio/" data-live><span class="bar">driftmarkmd.com/work/interior-studio</span><img src="img/larkmoor-desk.webp" alt="Desktop view of the Larkmoor Interiors example site" width="1280" height="800" loading="lazy"></a>
+        <span class="ph"><img src="img/larkmoor-phone.webp" alt="" width="600" height="1298" loading="lazy"></span>
+        <span class="try" hidden>Tap to try it live</span>
+      </div>
+      <div class="info">
+        <span class="kind">Interior design studio · example</span>
+        <h3>Larkmoor Interiors</h3>
+        <p>For a studio whose customers need to see the taste, the price range and the process before they write.</p>
+        <ul><li>Project grid with a filter and a viewer</li><li>Three service tiers and a budget guide</li><li>Style quiz that ends in a palette</li><li>Inquiry form</li></ul>
+        <div class="btns"><a class="btn primary" href="work/interior-studio/" data-live>Try it here</a><a class="btn ghost" href="work/interior-studio/" target="_blank" rel="noopener">Open full site</a></div>
+        <p class="disc">Sample business, photos and prices, shown for demonstration. Designed and built by Driftmark.</p>
+      </div>
+    </article>
+
+    <article class="site" id="site-hilltop" role="tabpanel" aria-labelledby="pick-hilltop" data-url="driftmark-demo/#repair" data-name="Hilltop Auto Repair">
+      <div class="stage">
+        <a class="shot" href="driftmark-demo/#repair" data-live><span class="bar">driftmarkmd.com/driftmark-demo</span><img src="img/hilltop-desk.webp" alt="Desktop view of the Hilltop Auto Repair example site" width="1280" height="800" loading="lazy"></a>
+        <span class="ph"><img src="img/hilltop-phone.webp" alt="" width="600" height="1298" loading="lazy"></span>
+        <span class="try" hidden>Tap to try it live</span>
+      </div>
+      <div class="info">
+        <span class="kind">Auto repair · example</span>
+        <h3>Hilltop Auto Repair</h3>
+        <p>For a neighborhood repair shop that wants more booked jobs and fewer "how much for brakes?" calls.</p>
+        <ul><li>Phone number and today's hours at the very top</li><li>A price list for common jobs</li><li>Quote form that asks for the vehicle and the problem</li><li>Service-area map and Google reviews</li></ul>
+        <div class="btns"><a class="btn primary" href="driftmark-demo/#repair" data-live>Try it here</a><a class="btn ghost" href="driftmark-demo/#repair" target="_blank" rel="noopener">Open full site</a></div>
+        <p class="disc">Sample business, photos and reviews, shown for demonstration. Designed and built by Driftmark.</p>
+      </div>
+    </article>
+
+    <p class="note">Don't see your kind of business? Same care for salons, barbers, contractors, restaurants, landscapers and shops that sell online. <a class="tlink" href="#plan">Plan yours below</a>.</p>
+  </div>
+</section>
+
+<dialog id="live" aria-labelledby="liveName">
+  <div class="dhead">
+    <b id="liveName">Example site<small>Example site, live</small></b>
+    <div class="seg" role="group" aria-label="Preview size"><button type="button" data-m="phone" aria-pressed="false">Phone</button><button type="button" data-m="desk" aria-pressed="true">Desktop</button></div>
+    <a class="btn ghost sm" id="liveOpen" href="#" target="_blank" rel="noopener">New tab ↗</a>
+    <button class="x" id="liveX" aria-label="Close">×</button>
+  </div>
+  <div class="dbody"><div class="port" id="port"><img class="poster" id="poster" src="img/mirrorline-desk.webp" alt="" loading="lazy"></div></div>
+</dialog>
+
+<section class="band light" id="plan">
+  <div class="wrap">
+    <h2 class="rv">What would yours have on it?</h2>
+    <p class="sub rv" style="--d:.08s">Every business gets asked different questions, so every site gets different parts. Type your business name and pick what you do. You get a rough sketch and the plan I would start from.</p>
+    <noscript><p class="sub">The planner needs JavaScript. You can still <a class="tlink" href="#contact">ask me for a free mockup</a>.</p></noscript>
+    <div class="plan-grid" id="planner" hidden>
+      <div class="pl-in rv">
+        <div class="two">
+          <label class="fld">Your business name<input id="plName" maxlength="34" placeholder="Your Business" autocomplete="organization"></label>
+          <label class="fld">Town<input id="plTown" maxlength="24" placeholder="Waldorf" autocomplete="address-level2"></label>
+        </div>
+        <div class="fld" role="group" aria-labelledby="plT"><span id="plT">What kind of business?</span>
+          <div class="chips" id="plTypes"></div>
+        </div>
+      </div>
+      <div class="phone rv" style="--d:.12s" aria-hidden="true"><div class="scr" id="scr">
+        <div class="top"><b id="scName">Your Business</b><i></i></div>
+        <div class="hero2"><small id="scKind"></small><div class="nm" id="scBig">Your Business</div><p class="ln" id="scLine"></p><span class="act" id="scAct"></span></div>
+        <div class="blocks" id="scBlocks"></div>
+      </div></div>
+      <div class="pl-out rv" aria-live="polite">
+          <div><h3>Your customers ask</h3><ul class="asks" id="plAsks"></ul></div>
+          <div><h3>So your site gets</h3><ul class="gets" id="plGets"></ul></div>
+          <div class="btns"><button class="btn primary" type="button" id="plSend">Ask Trushaun for this mockup</button></div>
+          <p class="pl-note">This is a sketch of the plan, not your design. Your real mockup is built around your own name, photos, prices and colors, and it is free.</p>
+      </div>
+    </div>
   </div>
 </section>
 
 <section class="band" id="services">
   <div class="wrap split">
-    <div class="side"><h2>What you get</h2><p class="sub">I set it all up and keep it running. You do not need to learn any software.</p></div>
-    <div class="rowlist" id="svc"></div>
+    <div class="side"><h2 class="rv">What you get</h2><p class="sub rv" style="--d:.08s">I set it all up and keep it running. You do not need to learn any software.</p></div>
+    <ol class="svc">
+      <li class="rv"><h3>Your website</h3><p>Your services, prices, hours, photos and reviews on one fast site, built for phones first.</p><span class="inc">Included in Shop Launch</span></li>
+      <li class="rv"><h3>Quote requests to your phone</h3><p>Customers fill in a short form. You get what they need and their number by text or email.</p><span class="inc">Included in Shop Launch</span></li>
+      <li class="rv"><h3>Google Business Profile tune-up</h3><p>Hours, services, photos and your website link set up right, so people nearby can find you and call.</p><span class="inc">Included in Shop Launch</span></li>
+      <li class="rv"><h3>Updates on request</h3><p>New prices, holiday hours, new photos. Text me and I change it.</p><span class="inc">Included in Shop Care</span></li>
+      <li class="rv"><h3>Review requests</h3><p>A simple way to ask every customer for a Google review. No incentives, no fake reviews.</p><span class="inc">Included in Shop Care</span></li>
+    </ol>
   </div>
 </section>
 
-<section class="band wash" id="pricing">
+<section class="band light" id="pricing">
   <div class="wrap">
-    <h2>What it costs</h2>
-    <p class="sub">Two things, and you only need the first. Shop Launch gets your site built and online for one payment. Shop Care is optional monthly upkeep after that.</p>
-    <div class="plans" id="plans"></div>
+    <h2 class="rv">What it costs</h2>
+    <p class="sub rv" style="--d:.08s">Two things, and you only need the first. Shop Launch gets your site built and online for one payment. Shop Care is optional monthly upkeep after that.</p>
+    <div class="plans">
+      <article class="plan feat rv">
+        <h3>Shop Launch <span class="tag">Start here</span></h3>
+        <div class="amt"><b>$349</b>one time</div>
+        <p class="fo fo-only"><span class="spots" aria-hidden="true"></span><b><span class="fo-left">5</span> of 5 founding spots left.</b> The first 5 businesses pay $249 instead of $349. In return I ask for your OK to show your site as an example and a short quote about working with me for this site.</p>
+        <p class="txt">I build your business a website and put it online.</p>
+        <p class="who">For a business with no website, or one that is out of date.</p>
+        <h4>What you get</h4>
+        <ul><li>One mobile-first website with your services, prices, hours, photos and reviews</li><li>Tap-to-call button and a quote form that sends requests to your phone</li><li>Service area and map</li><li>Google Business Profile tune-up: hours, services, photos and your website link</li><li>Set up on your own domain name</li><li>Hosting included. No monthly fee to keep the site online</li><li>Fixes and small changes for 30 days after launch</li></ul>
+        <h4>Not included</h4>
+        <ul class="not"><li>Your domain name. You cover its cost, and it is registered in your name</li><li>Changes after the first 30 days (that is what Shop Care is for)</li><li>Paid ads, logo design or photo shoots</li><li>Any promise about Google rankings</li></ul>
+        <a class="btn primary" href="#contact">Request my free mockup</a>
+      </article>
+      <article class="plan rv" style="--d:.1s">
+        <h3>Shop Care</h3>
+        <div class="amt"><b>$79</b>per month, optional</div>
+        <p class="txt">I keep the site and your Google profile up to date so you never have to touch them.</p>
+        <p class="who">For a business that already has its Driftmark site and wants it kept current.</p>
+        <p class="value">That is about $2.60 a day. A wrong holiday hour or an old price on Google can cost you a customer. I keep those right, so the site is one thing you never have to think about.</p>
+        <h4>What you get</h4>
+        <ul><li>Changes whenever you text me: prices, hours, holiday closures, photos, services</li><li>Google Business Profile kept current</li><li>A simple way to ask every real customer for a Google review</li><li>One-page report each month: what changed, quote requests and new reviews</li><li>Domain handling included (normally $25 a year)</li></ul>
+        <h4>Not included</h4>
+        <ul class="not"><li>A full redesign or a second website</li><li>Paid ads</li><li>Any promise about Google rankings</li></ul>
+        <p class="fineprint">Month to month. Cancel any time and your site stays online and stays yours.</p>
+        <a class="btn ghost" href="#contact">Ask about Shop Care</a>
+      </article>
+    </div>
+
+    <div class="calc rv" id="calc" hidden>
+      <div>
+        <h3>Add it up</h3>
+        <fieldset class="fo-only"><legend>Founding offer</legend>
+          <label class="opt"><input type="checkbox" id="cFo">I'm one of the first 5 businesses ($249 instead of $349)</label>
+        </fieldset>
+        <fieldset><legend>Your domain name</legend>
+          <label class="opt"><input type="radio" name="cDom" value="own" checked>I buy and renew my own domain</label>
+          <label class="opt"><input type="radio" name="cDom" value="tru">Trushaun handles it for me ($25 a year)</label>
+        </fieldset>
+        <fieldset><legend>After launch</legend>
+          <label class="opt"><input type="radio" name="cCare" value="0" checked>Launch only. The site stays online</label>
+          <label class="opt"><input type="radio" name="cCare" value="1">Add Shop Care ($79 a month)</label>
+        </fieldset>
+      </div>
+      <div class="rcpt" aria-live="polite">
+        <h4><span>Driftmark</span><span>Your estimate</span></h4>
+        <dl>
+          <div><dt>Shop Launch, once</dt><dd id="rL">$349</dd></div>
+          <div><dt>Shop Care, each month</dt><dd id="rC">Not added</dd></div>
+          <div><dt>Domain handling, each year</dt><dd id="rD">You handle it</dd></div>
+          <div class="tot"><dt>First 12 months</dt><dd id="rT">$349</dd></div>
+        </dl>
+        <p id="rN">Your domain is separate. You cover its cost and it is registered in your name.</p>
+      </div>
+    </div>
+
     <dl class="qa"><div><dt>Launch only?</dt><dd>That works. You pay $349 once<span class="fo-only"> ($249 if you are one of the first 5 businesses)</span> plus the cost of your own domain, and the site stays online.</dd></div><div><dt>After day 30 without Shop Care?</dt><dd>Nothing changes and nothing is switched off. If you need an update later, text me and I quote it before I touch anything.</dd></div><div><dt>Rather not deal with the domain?</dt><dd>I register and renew it for you, in your name, for a flat $25 a year. It is free while you are on Shop Care.</dd></div><div><dt>Want Shop Care later?</dt><dd>Add it or drop it any month.</dd></div></dl>
   </div>
 </section>
 
-<section class="band" id="process">
+<section class="band coal" id="process">
   <div class="wrap split">
-    <div class="side"><h2>How it goes</h2></div>
-    <ol class="steps" id="steps"></ol>
+    <div class="side"><h2 class="rv">How it goes</h2><p class="sub rv" style="--d:.08s">Four steps. The first one costs you nothing.</p></div>
+    <ol class="steps" id="steps">
+      <span class="rail" aria-hidden="true"><i></i></span>
+      <li><small>Step 1</small><b>Ask for a mockup.</b><span>Tell me your business name. I build a sample site around your services, free.</span></li>
+      <li><small>Step 2</small><b>Send me your details.</b><span>Photos, prices, hours and where quote requests should go. I give you a short checklist.</span></li>
+      <li><small>Step 3</small><b>Look it over, then launch.</b><span>You approve the final site. It goes live, I update your Google profile, and requests start reaching your phone.</span></li>
+      <li><small>Step 4</small><b>Keep it current.</b><span>If you want Shop Care, I handle updates, review requests and a one-page monthly report.</span></li>
+    </ol>
   </div>
 </section>
 
-<section class="band wash about" id="about">
+<section class="band about" id="about">
   <div class="wrap">
-    <h2>Who you're working with</h2>
-    <blockquote>“I'm <span data-c="name"></span>. I live in Indian Head and build websites for local businesses across the DMV. You work with me from the first mockup through launch, and I'm the one who answers when you call or text.”</blockquote>
-    <p class="sig"><b data-c="name"></b>, Driftmark · <span data-c="town"></span></p>
-    <div class="vals"><div><b>No fake reviews, no ranking promises</b><span>Your real Google reviews only. Nobody can honestly guarantee the top spot.</span></div><div><b>Built for phones first</b><span>Most people find a local business on their phone, so that is where every site gets designed.</span></div><div><b>Yours to keep</b><span>Your domain, photos and content stay in your name.</span></div></div>
+    <h2 class="rv" style="font-size:clamp(26px,3vw,34px);color:var(--soft);margin-bottom:22px">Who you're working with</h2>
+    <blockquote id="quote">“I'm Trushaun. I live in Indian Head and build websites for small businesses across the DMV. You work with me from the first mockup through launch, and I'm the one who answers when you call or text.”</blockquote>
+    <p class="sig"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 5h9.5a11 11 0 010 22H7z" fill="#7c5cff"/><path d="M7 21c5 0 6-10 12-10M7 26c7 0 8-10 15-10" fill="none" stroke="#0d0d10" stroke-width="2.6" stroke-linecap="round"/></svg><span><b>Trushaun</b>, Driftmark · Based in Indian Head, MD</span></p>
+    <div class="vals"><div class="rv"><b>No fake reviews, no ranking promises</b><span>Your real Google reviews only. Nobody can honestly guarantee the top spot.</span></div><div class="rv" style="--d:.08s"><b>Built for phones first</b><span>Most people find a business on their phone, so that is where every site gets designed.</span></div><div class="rv" style="--d:.16s"><b>Yours to keep</b><span>Your domain, photos and content stay in your name.</span></div></div>
   </div>
 </section>
 
-<section class="band" id="faq">
+<section class="band coal" id="faq">
   <div class="wrap split">
-    <div class="side"><h2>Common questions</h2><p class="sub">Something else? Call or text and <span data-c="name"></span> answers.</p></div>
-    <div id="faqs"></div>
+    <div class="side"><h2 class="rv">Common questions</h2><p class="sub rv" style="--d:.08s">Something else? Call or text and Trushaun answers.</p></div>
+    <div id="faqs">
+      <details open><summary>What does it cost?</summary><p>Shop Launch is a flat $349, paid once. <span class="fo-only">The first 5 businesses pay $249 in exchange for permission to show their site as an example and a short quote for this site (<span class="fo-left">5</span> of 5 spots left). </span>It covers building the site, putting it online and 30 days of fixes. Shop Care is optional at $79 a month for ongoing changes, Google profile upkeep, review requests and a monthly report. Your domain name is registered in your name and you cover its cost. You can buy it yourself, or I handle it for a flat $25 a year. That fee is waived while you are on Shop Care.</p></details>
+      <details><summary>Do I have to sign up for Shop Care?</summary><p>No. Shop Launch stands on its own and your site stays online with no monthly fee. Shop Care is there if you want me to keep it updated. It is month to month and you can cancel any time.</p></details>
+      <details><summary>What happens after the first 30 days if I skip Shop Care?</summary><p>Your site stays online exactly as it is, with no monthly fee. If you need a change later, text me and I give you a price before doing anything. You can also start Shop Care in any month.</p></details>
+      <details><summary>Do I pay before I see anything?</summary><p>No. You receive a free mockup of your site first. You pay only if you decide to move forward.</p></details>
+      <details><summary>Will this put my business at the top of Google?</summary><p>No one can honestly guarantee rankings. Your site and Google Business Profile are set up correctly, so customers searching for a business like yours can find you and get in touch.</p></details>
+      <details><summary>What do you need from me?</summary><p>A logo or a photo of your business, 5 to 10 photos of your work, your services with prices (or "call for quote"), your hours and service area, and where quote requests should be sent.</p></details>
+      <details><summary>Who owns the website?</summary><p>You do. Your domain is registered in your name, and your photos and content remain yours.</p></details>
+      <details><summary>I already have a Facebook page. Why add a website?</summary><p>Keep the Facebook page. A website appears when customers search Google, reaches people who do not use Facebook, and puts your prices, hours and quote form in one place.</p></details>
+    </div>
   </div>
 </section>
 
 <section class="band contact" id="contact">
+  <svg class="drift2" viewBox="0 0 1100 520" aria-hidden="true"><path d="M-20 430C330 430 400 90 1120 90"/><path d="M-20 510C380 510 470 170 1120 170"/></svg>
   <div class="wrap">
     <div>
-      <h2>See your site before you spend a dollar</h2>
-      <p class="sub">Send me your business name. I build a sample site around your services and text you a link to look at on your phone. No cost, no obligation.</p>
-      <div class="ways" id="ways"></div>
+      <h2 class="rv">See your site before you spend a dollar</h2>
+      <p class="sub rv" style="--d:.08s">Send me your business name. I build a sample site around your services and text you a link to look at on your phone. No cost, no obligation.</p>
+      <div class="ways rv" style="--d:.14s">
+        <a class="way" href="sms:+18548552155"><span><b>Text (854) 855-2155</b><small>The fastest way to reach me</small></span><i aria-hidden="true">→</i></a>
+        <a class="way" href="tel:+18548552155"><span><b>Call (854) 855-2155</b><small>Leave a voicemail any time</small></span><i aria-hidden="true">→</i></a>
+        <a class="way" href="mailto:driftmarkmd@gmail.com"><span><b>driftmarkmd@gmail.com</b><small>For detailed questions</small></span><i aria-hidden="true">→</i></a>
+      </div>
     </div>
-    <form id="form" novalidate>
+    <form id="form" class="rv" style="--d:.1s" novalidate>
       <h3>Request your free mockup</h3>
       <p class="small">Sending opens a text message with your details filled in.</p>
-      <div class="row"><label>Your name<input name="n" autocomplete="name"></label><label>Business name<input name="s"></label></div>
-      <div class="row"><label>Type of business<select name="t"><option>Auto repair</option><option>Detailing</option><option>Salon or barber</option><option>Contractor or home services</option><option>Restaurant or food</option><option>Something else</option></select></label><label>Town<input name="w" placeholder="Waldorf"></label></div>
-      <label>Anything else I should know?<textarea name="m" placeholder="We have a Facebook page but no website."></textarea></label>
+      <div class="row"><label class="f">Your name<input name="n" autocomplete="name"></label><label class="f">Business name<input name="s" autocomplete="organization"></label></div>
+      <div class="row"><label class="f">Type of business<select name="t"><option>Auto repair</option><option>Detailing</option><option>Salon or barber</option><option>Contractor or home services</option><option>Restaurant or food</option><option>Shop that ships</option><option>Studio or professional</option><option>Something else</option></select></label><label class="f">Town<input name="w" placeholder="Waldorf" autocomplete="address-level2"></label></div>
+      <label class="f">Anything else I should know?<textarea name="m" placeholder="We have a Facebook page but no website."></textarea></label>
       <button class="btn primary" type="submit">Request my mockup</button>
     </form>
   </div>
@@ -340,210 +742,198 @@ footer nav{display:flex;gap:20px}
 
 </main>
 
-<footer><div class="wrap">
-  <span>© <span id="yr"></span> Driftmark · <span data-c="area"></span></span>
-  <nav aria-label="Footer"><a href="#work">Example sites</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a></nav>
-</div></footer>
+<footer id="foot">
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a class="logo" href="#top" aria-label="Driftmark, back to top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 5h9.5a11 11 0 010 22H7z" fill="#7c5cff"/><path d="M7 21c5 0 6-10 12-10M7 26c7 0 8-10 15-10" fill="none" stroke="#0d0d10" stroke-width="2.6" stroke-linecap="round"/></svg><span class="wm">Driftmark</span></a><p style="margin-top:10px">Websites for small businesses. Serving the DMV · Based in Southern Maryland.</p></div>
+      <div><h3>On this page</h3><ul><li><a href="#work">Example sites</a></li><li><a href="#plan">Plan yours</a></li><li><a href="#services">What you get</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#process">How it goes</a></li><li><a href="#faq">Questions</a></li></ul></div>
+      <div><h3>Example sites</h3><ul><li><a href="work/mobile-detailing/">Mirrorline Mobile Detail</a></li><li><a href="work/coffee-roaster/">Longhand Coffee Roasters</a></li><li><a href="work/interior-studio/">Larkmoor Interiors</a></li><li><a href="driftmark-demo/#repair">Hilltop Auto Repair</a></li><li><a href="driftmark-demo/#detailing">Riverside Shine</a></li></ul></div>
+      <div><h3>Reach Trushaun</h3><ul><li><a href="sms:+18548552155">Text (854) 855-2155</a></li><li><a href="tel:+18548552155">Call (854) 855-2155</a></li><li><a href="mailto:driftmarkmd@gmail.com">driftmarkmd@gmail.com</a></li></ul></div>
+    </div>
+    <p class="legal"><span>© <span id="yr">2026</span> Driftmark · Indian Head, Maryland</span><span>Example sites are made-up businesses, labeled on each page.</span></p>
+  </div>
+  <div class="bigwm" aria-hidden="true">Driftmark</div>
+</footer>
 
-<div class="mbar" id="mbar"><a class="btn ghost" data-c="telLink" href="#contact">Call</a><a class="btn primary" href="#contact">Free mockup</a></div>
+<div class="mbar" id="mbar"><a class="btn ghost" href="tel:+18548552155">Call</a><a class="btn ghost" href="sms:+18548552155">Text</a><a class="btn primary" href="#contact">Free mockup</a></div>
 
 <script>
-
 /* =====================================================================
-   DATA: edit this block to change the site.
-   - CONTACT: name, phone and email shown across the site.
-   - WORK: one entry per example site. Add a new object to add a tab.
-           status:'live' shows the site in the viewer; status:'soon' shows a "coming soon" tab.
-   - SERVICES: add an object to add a service card. status:'soon' shows it dashed as "Coming soon".
-   - PLANS, STEPS, FAQS: same idea.
+   SETTINGS. All other copy is plain HTML above.
+   FOUNDING_LEFT: when a business signs, lower it by one (5, 4, 3 ...).
+   At 0 the founding offer disappears from the whole page by itself.
    ===================================================================== */
-const CONTACT={
-  name:'Trushaun',town:'Based in Indian Head, MD',
-  area:'Serving the DMV · Based in Southern Maryland',
-  phone:'(854) 855-2155',tel:'+18548552155',
-  email:'driftmarkmd@gmail.com',
-  hours:'The fastest way to reach me'
-};
+const FOUNDING_LEFT=5, FOUNDING_TOTAL=5;
+const CONTACT={name:'Trushaun',tel:'+18548552155'};
 
-const WORK=[
-  {id:'repair',status:'live',name:'Hilltop Auto Repair',kind:'Auto repair',color:'#c8271a',letter:'H',
-   url:'https://driftmarkmd.com/driftmark-demo/#repair',
-   poster:'img/repair-desk.jpg',posterPhone:'img/repair-phone.jpg',
-   blurb:'For a neighborhood repair shop that wants more booked jobs and fewer "how much for brakes?" calls.',
-   points:['Phone number and today\'s hours at the very top','A price list for common jobs','Quote form that asks for the vehicle and the problem','Service-area map and Google reviews']},
-  {id:'detailing',status:'live',name:'Riverside Shine',kind:'Mobile detailing',color:'#ffd400',letter:'R',
-   url:'https://driftmarkmd.com/driftmark-demo/#detailing',
-   poster:'img/detailing-desk.jpg',posterPhone:'img/detailing-phone.jpg',
-   blurb:'For a mobile detailer who wants the calendar full without answering the same questions all day.',
-   points:['Three packages with prices and add-ons','Before and after slider','Booking request with vehicle details','Black and yellow, like the van']}
-];
-
-const ICONS={
-  site:'<path d="M3 5h18v14H3zM3 9h18"/>',
-  phone:'<path d="M7 3h10v18H7zM11 18h2"/>',
-  map:'<path d="M12 21s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',
-  chat:'<path d="M4 4h16v12H8l-4 4z"/>',
-  star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
-  wrench:'<path d="M14.5 6.5a4 4 0 005 5L13 18l-3-3 6.5-6.5zM10 15l-5 5"/>',
-  spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/>'
-};
-const SERVICES=[
-  {icon:'site',name:'Shop website',text:'Your services, prices, hours, photos and reviews on one fast page, built for phones first.',inc:'Shop Launch'},
-  {icon:'chat',name:'Quote requests to your phone',text:'Customers fill in a short form. You get the vehicle, the problem and their number by text or email.',inc:'Shop Launch'},
-  {icon:'map',name:'Google Business Profile tune-up',text:'Hours, services, photos and your website link set up right, so people nearby can find you and call.',inc:'Shop Launch'},
-  {icon:'wrench',name:'Updates on request',text:'New prices, holiday hours, new photos. Text me and I change it.',inc:'Shop Care'},
-  {icon:'star',name:'Review requests',text:'A simple way to ask every customer for a Google review. No incentives, no fake reviews.',inc:'Shop Care'}
-];
-
-/* FOUNDING OFFER. When a shop signs, lower `left` by one (5, 4, 3 ...).
-   At 0 the offer disappears from the whole page by itself. */
-const FOUNDING={total:5,left:5,price:'$249'};
-
-const PLANS=[
-  {name:'Shop Launch',price:'$349',per:'one time',featured:true,tag:'Start here',
-   text:'I build your business a website and put it online.',
-   who:'For a business with no website, or one that is out of date.',
-   items:['One mobile-first website with your services, prices, hours, photos and reviews','Tap-to-call button and a quote form that sends requests to your phone','Service area and map','Google Business Profile tune-up: hours, services, photos and your website link','Set up on your own domain name','Hosting included. No monthly fee to keep the site online','Fixes and small changes for 30 days after launch'],
-   not:['Your domain name. You cover its cost, and it is registered in your name','Changes after the first 30 days (that is what Shop Care is for)','Paid ads, logo design or photo shoots','Any promise about Google rankings'],
-   offer:true,
-   cta:'Request my free mockup'},
-  {name:'Shop Care',price:'$79',per:'per month, optional',
-   text:'I keep the site and your Google profile up to date so you never have to touch them.',
-   who:'For a business that already has its Driftmark site and wants it kept current.',
-   value:'That is about $2.60 a day. A wrong holiday hour or an old price on Google can cost you a customer. I keep those right, so the site is one thing you never have to think about.',
-   items:['Changes whenever you text me: prices, hours, holiday closures, photos, services','Google Business Profile kept current','A simple way to ask every real customer for a Google review','One-page report each month: what changed, quote requests and new reviews','Domain handling included (normally $25 a year)'],
-   not:['A full redesign or a second website','Paid ads','Any promise about Google rankings'],
-   fine:'Month to month. Cancel any time and your site stays online and stays yours.',
-   cta:'Ask about Shop Care'}
-];
-
-const STEPS=[
-  ['Ask for a mockup.','Tell me your business name. I build a sample site around your services, free.'],
-  ['Send me your details.','Photos, prices, hours and where quote requests should go. I give you a short checklist.'],
-  ['Look it over, then launch.','You approve the final site. It goes live, I update your Google profile, and requests start reaching your phone.'],
-  ['Keep it current.','If you want Shop Care, I handle updates, review requests and a one-page monthly report.']
-];
-
-const FAQS=[
-  ['What does it cost?','Shop Launch is a flat $349, paid once. '+(FOUNDING.left>0?'The first '+FOUNDING.total+' businesses pay '+FOUNDING.price+' in exchange for permission to show their site as an example and a short quote for this site ('+FOUNDING.left+' of '+FOUNDING.total+' spots left). ':'')+'It covers building the site, putting it online and 30 days of fixes. Shop Care is optional at $79 a month for ongoing changes, Google profile upkeep, review requests and a monthly report. Your domain name is registered in your name and you cover its cost. You can buy it yourself, or I handle it for a flat $25 a year. That fee is waived while you are on Shop Care.'],
-  ['Do I have to sign up for Shop Care?','No. Shop Launch stands on its own and your site stays online with no monthly fee. Shop Care is there if you want me to keep it updated. It is month to month and you can cancel any time.'],
-  ['What happens after the first 30 days if I skip Shop Care?','Your site stays online exactly as it is, with no monthly fee. If you need a change later, text me and I give you a price before doing anything. You can also start Shop Care in any month.'],
-  ['Do I pay before I see anything?','No. You receive a free mockup of your site first. You pay only if you decide to move forward.'],
-  ['Will this put my business at the top of Google?','No one can honestly guarantee rankings. Your site and Google Business Profile are set up correctly, so customers searching for a business like yours can find you and get in touch.'],
-  ['What do you need from me?','A logo or a photo of your business, 5 to 10 photos of your work, your services with prices (or "call for quote"), your hours and service area, and where quote requests should be sent.'],
-  ['Who owns the website?','You do. Your domain is registered in your name, and your photos and content remain yours.'],
-  ['I already have a Facebook page. Why add a website?','Keep the Facebook page. A website appears when customers search Google, reaches people who do not use Facebook, and puts your prices, hours and quote form in one place.']
-];
-
-/* ============================ end of DATA ============================ */
-
-const $=s=>document.querySelector(s);
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const svg=(d,extra='')=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${extra}>${d}</svg>`;
-
-/* contact bindings */
-const smsLink='sms:'+CONTACT.tel, telLink='tel:'+CONTACT.tel;
-document.querySelectorAll('[data-c]').forEach(el=>{
-  const k=el.dataset.c;
-  if(k==='smsLink')el.href=smsLink;else if(k==='telLink')el.href=telLink;else el.textContent=CONTACT[k];
-});
-document.querySelectorAll('.hcall [data-c=phone]').forEach(el=>{el.textContent=CONTACT.phone;
-});
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 $('#yr').textContent=new Date().getFullYear();
-$('#ways').innerHTML=[
-  [smsLink,ICONS.chat,'Text '+CONTACT.phone,CONTACT.hours],
-  [telLink,'<path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25c1.1.37 2.3.57 3.6.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/>','Call '+CONTACT.phone,'Leave a voicemail any time'],
-  ['mailto:'+CONTACT.email,'<path d="M3 5h18v14H3z"/><path d="M3 6l9 7 9-7"/>',CONTACT.email,'For detailed questions']
-].map(([h,i,b,s])=>`<a class="way" href="${esc(h)}"><b>${esc(b)}</b><small>${esc(s)}</small></a>`).join('');
 
+/* founding offer */
+if(FOUNDING_LEFT>0){
+  $$('.fo-left').forEach(e=>e.textContent=FOUNDING_LEFT);
+  $$('.spots').forEach(e=>e.innerHTML=Array.from({length:FOUNDING_TOTAL},(_,i)=>`<i class="${i<FOUNDING_TOTAL-FOUNDING_LEFT?'':'open'}"></i>`).join(''));
+}else $$('.fo-only').forEach(e=>e.remove());
 
-/* services */
-$('#svc').innerHTML=SERVICES.map(s=>`<article class="s${s.status==='soon'?' soon':''}"><span class="ic">${svg(ICONS[s.icon]||ICONS.spark)}</span><h3>${esc(s.name)}</h3><p>${esc(s.text)}</p><span class="in">${s.status==='soon'?'Coming soon':'Included in '+esc(s.inc)}</span></article>`).join('');
+/* reveals */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
+$$('.rv').forEach(e=>io.observe(e));
 
-/* founding offer counter */
-const foHTML=`<span class="spots" aria-hidden="true">${Array.from({length:FOUNDING.total},(_,i)=>`<i class="${i<FOUNDING.total-FOUNDING.left?'':'open'}"></i>`).join('')}</span><b>${FOUNDING.left} of ${FOUNDING.total} founding spots left.</b>`;
-if(FOUNDING.left>0){const h=$('#foHero');h.hidden=false;h.innerHTML=foHTML+` ${FOUNDING.price} instead of $349 for the first ${FOUNDING.total} businesses.`}
-else document.querySelectorAll('.fo-only').forEach(e=>e.remove());
+/* nav: active section, mobile menu */
+const links=$$('#mainnav a');
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.getAttribute('href')==='#'+e.target.id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}),{rootMargin:'-45% 0px -50% 0px'});
+$$('main section[id]').forEach(s=>spy.observe(s));
+const burger=$('#burger'), menu=$('#menu');
+const setMenu=o=>{burger.setAttribute('aria-expanded',o);menu.classList.toggle('open',o);document.body.style.overflow=o?'hidden':''};
+burger.addEventListener('click',()=>setMenu(burger.getAttribute('aria-expanded')!=='true'));
+menu.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){setMenu(false);burger.focus()}});
+matchMedia('(min-width:1021px)').addEventListener('change',()=>setMenu(false));
 
-/* plans */
-$('#plans').innerHTML=PLANS.map(p=>`<article class="plan${p.featured?' feat':''}"><h3>${esc(p.name)}${p.tag?` <span class="tag">${esc(p.tag)}</span>`:''}</h3><div class="amt"><b>${esc(p.price)}</b>${esc(p.per)}</div>${p.offer&&FOUNDING.left>0?`<p class="fineprint offer">${foHTML} The first ${FOUNDING.total} businesses pay ${FOUNDING.price} instead of ${esc(p.price)}. In return I ask for your OK to show your site as an example and a short quote about working with me for this site.</p>`:''}<p>${esc(p.text)}</p><p class="who">${esc(p.who)}</p>${p.value?`<p class="value">${esc(p.value)}</p>`:''}<h4>What you get</h4><ul>${p.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul><h4>Not included</h4><ul class="not">${p.not.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>${p.fine?`<p class="fineprint">${esc(p.fine)}</p>`:''}<a class="btn ${p.featured?'primary':'ghost'}" href="#contact">${esc(p.cta)}</a></article>`).join('');
-
-/* steps + faq */
-$('#steps').innerHTML=STEPS.map(([h,p])=>`<li><b>${esc(h)}</b> ${esc(p)}</li>`).join('');
-$('#faqs').innerHTML=FAQS.map(([q,a],i)=>`<details${i===0?' open':''}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
-
-/* work viewer */
-const DESK_W=1280, DESK_H=800, PHONE_W=390, PHONE_H=780;
-const mq=matchMedia('(max-width:760px)');
-let cur=WORK[0], mode=mq.matches?'phone':'desk', seen=false;
-const tabsEl=$('#tabs'), panel=$('#panel');
-tabsEl.innerHTML=WORK.map(w=>`<button class="tab${w.status==='soon'?' soon':''}" role="tab" id="tab-${w.id}" aria-selected="false" aria-controls="panel" style="--sw:${w.color||'var(--tide)'}"><span><b>${esc(w.name)}</b><small>${esc(w.kind)}</small></span></button>`).join('');
-tabsEl.addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;select(WORK.find(w=>'tab-'+w.id===b.id))});
-tabsEl.addEventListener('keydown',e=>{if(!/Arrow(Left|Right)/.test(e.key))return;const i=WORK.indexOf(cur),n=WORK[(i+(e.key==='ArrowRight'?1:WORK.length-1))%WORK.length];select(n);$('#tab-'+n.id).focus()});
-
-function select(w){
-  cur=w;
-  WORK.forEach(x=>$('#tab-'+x.id).setAttribute('aria-selected',x===w));
-  const tb=$('#tab-'+w.id);tabsEl.scrollTo({left:tb.offsetLeft-tabsEl.offsetLeft-8,behavior:'smooth'});
-  panel.style.setProperty('--sw',w.color||'var(--tide)');
-  if(w.status==='soon'){
-    panel.innerHTML=`<div class="soonbox"><div><h3>${esc(w.name)}</h3><p>${esc(w.blurb)}</p><a class="btn primary" href="#contact">Get a free mockup</a></div></div>`;
-    return;
-  }
-  panel.innerHTML=`<div class="viewer">
-    <div class="info"><h3>${esc(w.name)}</h3><span class="kind">${esc(w.kind)} · example</span><p>${esc(w.blurb)}</p>
-      <ul>${w.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>
-      <div class="btns"><a class="btn primary" href="${esc(w.url)}" target="_blank" rel="noopener">Open full site</a><a class="btn ghost" href="#contact">Request one for my business</a></div>
-      <p class="disc">Sample business, photos and reviews, shown for demonstration. Designed and built by Driftmark.</p></div>
-    <div class="screen">
-      <div class="devs"><div class="seg" role="group" aria-label="Preview size">
-        <button type="button" data-m="phone" aria-pressed="${mode==='phone'}">${svg(ICONS.phone)}Phone</button>
-        <button type="button" data-m="desk" aria-pressed="${mode==='desk'}">${svg('<path d="M3 4h18v12H3zM8 20h8M12 16v4"/>')}Desktop</button></div>
-        <a href="${esc(w.url)}" target="_blank" rel="noopener">New tab ↗</a></div>
-      <div class="frame"><div class="bar">${esc(w.url.replace(/^https?:\/\//,''))}</div>
-        <div class="port"><img class="poster" alt="Preview of the ${esc(w.name)} example site"><div class="spin"></div></div></div>
-    </div></div>`;
-  panel.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;panel.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));layout(true)}));
-  layout(true);
+/* example sites: tabs */
+const picks=$$('.pick'), sites=$$('.site');
+$('#picks').hidden=false;$$('.try').forEach(t=>t.hidden=false);
+function pick(id,focus){
+  picks.forEach(p=>{const on=p.id==='pick-'+id;p.setAttribute('aria-selected',on);p.tabIndex=on?0:-1;if(on){if(focus)p.focus();const box=$('#picks');box.scrollTo({left:p.offsetLeft-box.offsetLeft-20,behavior:calm?'auto':'smooth'})}});
+  sites.forEach(s=>{const on=s.id==='site-'+id;s.hidden=!on;s.classList.toggle('show',on)});
 }
+picks.forEach((p,i)=>{
+  p.addEventListener('click',()=>pick(p.id.slice(5)));
+  p.addEventListener('keydown',e=>{if(!/Arrow(Left|Right)/.test(e.key))return;e.preventDefault();pick(picks[(i+(e.key==='ArrowRight'?1:picks.length-1))%picks.length].id.slice(5),true)});
+});
+pick('mirrorline');
+$$('#fan a').forEach(a=>a.addEventListener('click',()=>pick(a.dataset.pick)));
 
-/* Fit the live site into the frame. Desktop mode renders at 1280px wide and scales down. */
-function layout(reload){
-  const w=cur; if(!w||w.status==='soon')return;
-  const frame=panel.querySelector('.frame'), port=panel.querySelector('.port'), poster=port.querySelector('.poster');
-  const phone=mode==='phone';
-  frame.classList.toggle('is-phone',phone);
-  poster.src=phone?w.posterPhone:w.poster;
-  const vw=phone?PHONE_W:DESK_W, vh=phone?PHONE_H:DESK_H;
-  const box=port.clientWidth||frame.clientWidth;
-  const s=Math.min(1,box/vw);
-  port.style.height=Math.round(vh*s)+'px';
+/* example sites: live viewer. Desktop mode renders at 1280px wide and scales down. */
+const dlg=$('#live'), port=$('#port'), poster=$('#poster');
+let cur=null, mode='desk';
+function fit(reload){
+  if(!cur||!dlg.open)return;
+  const phone=mode==='phone', vw=phone?390:1280, vh=phone?760:800;
+  const maxW=$('.dbody').clientWidth-28, maxH=innerHeight*.94-$('.dhead').offsetHeight-30;
+  const s=Math.min(1,maxW/vw,maxH/vh);
+  port.style.width=Math.round(vw*s)+'px';port.style.height=Math.round(vh*s)+'px';
+  poster.src=cur.querySelector(phone?'.ph img':'.shot img').getAttribute('src');
   let f=port.querySelector('iframe');
   if(reload&&f){f.remove();f=null;port.classList.remove('loaded')}
-  if(!f&&seen){
-    f=document.createElement('iframe');
-    f.title=w.name+' example site';f.loading='lazy';
-    f.addEventListener('load',()=>port.classList.add('loaded'));
-    f.src=w.url;port.appendChild(f);
-  }
-  if(f){f.style.width=vw+'px';f.style.height=vh+'px';f.style.transform=`scale(${s})`}
+  if(!f){f=document.createElement('iframe');f.title=cur.dataset.name+' example site';f.addEventListener('load',()=>port.classList.add('loaded'));f.src=cur.dataset.url;port.appendChild(f)}
+  f.style.width=vw+'px';f.style.height=vh+'px';f.style.transform=`scale(${s})`;
 }
-new ResizeObserver(()=>layout(false)).observe(panel);
-/* only load the live site once the section is close, to save mobile data */
-new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){seen=true;layout(false);o.disconnect()}},{rootMargin:'300px'}).observe(panel);
-select(WORK[0]);
+function openLive(site){
+  cur=site;mode=innerWidth<760?'phone':'desk';
+  $('#liveName').firstChild.textContent=site.dataset.name;$('#liveOpen').href=site.dataset.url;
+  $$('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));
+  dlg.showModal();fit(true);
+}
+if(dlg.showModal){
+  $$('[data-live]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openLive(a.closest('.site'))}));
+  $$('.seg button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;$$('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));fit(true)}));
+  $('#liveX').addEventListener('click',()=>dlg.close());
+  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+  dlg.addEventListener('close',()=>{const f=port.querySelector('iframe');if(f)f.remove();port.classList.remove('loaded')});
+  addEventListener('resize',()=>fit(false));
+}
 
-/* form: opens a text to Trushaun with the details filled in */
-$('#form').addEventListener('submit',e=>{
-  e.preventDefault();const d=new FormData(e.target);
-  const body=`Hi ${CONTACT.name}, I'd like a free website mockup.\nName: ${d.get('n')||'-'}\nBusiness: ${d.get('s')||'-'} (${d.get('t')})\nTown: ${d.get('w')||'-'}\n${d.get('m')||''}`.trim();
-  location.href=`${smsLink}${/iPhone|iPad|Mac/.test(navigator.userAgent)?'&':'?'}body=${encodeURIComponent(body)}`;
+/* site planner */
+const TYPES=[
+  {k:'Auto repair',bg:'#f4f2ee',ink:'#16161a',ac:'#c8271a',on:'#fff',line:'Repairs priced before we start.',act:'Call the shop',
+   asks:['How much for brakes?','Are you open right now?','Can you look at it today?'],
+   gets:[['Price list for common jobs'],['Open-now status and today\'s hours',1],['Quote form that asks for the vehicle and the problem',1],['Photos of the shop and the work'],['Map, directions and Google reviews'],['Questions people call about']]},
+  {k:'Detailing',bg:'#0f0f11',ink:'#f1ede4',ac:'#ffd400',on:'#111',line:'We come to you with our own water and power.',act:'Book a detail',
+   asks:['How much for my car?','Do you come to me?','When can you fit me in?'],
+   gets:[['Packages with prices and add-ons'],['Quote builder that totals the job',1],['ZIP check for your service area',1],['Before and after photos'],['Booking request with vehicle details'],['Questions people ask first']]},
+  {k:'Salon or barber',bg:'#f7efe9',ink:'#2a1b1b',ac:'#7a2e3a',on:'#fff',line:'Cuts, color and walk-ins welcome.',act:'Book a chair',
+   asks:['What do you charge?','Who would I be sitting with?','Can I get in this week?'],
+   gets:[['Service menu with prices',1],['Your stylists or barbers and their days'],['Booking link or request form',1],['Photo wall of real work'],['Hours with open-now status'],['Where to park and how to find you']]},
+  {k:'Contractor or home services',bg:'#eef0ea',ink:'#18201b',ac:'#1f5a3d',on:'#fff',line:'Licensed work, quoted in writing.',act:'Get an estimate',
+   asks:['Do you do my kind of job?','Do you work in my town?','Roughly what will it cost?'],
+   gets:[['Project gallery sorted by job type',1],['Service-area check',1],['Price ranges for common jobs'],['Estimate request that takes photos of the job'],['Your real license and insurance details'],['How a job goes, step by step']]},
+  {k:'Restaurant or food',bg:'#fff6e6',ink:'#231a10',ac:'#d9480f',on:'#fff',line:'Hot, fresh and ready when you get here.',act:'Call in an order',
+   asks:['What is on the menu?','Are you open right now?','Can I order ahead?'],
+   gets:[['Full menu with prices and filters',1],['Open-now status and today\'s hours',1],['Call-ahead button or your ordering link'],['Photos of the food'],['Map, parking and catering details'],['Specials you can change by text']]},
+  {k:'Shop that ships',bg:'#f3ecdf',ink:'#1b1712',ac:'#e8501c',on:'#fff',line:'Made in small batches, shipped to your door.',act:'Shop now',
+   asks:['What is it like?','When does it ship and what does shipping cost?','Can I reorder easily?'],
+   gets:[['Product grid with filters',1],['Bag that links to your checkout',1],['Shipping days, costs and returns'],['How it is made, with photos'],['Subscription or reorder builder'],['Wholesale or bulk inquiry form']]},
+  {k:'Studio or professional',bg:'#ece7dc',ink:'#20241f',ac:'#2f4a3c',on:'#f4efe4',line:'By appointment. Start with a conversation.',act:'Start a project',
+   asks:['Is your work my style?','What does it cost?','How does working with you go?'],
+   gets:[['Project viewer with filters',1],['Service tiers with price ranges'],['Your process, step by step'],['Short fit check or quiz',1],['About you, with real credentials'],['Inquiry form with the right questions']]},
+  {k:'Something else',bg:'#15151a',ink:'#f1ede4',ac:'#7c5cff',on:'#fff',line:'Tell me what you do and I plan it around that.',act:'Get in touch',
+   asks:['What exactly do you do?','Where are you and when are you open?','What does it cost?'],
+   gets:[['What you do, in plain words'],['Prices or price ranges'],['One tool built for your customers',1],['Photos of your real work'],['Hours, area and open-now status',1],['The questions you get asked every day']]}
+];
+let plType=TYPES[0];
+const plName=$('#plName'), plTown=$('#plTown'), scr=$('#scr');
+$('#planner').hidden=false;
+$('#plTypes').innerHTML=TYPES.map((t,i)=>`<button type="button" class="chip" aria-pressed="${i===0}" data-i="${i}">${esc(t.k)}</button>`).join('');
+function names(){const n=plName.value.trim()||'Your Business';$('#scName').textContent=n;$('#scBig').textContent=n;$('#scKind').textContent=plType.k+(plTown.value.trim()?' · '+plTown.value.trim():'')}
+function drawPlan(){
+  const t=plType;
+  scr.style.cssText=`--s-bg:${t.bg};--s-ink:${t.ink};--s-ac:${t.ac};--s-on:${t.on}`;
+  $('#scLine').textContent=t.line;$('#scAct').textContent=t.act;
+  $('#plAsks').innerHTML=t.asks.map(a=>`<li>“${esc(a)}”</li>`).join('');
+  $('#plGets').innerHTML=t.gets.map(([g,u])=>`<li><span>${esc(g)}</span>${u?'<em>They can use it</em>':''}</li>`).join('');
+  $('#scBlocks').innerHTML=t.gets.map(([g,u],i)=>{
+    const vis=/photo|gallery|grid|viewer/i.test(g)?'<span class="tiles"><i></i><i></i><i></i><i></i></span>':/price|menu|package|tier/i.test(g)?'<span class="rows"><i></i><i></i><i></i></span>':'<s></s>';
+    return `<div class="bl" style="--i:${i};--w:${[72,54,84,46,66,58][i]}%"><b>${esc(g.split(/ with | that | and |,/)[0])}</b>${u?'<u>Try it</u>':''}${vis}</div>`}).join('');
+  names();
+}
+$('#plTypes').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;plType=TYPES[b.dataset.i];$$('#plTypes .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));drawPlan()});
+plName.addEventListener('input',names);plTown.addEventListener('input',names);
+drawPlan();
+const form=$('#form');
+$('#plSend').addEventListener('click',()=>{
+  form.s.value=plName.value.trim();form.w.value=plTown.value.trim();form.t.value=plType.k;
+  if(!form.m.value)form.m.value='Planner: '+plType.gets.map(g=>g[0]).slice(0,3).join('; ')+'.';
+  $('#contact').scrollIntoView({behavior:calm?'auto':'smooth'});
+  setTimeout(()=>form.n.focus({preventScroll:true}),calm?0:700);
 });
 
-/* mobile bar shows once the hero buttons scroll away */
-const mbar=$('#mbar');
-const onScroll=()=>mbar.classList.toggle('on',scrollY>innerHeight*.7&&scrollY<document.body.scrollHeight-innerHeight*1.6);
-addEventListener('scroll',onScroll,{passive:true});onScroll();
+/* cost calculator */
+$('#calc').hidden=false;
+function addUp(){
+  const fo=$('#cFo')&&$('#cFo').checked, own=$('input[name=cDom]:checked').value==='own', care=$('input[name=cCare]:checked').value==='1';
+  const launch=fo?249:349, dom=(!own&&!care)?25:0;
+  $('#rL').textContent='$'+launch;
+  $('#rC').textContent=care?'$79':'Not added';
+  $('#rD').textContent=own?'You handle it':care?'Free with Shop Care':'$25';
+  $('#rT').textContent='$'+(launch+dom+(care?79*12:0)).toLocaleString('en-US');
+  $('#rN').textContent=own?'Your domain is separate. You cover its cost and it is registered in your name.':'I register and renew your domain for you, in your name.'+(care?' The $25 fee is waived while you are on Shop Care.':'');
+}
+$('#calc').addEventListener('change',addUp);addUp();
+
+/* about: the quote lights up word by word */
+const q=$('#quote');
+q.innerHTML=q.textContent.trim().split(' ').map(w=>`<span>${esc(w)}</span>`).join(' ');
+const qs=[...q.children];
+
+/* form: opens a text to Trushaun with the details filled in */
+form.addEventListener('submit',e=>{
+  e.preventDefault();const d=new FormData(form);
+  const body=`Hi ${CONTACT.name}, I'd like a free website mockup.\nName: ${d.get('n')||'-'}\nBusiness: ${d.get('s')||'-'} (${d.get('t')})\nTown: ${d.get('w')||'-'}\n${d.get('m')||''}`.trim();
+  location.href=`sms:${CONTACT.tel}${/iPhone|iPad|Mac/.test(navigator.userAgent)?'&':'?'}body=${encodeURIComponent(body)}`;
+});
+
+/* one scroll handler: hero parallax, steps progress, quote, mobile bar, footer wordmark */
+const fan=$('#fan'), steps=$('#steps'), lis=$$('#steps li'), mbar=$('#mbar'), foot=$('#foot'), contact=$('#contact');
+let tick=false;
+function frame(){
+  tick=false;const vh=innerHeight;
+  if(!calm&&scrollY<vh*1.3)fan.style.setProperty('--p',Math.min(1,scrollY/vh).toFixed(3));
+  const r=steps.getBoundingClientRect();
+  if(r.top<vh&&r.bottom>0){
+    steps.style.setProperty('--prog',Math.max(0,Math.min(1,(vh*.6-r.top)/r.height)).toFixed(3));
+    lis.forEach(li=>li.classList.toggle('on',li.getBoundingClientRect().top<vh*.62));
+  }
+  const qr=q.getBoundingClientRect();
+  if(qr.top<vh&&qr.bottom>0){const n=Math.ceil(Math.max(0,Math.min(1,(vh*.82-qr.top)/(vh*.42)))*qs.length);qs.forEach((s,i)=>s.classList.toggle('lit',i<n))}
+  const fr=foot.getBoundingClientRect();
+  if(fr.top<vh)foot.style.setProperty('--foot',Math.max(0,Math.min(1,(vh-fr.top)/fr.height)).toFixed(3));
+  mbar.classList.toggle('on',scrollY>vh*.7&&contact.getBoundingClientRect().top>vh*.5);
+}
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(frame)}},{passive:true});
+addEventListener('resize',frame);frame();
 </script>
 </body>
 </html>

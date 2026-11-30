@@ -1,0 +1,1 @@
+Fonts from Fontsource (npm), SIL Open Font License 1.1.

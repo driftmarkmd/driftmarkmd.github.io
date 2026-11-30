@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Larkmoor Interiors | Interior design in Alexandria, VA and single rooms by mail (example site)</title>
+<meta name="description" content="Example site by Driftmark. Larkmoor is a made-up interior design studio in Alexandria, VA: browse projects, compare services, get a budget range and take the style quiz.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1f2a24">
+<meta property="og:title" content="Larkmoor Interiors (example site)">
+<meta property="og:description" content="A made-up interior design studio used to show what a Driftmark site can do.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231f2a24'/%3E%3Cpath d='M16 5a11 11 0 0 1 11 11v11H5V16A11 11 0 0 1 16 5z' fill='%23b5532f'/%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" href="fonts/gloock-latin-400-normal.woff2" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Larkmoor Interiors (example)","description":"Made-up example business used to demonstrate a Driftmark site. Not a real design studio.","telephone":"+1-703-555-0134","address":{"@type":"PostalAddress","addressLocality":"Alexandria","addressRegion":"VA","addressCountry":"US"},"areaServed":["Washington DC","Northern Virginia","Maryland","US"]}
+</script>
+<style>
+@font-face{font-family:"Gloock";font-weight:400;font-display:swap;src:url(fonts/gloock-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Hanken";font-weight:400;font-display:swap;src:url(fonts/hanken-grotesk-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Hanken";font-weight:500;font-display:swap;src:url(fonts/hanken-grotesk-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Hanken";font-weight:700;font-display:swap;src:url(fonts/hanken-grotesk-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Gloock Fallback";src:local("Georgia");size-adjust:104%}
+
+:root{
+  --plaster:#efe9df; --plaster2:#e4dccd; --pine:#1f2a24; --pine2:#2a3830; --clay:#b5532f; --clay-d:#964224; --oat:#cdbfa8;
+  --soft:#5a5f58; --rule:#1f2a2433;
+  --display:"Gloock","Gloock Fallback",Georgia,serif;
+  --body:"Hanken",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --gut:max(5vw,20px); --max:1260px; --navh:70px; --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--navh) + 8px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--plaster);color:var(--pine);font:400 17.5px/1.6 var(--body);overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:4px}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.02;margin:0;letter-spacing:-.012em}
+h2{font-size:clamp(38px,5.6vw,76px)}
+h3{font-size:clamp(24px,2.4vw,32px);line-height:1.1}
+p{margin:0 0 1em}
+button{font:inherit;color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2.5px solid var(--clay);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:0;background:var(--pine);color:var(--plaster);padding:12px 16px;z-index:100}
+.skip:focus{left:8px;top:8px}
+.label{font:700 12.5px/1 var(--body);letter-spacing:.16em;text-transform:uppercase}
+.example{background:var(--pine);color:#cfd3cb;font-size:13.5px;line-height:1.4;padding:8px var(--gut);text-align:center;position:relative;z-index:60}
+.example a{color:#fff}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;font:700 15.5px/1 var(--body);letter-spacing:.02em;text-decoration:none;border:1.5px solid var(--pine);background:var(--pine);color:var(--plaster);cursor:pointer;border-radius:2px;transition:background .25s,color .25s,border-color .25s}
+.btn:hover{background:var(--clay);border-color:var(--clay);color:#fff}
+.btn.line{background:transparent;color:var(--pine)}
+.btn.line:hover{background:var(--pine);color:var(--plaster);border-color:var(--pine)}
+.btn.clay{background:var(--clay);border-color:var(--clay);color:#fff}
+.btn.clay:hover{background:var(--clay-d);border-color:var(--clay-d)}
+.arrow{display:inline-flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;border-bottom:1.5px solid currentColor;padding-bottom:4px}
+.arrow::after{content:"→";transition:transform .3s var(--ease)}
+.arrow:hover::after{transform:translateX(6px)}
+
+/* nav: clear over hero, glass after */
+.nav{position:fixed;top:var(--ex,36px);left:0;right:0;z-index:50;height:var(--navh);color:#fff;transition:background .35s,color .35s,top .2s,border-color .35s;border-bottom:1px solid transparent}
+.nav.solid{top:0;background:rgba(239,233,223,.76);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);color:var(--pine);border-color:var(--rule)}
+.nav .wrap{height:100%;display:flex;align-items:center;gap:26px}
+.logo{font:400 27px/1 var(--display);text-decoration:none;letter-spacing:-.01em}
+.nav nav{margin-left:auto;display:flex;gap:6px}
+.nav nav a{font:500 15.5px/1 var(--body);text-decoration:none;padding:14px 12px;position:relative}
+.nav nav a::after{content:"";position:absolute;left:12px;right:12px;bottom:8px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+.nav nav a:hover::after,.nav nav a.on::after{transform:scaleX(1);transform-origin:left}
+.nav .btn{min-height:44px;padding:0 18px;background:#fff;border-color:#fff;color:var(--pine)}
+.nav.solid .btn{background:var(--pine);border-color:var(--pine);color:var(--plaster)}
+.nav .btn:hover{background:var(--clay);border-color:var(--clay);color:#fff}
+.burger{display:none;margin-left:auto;width:48px;height:48px;background:none;border:0;cursor:pointer;padding:12px;color:inherit}
+.burger span{display:block;height:1.5px;background:currentColor;margin:7px 0;transition:transform .3s var(--ease)}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(4.25px) rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){transform:translateY(-4.25px) rotate(-45deg)}
+
+/* hero */
+.hero{position:relative;height:calc(100svh - 36px);min-height:560px;max-height:940px;color:#fff;overflow:hidden;background:var(--pine)}
+.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%;animation:settle 2.4s var(--ease) both;transform-origin:60% 60%}
+@keyframes settle{from{transform:scale(1.14)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,26,22,.5) 0,rgba(20,26,22,0) 26%,rgba(20,26,22,0) 46%,rgba(20,26,22,.78) 100%)}
+.hero .wrap{position:relative;z-index:2;height:100%;display:flex;align-items:flex-end;justify-content:space-between;gap:30px;padding-bottom:clamp(26px,4vw,56px)}
+.hero h1{font-size:clamp(46px,8.2vw,124px);line-height:.96;max-width:8.6em}
+.hero h1 span{display:block;overflow:hidden}
+.hero h1 span i{display:block;font-style:normal;animation:up 1.1s var(--ease) both;animation-delay:calc(.25s + var(--i) * .12s)}
+@keyframes up{from{transform:translateY(105%)}}
+.hero .sub{font-size:clamp(17px,1.5vw,20px);max-width:27em;margin:22px 0 0;opacity:.96}
+.card{flex:0 0 min(300px,34vw);padding:20px 22px;background:rgba(239,233,223,.16);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);border:1px solid rgba(255,255,255,.32);animation:fade 1s .9s both}
+@keyframes fade{from{opacity:0;transform:translateY(16px)}}
+.card .label{display:block;margin-bottom:12px;opacity:.9}
+.card strong{display:block;font:400 30px/1.05 var(--display);margin-bottom:10px}
+.card p{font-size:15px;line-height:1.45;margin:0 0 16px}
+.card .arrow{font-size:15px}
+
+/* intro */
+.intro{padding:clamp(70px,10vw,150px) 0 clamp(50px,7vw,100px)}
+.intro p.big{font:400 clamp(30px,4.5vw,62px)/1.14 var(--display);letter-spacing:-.012em;max-width:19em;margin:0}
+.intro p.big img{display:inline-block;height:.82em;width:1.5em;object-fit:cover;border-radius:99px;vertical-align:-.08em;margin:0 .08em}
+.intro p.big em{font-style:normal;color:var(--clay)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:clamp(40px,6vw,80px);border-top:1.5px solid var(--pine)}
+.facts div{padding:18px 18px 0 0}
+.facts .label{display:block;color:var(--soft);margin-bottom:10px}
+.facts strong{font:400 clamp(21px,2vw,26px)/1.15 var(--display)}
+
+.band{padding:clamp(60px,8vw,120px) 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px 40px;flex-wrap:wrap;margin-bottom:34px}
+.lede{font-size:clamp(18px,1.5vw,20.5px);max-width:30em;color:var(--soft);margin:0}
+
+/* work */
+.filters{display:flex;gap:4px 22px;flex-wrap:wrap}
+.filters button{background:none;border:0;border-bottom:1.5px solid transparent;padding:12px 0;min-height:44px;cursor:pointer;font:500 16px/1 var(--body);color:var(--soft);transition:color .2s,border-color .2s}
+.filters button[aria-pressed=true]{color:var(--pine);border-color:var(--clay)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.p{grid-column:span 4;padding:0;border:0;background:none;text-align:left;cursor:pointer;display:flex;flex-direction:column;transition:opacity .4s}
+.p.w7{grid-column:span 7}.p.w5{grid-column:span 5}
+.p .ph{overflow:hidden;position:relative;aspect-ratio:4/5;background:var(--plaster2)}
+.p.w7 .ph{aspect-ratio:auto;flex:1;min-height:420px}.p.w5 .ph{aspect-ratio:4/5}
+.p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.p:hover img{transform:scale(1.05)}
+.p .ph::after{content:"View project";position:absolute;left:14px;bottom:14px;font:700 13px/1 var(--body);letter-spacing:.06em;background:var(--plaster);color:var(--pine);padding:11px 14px;transform:translateY(160%);transition:transform .45s var(--ease)}
+.p:hover .ph::after,.p:focus-visible .ph::after{transform:none}
+.p .cap{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:14px 0 6px}
+.p .cap strong{font:400 24px/1.1 var(--display)}
+.p .cap span{font-size:14.5px;color:var(--soft);white-space:nowrap}
+.p.dim{opacity:.18}
+
+/* services */
+.serv{background:var(--pine);color:var(--plaster)}
+.serv .lede{color:#b9c0b5}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid #ffffff38}
+.tier{padding:28px 26px 30px;border-right:1px solid #ffffff38;display:flex;flex-direction:column;position:relative;transition:background .4s}
+.tier:last-child{border-right:0}
+.tier:hover{background:var(--pine2)}
+.tier .label{color:var(--oat);margin-bottom:16px}
+.tier h3{font-size:clamp(30px,3vw,42px);margin-bottom:10px}
+.tier .price{font:400 clamp(21px,2vw,26px)/1.2 var(--display);color:var(--oat);margin-bottom:18px}
+.tier ul{list-style:none;margin:0 0 26px;padding:0;font-size:16px}
+.tier li{padding:10px 0;border-top:1px solid #ffffff22}
+.tier .who{font-size:15px;color:#b9c0b5;margin-top:auto;margin-bottom:20px}
+.tier .btn{background:transparent;border-color:var(--plaster);color:var(--plaster);align-self:flex-start}
+.tier .btn:hover{background:var(--plaster);color:var(--pine)}
+.tier.pick::before{content:"Ships to any state";position:absolute;top:0;right:0;font:700 11.5px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;background:var(--clay);color:#fff;padding:8px 10px}
+
+/* budget */
+.budget .box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border:1.5px solid var(--pine)}
+.budget .inp{padding:clamp(22px,3vw,40px)}
+.budget .out{padding:clamp(22px,3vw,40px);background:var(--oat);display:flex;flex-direction:column;justify-content:space-between;gap:24px;position:relative;overflow:hidden}
+.field{margin-bottom:26px}
+.field>span,.field>label{display:flex;justify-content:space-between;font-weight:700;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chips span{display:grid;place-items:center;min-height:46px;padding:0 17px;border:1.5px solid var(--pine);font:500 15.5px/1 var(--body);border-radius:2px;transition:background .2s,color .2s}
+.chips input:checked+span{background:var(--pine);color:var(--plaster)}
+.chips input:focus-visible+span{outline:2.5px solid var(--clay);outline-offset:2px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--pine)}
+input[type=range]::-moz-range-track{height:2px;background:var(--pine)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--clay);margin-top:-13px;border:3px solid var(--plaster);box-shadow:0 0 0 1.5px var(--pine)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--clay);border:3px solid var(--plaster)}
+.out .range{font:400 clamp(44px,6.4vw,88px)/.98 var(--display);letter-spacing:-.02em}
+.out .range small{display:block;font:500 16px/1.4 var(--body);letter-spacing:0;margin-top:12px}
+.split{list-style:none;margin:0;padding:0}
+.split li{display:grid;grid-template-columns:8em 1fr 3em;gap:12px;align-items:center;padding:7px 0;font-size:15px}
+.split i{display:block;height:8px;background:var(--pine);transform-origin:left;transform:scaleX(var(--v,.5));transition:transform .6s var(--ease)}
+.split b{text-align:right;font-weight:500}
+.out .fine{font-size:13.5px;margin:0}
+
+/* process */
+.process{background:var(--plaster2)}
+.process .cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,6vw,100px)}
+.process .side{position:sticky;top:calc(var(--navh) + 24px);align-self:start}
+.process .side h2{margin-bottom:22px}
+.stack{position:relative;aspect-ratio:5/4;margin-top:30px}
+.stack img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s}
+.stack img.on{opacity:1}
+.line{position:relative;padding-left:44px}
+.line::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:1.5px;background:var(--rule)}
+.line::after{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:1.5px;background:var(--clay);transform-origin:top;transform:scaleY(var(--p,0))}
+.stp{position:relative;padding:0 0 clamp(44px,7vw,84px)}
+.stp:last-child{padding-bottom:0}
+.stp::before{content:"";position:absolute;left:-44px;top:6px;width:23px;height:23px;border-radius:50%;background:var(--plaster2);border:1.5px solid var(--pine);z-index:1;transition:background .4s,border-color .4s}
+.stp.on::before{background:var(--clay);border-color:var(--clay)}
+.stp .label{color:var(--clay-d);display:block;margin-bottom:12px}
+.stp h3{margin-bottom:10px}
+.stp p{color:var(--soft);max-width:30em;margin:0}
+
+/* quiz */
+.quiz{background:var(--clay);color:#fff}
+.quiz .inner{max-width:920px;margin:0 auto;text-align:left}
+.quiz .label{opacity:1}
+.qbar{display:flex;gap:6px;margin:18px 0 30px}
+.qbar i{flex:1;height:3px;background:#ffffff4d}
+.qbar i.f{background:#fff}
+.q{display:none}
+.q.on{display:block;animation:qin .5s var(--ease)}
+@keyframes qin{from{opacity:0;transform:translateX(26px)}}
+.q h3{font-size:clamp(34px,5vw,62px);margin-bottom:28px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.opts button{background:var(--plaster);color:var(--pine);border:0;padding:0;cursor:pointer;text-align:left;display:flex;flex-direction:column;border-radius:2px;overflow:hidden;transition:transform .3s var(--ease)}
+.opts button:hover{transform:translateY(-6px)}
+.opts .sw{display:flex;height:92px}
+.opts .sw i{flex:1}
+.opts span{padding:16px 16px 18px;font:500 16.5px/1.35 var(--body)}
+.result .pal{display:flex;height:74px;margin:22px 0;max-width:520px}
+.result .pal i{flex:1}
+.result p{font-size:19px;max-width:32em}
+.result .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.result .btn{background:#fff;border-color:#fff;color:var(--pine)}
+.result .btn.line{background:transparent;color:#fff}
+.result .btn:hover{background:var(--pine);border-color:var(--pine);color:#fff}
+
+/* contact */
+.contact .cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,6vw,100px)}
+.contact h2{margin-bottom:20px}
+.ways{margin:28px 0 0;border-top:1.5px solid var(--pine)}
+.ways div{display:flex;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px solid var(--rule)}
+.ways dt{color:var(--soft)}.ways dd{margin:0;font-weight:500;text-align:right}
+form.f label{display:block;margin-bottom:18px;font-weight:700;font-size:15px}
+form.f label span{display:block;margin-bottom:8px}
+form.f input,form.f select,form.f textarea{width:100%;min-height:54px;border:0;border-bottom:1.5px solid var(--pine);background:transparent;font:400 18px/1.3 var(--body);color:var(--pine);padding:10px 0;border-radius:0}
+form.f textarea{min-height:90px;resize:vertical}
+form.f input:focus,form.f select:focus,form.f textarea:focus{outline:0;border-color:var(--clay);box-shadow:0 1.5px 0 var(--clay)}
+form.f .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+form.f .fine{font-size:13.5px;color:var(--soft);margin:12px 0 0}
+.sent{display:none}
+form.f.done>*:not(.sent){display:none}
+form.f.done .sent{display:block}
+
+footer{background:var(--pine);color:var(--plaster);padding:clamp(50px,7vw,90px) 0 0;overflow:hidden}
+footer .top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px;padding-bottom:50px}
+footer .top p{margin:0}
+footer .label{display:block;color:var(--oat);margin-bottom:14px}
+footer .big{font:400 clamp(28px,3vw,42px)/1.1 var(--display);max-width:10em}
+footer .word{font:400 min(21.4vw,330px)/.8 var(--display);letter-spacing:-.03em;white-space:nowrap;color:var(--pine2);margin:0 0 -.04em -.03em}
+footer .fine{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid #ffffff26;padding:16px 0;font-size:13.5px;color:#b9c0b5}
+
+/* project dialog */
+dialog{border:0;padding:0;width:min(1080px,94vw);max-width:none;max-height:92svh;background:var(--plaster);color:var(--pine)}
+dialog::backdrop{background:rgba(20,26,22,.74);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+dialog[open]{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);animation:pop .45s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.98)}}
+dialog .im{position:relative;min-height:min(70svh,640px);background:var(--plaster2)}
+dialog .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+dialog .tx{padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;overflow:auto}
+dialog h3{font-size:clamp(32px,3.4vw,46px);margin:14px 0 14px}
+dialog dl{margin:18px 0 22px;border-top:1.5px solid var(--pine)}
+dialog dl div{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--rule);font-size:15.5px}
+dialog dt{color:var(--soft)}dialog dd{margin:0;font-weight:500;text-align:right}
+dialog .navs{display:flex;gap:8px;margin-top:auto;padding-top:8px}
+dialog .navs button{min-height:48px;padding:0 18px;border:1.5px solid var(--pine);background:none;cursor:pointer;font-weight:700;border-radius:2px}
+dialog .navs button:hover{background:var(--pine);color:var(--plaster)}
+dialog .navs .x{margin-left:auto}
+dialog .fine{font-size:13px;color:var(--soft);margin:14px 0 0}
+
+.js .rv{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform 1.1s var(--ease);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.js .cv .ph{clip-path:inset(0 0 100% 0);transition:clip-path 1.2s var(--ease);transition-delay:var(--d,0s)}
+.js .cv.in .ph{clip-path:inset(0)}
+
+@media (max-width:920px){
+  :root{--navh:60px}
+  .burger{display:block}
+  .nav .btn{display:none}
+  .nav nav{position:fixed;inset:0;height:100dvh;background:var(--pine);color:var(--plaster);flex-direction:column;justify-content:center;gap:0;padding:80px var(--gut) 40px;margin:0;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s;z-index:-1}
+  .nav nav.open{opacity:1;visibility:visible;transition-delay:0s}
+  .nav nav a{font:400 44px/1 var(--display);padding:14px 0;transform:translateY(20px);opacity:0;transition:transform .5s var(--ease),opacity .5s;transition-delay:calc(var(--n) * .05s)}
+  .nav nav.open a{transform:none;opacity:1}
+  .nav nav a::after{display:none}
+  .nav.menu{color:var(--plaster)!important;background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-color:transparent!important}
+  .hero .wrap{flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:20px}
+  .card{flex:0 0 auto;width:100%;padding:16px 18px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 14px}
+  .card .label{grid-column:1/-1;margin-bottom:4px}.card strong{font-size:23px;margin:0}.card p{display:none}
+  .facts{grid-template-columns:1fr 1fr}.facts div{padding-bottom:18px}
+  .p,.p.w7,.p.w5{grid-column:span 6}
+  .p.w7{grid-column:1/-1}
+  .p.w7 .ph{min-height:0;aspect-ratio:4/3;flex:none}.p.w5 .ph{aspect-ratio:4/5}
+  .tiers{grid-template-columns:1fr}.tier{border-right:0;border-bottom:1px solid #ffffff38;padding:30px 0}
+  .tier.pick::before{right:0}
+  .budget .box,.process .cols,.contact .cols{grid-template-columns:1fr}
+  .process .side{position:static}
+  .opts{grid-template-columns:1fr}
+  .opts button{flex-direction:row;align-items:stretch}
+  .opts .sw{height:auto;flex:0 0 96px;min-height:76px}
+  footer .top{grid-template-columns:1fr 1fr}
+  footer .top>div:first-child{grid-column:1/-1}
+  dialog[open]{grid-template-columns:1fr;overflow:auto}
+  dialog .im{min-height:0;aspect-ratio:4/3}
+}
+@media (max-width:560px){
+  .p,.p.w5{grid-column:1/-1}
+  form.f .two{grid-template-columns:1fr;gap:0}
+  .split li{grid-template-columns:6.5em 1fr 2.6em}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv{opacity:1;transform:none}.js .cv .ph{clip-path:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#work">Skip to projects</a>
+<div class="example" role="note" id="ex">Example site by <a href="https://driftmarkmd.com">Driftmark</a>. Larkmoor is a made-up studio. Projects, prices and details are samples.</div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top">Larkmoor</a>
+    <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span></button>
+    <nav id="menu" aria-label="Sections">
+      <a href="#work" style="--n:1">Work</a>
+      <a href="#services" style="--n:2">Services</a>
+      <a href="#budget" style="--n:3">Budget guide</a>
+      <a href="#process" style="--n:4">Process</a>
+      <a href="#quiz" style="--n:5">Style quiz</a>
+      <a href="#contact" style="--n:6">Contact</a>
+    </nav>
+    <a class="btn" href="#contact">Start a project</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <picture>
+    <source media="(max-width:700px)" srcset="img/hero-m.webp">
+    <img src="img/hero.webp" width="1600" height="1067" alt="Sunlit living room with a fireplace, wood-framed windows, a round wooden sculpture and green abstract art" fetchpriority="high">
+  </picture>
+  <div class="wrap">
+    <div>
+      <h1><span class="sr">Larkmoor Interiors. </span><span><i style="--i:0">Rooms that</i></span><span><i style="--i:1">look like you</i></span><span><i style="--i:2">live there.</i></span></h1>
+      <p class="sub">Interior design for real houses around Washington, DC. And single rooms designed by mail, wherever you are.</p>
+    </div>
+    <aside class="card">
+      <span class="label">Now booking</span>
+      <strong>January 2027</strong>
+      <p>Three full-service projects a season, so yours gets finished. Room-by-mail starts any Monday.</p>
+      <a class="arrow" href="#services">See services</a>
+    </aside>
+  </div>
+</section>
+
+<section class="intro">
+  <div class="wrap">
+    <p class="big rv">We're a studio of three in Old Town Alexandria. We design kitchens <img src="img/kitchen.webp" alt="" loading="lazy"> living rooms <img src="img/detail.webp" alt="" loading="lazy"> and whole houses, for people who'd rather have a home than <em>a showroom.</em></p>
+    <div class="facts">
+      <div class="rv"><span class="label">Based in</span><strong>Old Town Alexandria, Virginia</strong></div>
+      <div class="rv" style="--d:.08s"><span class="label">In person</span><strong>DC, Northern Virginia, Maryland</strong></div>
+      <div class="rv" style="--d:.16s"><span class="label">By mail</span><strong>Any state, one room at a time</strong></div>
+      <div class="rv" style="--d:.24s"><span class="label">First step</span><strong>A free 20-minute call</strong></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="work" style="padding-top:20px">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="rv">Recent work</h2>
+      <div class="filters" role="group" aria-label="Filter projects by room">
+        <button type="button" data-f="all" aria-pressed="true">All</button>
+        <button type="button" data-f="living" aria-pressed="false">Living</button>
+        <button type="button" data-f="kitchen" aria-pressed="false">Kitchen</button>
+        <button type="button" data-f="bedroom" aria-pressed="false">Bedroom</button>
+        <button type="button" data-f="dining" aria-pressed="false">Dining</button>
+        <button type="button" data-f="bath" aria-pressed="false">Bath</button>
+      </div>
+    </div>
+    <div class="grid" id="grid">
+      <button class="p w7 cv" type="button" data-r="living" data-i="0"><div class="ph"><img src="img/hero.webp" width="1600" height="1067" alt="Living room with fireplace and wood-framed windows" loading="lazy"></div><div class="cap"><strong>The Glass Porch</strong><span>Living room · McLean</span></div></button>
+      <button class="p w5 cv" type="button" data-r="kitchen" data-i="1" style="--d:.12s"><div class="ph"><img src="img/kitchen.webp" width="1100" height="733" alt="Kitchen with taupe cabinets, stone backsplash and an island with stools" loading="lazy"></div><div class="cap"><strong>Quiet Oak Kitchen</strong><span>Kitchen · Arlington</span></div></button>
+      <button class="p cv" type="button" data-r="bedroom" data-i="2"><div class="ph"><img src="img/bedroom.webp" width="1100" height="733" alt="Bedroom with layered white bedding, a wool throw and a dark wood nightstand" loading="lazy"></div><div class="cap"><strong>Sunday Bedroom</strong><span>By mail · Austin, TX</span></div></button>
+      <button class="p cv" type="button" data-r="dining" data-i="3" style="--d:.1s"><div class="ph"><img src="img/dining.webp" width="1600" height="1067" alt="Dining room with a dark wood table, exposed brick and a schoolhouse pendant" loading="lazy"></div><div class="cap"><strong>Brick Row Dining</strong><span>Dining · Capitol Hill</span></div></button>
+      <button class="p cv" type="button" data-r="bath" data-i="4" style="--d:.2s"><div class="ph"><img src="img/bath.webp" width="1100" height="733" alt="Bathroom with a round mirror, brass taps, marble tile and a large plant" loading="lazy"></div><div class="cap"><strong>The Brass Bath</strong><span>Bath · Bethesda</span></div></button>
+    </div>
+  </div>
+</section>
+
+<section class="serv band" id="services">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="rv">Three ways to work with us</h2>
+      <p class="lede rv">Flat fees, said out loud. You see the number before you sign anything, and we don't mark up furniture.</p>
+    </div>
+    <div class="tiers">
+      <article class="tier rv">
+        <span class="label">01 · One visit</span>
+        <h3>The Walk-Through</h3>
+        <p class="price">$250 flat</p>
+        <ul><li>90 minutes at your house</li><li>Paint colors picked on the wall</li><li>Layout and lighting fixes</li><li>Written notes within two days</li></ul>
+        <p class="who">For: you'll do the work, you want a plan.</p>
+        <a class="btn" href="#contact" data-s="The Walk-Through">Book a visit</a>
+      </article>
+      <article class="tier pick rv" style="--d:.1s">
+        <span class="label">02 · By mail</span>
+        <h3>Room by Mail</h3>
+        <p class="price">$1,200 per room</p>
+        <ul><li>You send photos and a tape measure</li><li>Two layouts, one revision</li><li>A box of real samples in the mail</li><li>Clickable shopping list at your budget</li></ul>
+        <p class="who">For: one room, anywhere in the US.</p>
+        <a class="btn" href="#contact" data-s="Room by Mail">Start a room</a>
+      </article>
+      <article class="tier rv" style="--d:.2s">
+        <span class="label">03 · Start to finish</span>
+        <h3>Full Service</h3>
+        <p class="price">From $9,500</p>
+        <ul><li>Design, drawings and sourcing</li><li>We manage trades and deliveries</li><li>Weekly site visits</li><li>Install day: you leave, we style</li></ul>
+        <p class="who">For: renovations and whole floors, DC area.</p>
+        <a class="btn" href="#contact" data-s="Full Service">Ask about dates</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="budget band" id="budget">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="rv">What does a room cost?</h2>
+      <p class="lede rv">Nobody likes asking. Move the sliders and get a straight range for furniture, lighting and labor, before our fee.</p>
+    </div>
+    <form class="box rv" id="bf" onsubmit="return false">
+      <div class="inp">
+        <div class="field"><span>Room</span>
+          <div class="chips">
+            <label><input type="radio" name="room" value="living" checked><span>Living</span></label>
+            <label><input type="radio" name="room" value="bedroom"><span>Bedroom</span></label>
+            <label><input type="radio" name="room" value="dining"><span>Dining</span></label>
+            <label><input type="radio" name="room" value="kitchen"><span>Kitchen</span></label>
+            <label><input type="radio" name="room" value="bath"><span>Bath</span></label>
+          </div>
+        </div>
+        <div class="field"><label for="sq"><span>Size</span><output id="sqo">220 sq ft</output></label><input id="sq" type="range" min="40" max="500" step="10" value="220"></div>
+        <div class="field" style="margin-bottom:0"><span>Finish level</span>
+          <div class="chips">
+            <label><input type="radio" name="lvl" value=".72"><span>Smart</span></label>
+            <label><input type="radio" name="lvl" value="1" checked><span>Solid</span></label>
+            <label><input type="radio" name="lvl" value="1.6"><span>Heirloom</span></label>
+          </div>
+        </div>
+      </div>
+      <div class="out" aria-live="polite">
+        <div><span class="label">Plan on about</span><p class="range" id="range">$8,500 to $15,500<small id="rnote">for a 220 sq ft living room, solid finishes</small></p></div>
+        <ul class="split" id="split">
+          <li><span>Furniture</span><i></i><b></b></li>
+          <li><span>Lighting</span><i></i><b></b></li>
+          <li><span>Labor</span><i></i><b></b></li>
+          <li><span>Rugs + art</span><i></i><b></b></li>
+        </ul>
+        <p class="fine">Sample numbers for this example site, not a quote.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="process band" id="process">
+  <div class="wrap cols">
+    <div class="side">
+      <h2 class="rv">How a project goes</h2>
+      <p class="lede rv">Most full-service rooms take 10 to 14 weeks. Most of that is waiting on a sofa.</p>
+      <div class="stack rv" aria-hidden="true">
+        <img class="on" src="img/before.webp" alt="" loading="lazy">
+        <img src="img/sketch.webp" alt="" loading="lazy">
+        <img src="img/materials.webp" alt="" loading="lazy">
+        <img src="img/detail.webp" alt="" loading="lazy">
+        <img src="img/bedroom.webp" alt="" loading="lazy">
+      </div>
+    </div>
+    <div class="line" id="line">
+      <article class="stp on"><span class="label">Week 1</span><h3>We see the room as it is</h3><p>Free call first. Then we measure, photograph and ask nosy questions: where do shoes land, who cooks, what do you already love.</p></article>
+      <article class="stp"><span class="label">Weeks 2 to 3</span><h3>Two layouts on paper</h3><p>Hand-drawn plans, to scale. You pick one, or the best half of each. One round of changes is included.</p></article>
+      <article class="stp"><span class="label">Week 4</span><h3>A tray of real samples</h3><p>Fabric, wood, stone and paint you can hold next to your own window. Nothing gets ordered from a screen.</p></article>
+      <article class="stp"><span class="label">Weeks 5 to 12</span><h3>We order, track and nag</h3><p>One spreadsheet, shared with you, with every price on it. We deal with the late deliveries and the wrong-color returns.</p></article>
+      <article class="stp"><span class="label">Install day</span><h3>You come home to it</h3><p>We place, hang and style in one day while you're out. Then we walk it together and fix anything that bugs you.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="quiz band" id="quiz">
+  <div class="wrap">
+    <div class="inner">
+      <span class="label" id="qlabel">Style quiz · 3 questions · 30 seconds</span>
+      <div class="qbar" aria-hidden="true"><i class="f"></i><i></i><i></i></div>
+      <div class="q on" data-q="0">
+        <h3>Pick the Saturday morning.</h3>
+        <div class="opts">
+          <button type="button" data-v="a"><div class="sw"><i style="background:#e9e2d5"></i><i style="background:#c7b79c"></i><i style="background:#3d4a40"></i></div><span>Sun on the floor, coffee, nothing on the counters.</span></button>
+          <button type="button" data-v="b"><div class="sw"><i style="background:#6b2c25"></i><i style="background:#d9c9a8"></i><i style="background:#27384a"></i></div><span>A paper, a wool blanket, the lamp your grandmother had.</span></button>
+          <button type="button" data-v="c"><div class="sw"><i style="background:#d38a2c"></i><i style="background:#2f6e62"></i><i style="background:#e7b7a6"></i></div><span>Records on, plants everywhere, a friend at the door.</span></button>
+        </div>
+      </div>
+      <div class="q" data-q="1">
+        <h3>What would you never give up?</h3>
+        <div class="opts">
+          <button type="button" data-v="a"><div class="sw"><i style="background:#f1ece2"></i><i style="background:#b9a98f"></i></div><span>A clear table and one very good chair.</span></button>
+          <button type="button" data-v="b"><div class="sw"><i style="background:#4a3a2c"></i><i style="background:#8c1f1b"></i></div><span>The antique dresser. It's coming with me.</span></button>
+          <button type="button" data-v="c"><div class="sw"><i style="background:#f0c24b"></i><i style="background:#23508a"></i></div><span>My wall of art that doesn't match.</span></button>
+        </div>
+      </div>
+      <div class="q" data-q="2">
+        <h3>What scares you most?</h3>
+        <div class="opts">
+          <button type="button" data-v="a"><div class="sw"><i style="background:#3d4a40"></i></div><span>Clutter. Stuff on every surface.</span></button>
+          <button type="button" data-v="b"><div class="sw"><i style="background:#27384a"></i></div><span>A room that looks like a furniture store.</span></button>
+          <button type="button" data-v="c"><div class="sw"><i style="background:#d38a2c"></i></div><span>Beige. All of it. Beige.</span></button>
+        </div>
+      </div>
+      <div class="q result" data-q="3" tabindex="-1">
+        <h3 id="rname" style="margin:0">Warm Modern</h3>
+        <div class="pal" id="rpal"></div>
+        <p id="rtext"></p>
+        <div class="row"><a class="btn" href="#contact" id="rgo">Send this to the studio</a><button class="btn line" type="button" id="again">Take it again</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact band" id="contact">
+  <div class="wrap cols">
+    <div>
+      <h2 class="rv">Tell us about the room.</h2>
+      <p class="lede rv">We answer within two working days. The first call is free, 20 minutes, and you'll leave with at least one idea either way.</p>
+      <dl class="ways rv">
+        <div><dt>Call</dt><dd><a href="tel:+17035550134">(703) 555-0134</a></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:studio@larkmoor.example">studio@larkmoor.example</a></dd></div>
+        <div><dt>Studio</dt><dd>Old Town Alexandria, VA<br>By appointment</dd></div>
+        <div><dt>Hours</dt><dd>Monday to Friday, 9 to 5</dd></div>
+      </dl>
+    </div>
+    <form class="f rv" id="cf" novalidate>
+      <div class="two">
+        <label><span>Your name</span><input name="name" autocomplete="name" required></label>
+        <label><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+      </div>
+      <div class="two">
+        <label><span>Which service?</span><select name="service" id="csvc"><option>Not sure yet</option><option>The Walk-Through</option><option>Room by Mail</option><option>Full Service</option></select></label>
+        <label><span>City and state</span><input name="where" autocomplete="address-level2"></label>
+      </div>
+      <label><span>The room, and what's bugging you about it</span><textarea name="notes" id="cnotes"></textarea></label>
+      <button class="btn clay" type="submit">Send it</button>
+      <p class="fine">Sample form. On this example page nothing is sent.</p>
+      <div class="sent" role="status" tabindex="-1"><h3 style="font-size:44px;margin-bottom:12px">Thank you.</h3><p>On a real site this lands in the studio's inbox. This is an example page, so nothing was sent.</p></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap top">
+    <div><p class="big">A home, not a showroom.</p></div>
+    <div><span class="label">Studio</span><p>Old Town Alexandria, VA<br>Monday to Friday, 9 to 5</p></div>
+    <div><span class="label">Contact</span><p><a href="tel:+17035550134">(703) 555-0134</a><br><a href="mailto:studio@larkmoor.example">studio@larkmoor.example</a></p></div>
+    <div><span class="label">Explore</span><p><a href="#work">Work</a><br><a href="#services">Services</a><br><a href="#quiz">Style quiz</a></p></div>
+  </div>
+  <p class="word" aria-hidden="true">Larkmoor</p>
+  <div class="wrap fine"><span>© 2026 Larkmoor Interiors (example business)</span><span>Site by <a href="https://driftmarkmd.com">Driftmark</a></span></div>
+</footer>
+
+<dialog id="proj" aria-labelledby="pj-h">
+  <div class="im"><img id="pj-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""></div>
+  <div class="tx">
+    <span class="label" id="pj-k"></span>
+    <h3 id="pj-h"></h3>
+    <p id="pj-p"></p>
+    <dl><div><dt>Service</dt><dd id="pj-s"></dd></div><div><dt>Timeline</dt><dd id="pj-t"></dd></div><div><dt>Budget</dt><dd id="pj-b"></dd></div></dl>
+    <div class="navs"><button type="button" id="pj-prev" aria-label="Previous project">←</button><button type="button" id="pj-next" aria-label="Next project">→</button><button type="button" class="x" id="pj-x">Close</button></div>
+    <p class="fine">Sample project for this example site. Stock photo.</p>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  var d=document; d.documentElement.classList.add('js');
+  var $=function(s,c){return (c||d).querySelector(s)}, $$=function(s,c){return [].slice.call((c||d).querySelectorAll(s))};
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.05});
+    $$('.rv,.cv').forEach(function(el){io.observe(el)});
+  } else $$('.rv,.cv').forEach(function(el){el.classList.add('in')});
+
+  /* nav state + process line */
+  var nav=$('#nav'), ex=$('#ex'), line=$('#line'), stps=$$('.stp'), stack=$$('.stack img'), tick=false;
+  function onScroll(){
+    var y=scrollY, eh=ex.offsetHeight;
+    nav.style.setProperty('--ex',Math.max(0,eh-y)+'px');
+    nav.classList.toggle('solid',y>innerHeight*.72);
+    var r=line.getBoundingClientRect(), p=Math.max(0,Math.min(1,(innerHeight*.55-r.top)/r.height));
+    line.style.setProperty('--p',p.toFixed(3));
+    var act=0; stps.forEach(function(s,i){var on=s.getBoundingClientRect().top<innerHeight*.56; s.classList.toggle('on',on||i===0); if(on)act=i});
+    stack.forEach(function(m,i){m.classList.toggle('on',i===act)});
+    tick=false;
+  }
+  addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true}); addEventListener('resize',onScroll); onScroll();
+
+  /* menu */
+  var burger=$('.burger'), menu=$('#menu');
+  function setMenu(o){menu.classList.toggle('open',o);nav.classList.toggle('menu',o);burger.setAttribute('aria-expanded',o);d.body.style.overflow=o?'hidden':''}
+  burger.addEventListener('click',function(){setMenu(!menu.classList.contains('open'))});
+  menu.addEventListener('click',function(e){if(e.target.tagName==='A')setMenu(false)});
+  addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false)});
+  var links=$$('#menu a'), map={}; links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+  if('IntersectionObserver' in window){
+    var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.remove('on')});map[e.target.id].classList.add('on')}})},{rootMargin:'-45% 0px -50% 0px'});
+    Object.keys(map).forEach(function(id){so.observe(d.getElementById(id))});
+  }
+
+  /* work filter + project dialog */
+  var cards=$$('#grid .p'), fb=$$('.filters button');
+  fb.forEach(function(b){b.addEventListener('click',function(){fb.forEach(function(x){x.setAttribute('aria-pressed',x===b)});cards.forEach(function(c){c.classList.toggle('dim',b.dataset.f!=='all'&&c.dataset.r!==b.dataset.f)})})});
+  var P=[
+    {k:'Living room · McLean, VA',p:'A glassed-in porch that was too cold to use nine months a year. New radiant floor, a real fireplace, and furniture low enough to keep the trees in view.',s:'Full Service',t:'14 weeks',b:'$38,000 to $45,000'},
+    {k:'Kitchen · Arlington, VA',p:'Same footprint, no walls moved. Oak fronts on the existing boxes, one slab of stone run up the wall, and lighting you can actually dim.',s:'Full Service',t:'11 weeks',b:'$52,000 to $60,000'},
+    {k:'Bedroom · Austin, TX',p:'Designed entirely by mail. The client sent twelve photos and a sketch on graph paper. We sent back a layout, a box of linen samples and a shopping list.',s:'Room by Mail',t:'3 weeks',b:'$6,000 to $7,500'},
+    {k:'Dining room · Capitol Hill, DC',p:'A rowhouse dining room with one good brick wall hiding behind plaster. We found it, kept the family table, and hung one big schoolhouse light.',s:'Full Service',t:'9 weeks',b:'$14,000 to $18,000'},
+    {k:'Bath · Bethesda, MD',p:'A hall bath with no storage and one small window. Floating oak vanity, a mirror big enough to bounce the light, and brass that will age.',s:'Full Service',t:'8 weeks',b:'$24,000 to $29,000'}
+  ], dlg=$('#proj'), cur=0;
+  function show(i){cur=(i+P.length)%P.length; var c=cards[cur], im=$('img',c), x=P[cur];
+    $('#pj-img').src=im.currentSrc||im.src; $('#pj-img').alt=im.alt; $('#pj-h').textContent=$('strong',c).textContent;
+    $('#pj-k').textContent=x.k; $('#pj-p').textContent=x.p; $('#pj-s').textContent=x.s; $('#pj-t').textContent=x.t; $('#pj-b').textContent=x.b}
+  cards.forEach(function(c,i){c.addEventListener('click',function(){show(i); if(dlg.showModal)dlg.showModal()})});
+  $('#pj-prev').addEventListener('click',function(){show(cur-1)}); $('#pj-next').addEventListener('click',function(){show(cur+1)});
+  $('#pj-x').addEventListener('click',function(){dlg.close()});
+  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+  dlg.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')show(cur-1); if(e.key==='ArrowRight')show(cur+1)});
+
+  /* services -> contact */
+  $$('.tier .btn').forEach(function(b){b.addEventListener('click',function(){$('#csvc').value=b.dataset.s})});
+
+  /* budget guide */
+  var bf=$('#bf'), R={living:[38,70,[.58,.12,.1,.2]],bedroom:[30,55,[.6,.1,.08,.22]],dining:[28,50,[.55,.18,.09,.18]],kitchen:[95,170,[.3,.12,.5,.08]],bath:[130,230,[.22,.1,.62,.06]]};
+  function fmt(n){return '$'+(Math.round(n/500)*500).toLocaleString('en-US')}
+  function budget(){
+    var r=R[bf.room.value], sq=+$('#sq').value, l=+bf.lvl.value, lname=$('input[name=lvl]:checked',bf).nextElementSibling.textContent.toLowerCase();
+    $('#sqo').textContent=sq+' sq ft';
+    $('#range').firstChild.textContent=fmt(Math.max(1500,r[0]*sq*l))+' to '+fmt(Math.max(2500,r[1]*sq*l));
+    $('#rnote').textContent='for a '+sq+' sq ft '+(bf.room.value==='living'?'living room':bf.room.value==='dining'?'dining room':bf.room.value)+', '+lname+' finishes';
+    $$('#split li').forEach(function(li,i){$('i',li).style.setProperty('--v',r[2][i]/.62);$('b',li).textContent=Math.round(r[2][i]*100)+'%'});
+  }
+  bf.addEventListener('input',budget); budget();
+
+  /* style quiz */
+  var S={
+    a:{n:'Warm Modern',c:['#e9e2d5','#c7b79c','#8a7a62','#3d4a40','#1f2a24'],t:'Clean lines, but nothing cold. Pale walls, real wood, one dark anchor, and a place for every single thing. Start with a Walk-Through: your rooms mostly need editing.'},
+    b:{n:'Quiet Traditional',c:['#d9c9a8','#6b2c25','#4a3a2c','#27384a','#efe9df'],t:'You like things with a past. Deep colors, proper lamps, furniture that was built once and kept. Room by Mail works well: we design around the pieces you already own.'},
+    c:{n:'Collected and Colorful',c:['#d38a2c','#2f6e62','#e7b7a6','#23508a','#f0c24b'],t:'More is more, when someone edits it. Pattern on pattern, art to the ceiling, color in the trim. Full Service suits you: it takes a plan to make this much look easy.'}
+  }, ans=[], qs=$$('.q'), bars=$$('.qbar i');
+  function go(n){qs.forEach(function(q,i){q.classList.toggle('on',i===n)});bars.forEach(function(b,i){b.classList.toggle('f',i<=Math.min(n,2))});
+    if(n===3){var ct={a:0,b:0,c:0}; ans.forEach(function(v){ct[v]++}); var best=ans[0]; ['a','b','c'].forEach(function(k){if(ct[k]>ct[best])best=k}); var s=S[best];
+      $('#rname').textContent=s.n; $('#rtext').textContent=s.t; $('#rpal').innerHTML=s.c.map(function(c){return '<i style="background:'+c+'"></i>'}).join('');
+      $('#qlabel').textContent='Your result'; $('#rgo').onclick=function(){var n=$('#cnotes'); if(!n.value)n.value='Style quiz result: '+s.n+'. '}; qs[3].focus({preventScroll:true})}
+    else $('#qlabel').textContent='Style quiz · question '+(n+1)+' of 3'}
+  $$('.opts button').forEach(function(b){b.addEventListener('click',function(){var q=+b.closest('.q').dataset.q; ans[q]=b.dataset.v; go(q+1)})});
+  $('#again').addEventListener('click',function(){ans=[];go(0);$('#qlabel').textContent='Style quiz · 3 questions · 30 seconds'});
+
+  /* sample form */
+  $('#cf').addEventListener('submit',function(e){e.preventDefault(); if(!this.name.value.trim()){this.name.focus();return} if(!this.email.value.trim()){this.email.focus();return} this.classList.add('done'); $('.sent',this).focus()});
+})();
+</script>
+</body>
+</html>

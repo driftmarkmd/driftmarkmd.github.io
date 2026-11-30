@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Longhand Coffee Roasters | Roasted to order in Frederick, MD, shipped to all 50 states (example site)</title>
+<meta name="description" content="Example site by Driftmark. Longhand is a made-up coffee roaster in Frederick, MD: shop six coffees, build a subscription, use the brew calculator, visit the café.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f1eadb">
+<meta property="og:title" content="Longhand Coffee Roasters (example site)">
+<meta property="og:description" content="A made-up coffee roaster used to show what a Driftmark site can do.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e2491b'/%3E%3Cpath d='M10 6v20h13v-4.5h-8V6z' fill='%231d1410'/%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" href="fonts/big-shoulders-display-latin-900-normal.woff2" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"Longhand Coffee Roasters (example)","description":"Made-up example business used to demonstrate a Driftmark site. Not a real roaster.","telephone":"+1-301-555-0119","address":{"@type":"PostalAddress","addressLocality":"Frederick","addressRegion":"MD","addressCountry":"US"},"areaServed":"US"}
+</script>
+<style>
+@font-face{font-family:"Big Shoulders";font-weight:800;font-display:swap;src:url(fonts/big-shoulders-display-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Big Shoulders";font-weight:900;font-display:swap;src:url(fonts/big-shoulders-display-latin-900-normal.woff2) format("woff2")}
+@font-face{font-family:"Plex Sans";font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Plex Sans";font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Plex Mono";font-weight:500;font-display:swap;src:url(fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Shoulders Fallback";src:local("Impact"),local("Arial Narrow");size-adjust:92%}
+
+:root{
+  --paper:#f1eadb; --paper2:#e7dec9; --ink:#1d1410; --soft:#5b4d43; --rule:#1d141033;
+  --orange:#e2491b; --yellow:#f4c95d; --sage:#b6c8a0; --sky:#a9cbd9;
+  --display:"Big Shoulders","Shoulders Fallback",Impact,sans-serif;
+  --body:"Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Plex Mono",ui-monospace,Menlo,monospace;
+  --gut:max(4.5vw,18px); --max:1280px; --navh:62px; --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--navh) + 10px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--body);overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:4px}
+h1,h2,h3{font-family:var(--display);font-weight:900;text-transform:uppercase;line-height:.88;margin:0;letter-spacing:.005em}
+h2{font-size:clamp(46px,8.4vw,116px)}
+h3{font-size:30px;line-height:.95}
+p{margin:0 0 1em}
+button{font:inherit;color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.dark :focus-visible{outline-color:var(--paper)}
+.mono{font:500 13px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--paper);padding:12px 16px;z-index:100}
+.skip:focus{left:8px;top:8px}
+.example{background:var(--ink);color:#d9cfbd;font-size:13.5px;line-height:1.4;padding:8px var(--gut);text-align:center}
+.example a{color:#fff}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;font:600 16px/1 var(--body);text-decoration:none;border:2px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;border-radius:999px;transition:transform .2s var(--ease),background .2s,color .2s}
+.btn:hover{background:var(--orange);border-color:var(--orange);color:var(--ink)}
+.btn:active{transform:scale(.97)}
+.btn.line{background:transparent;color:var(--ink)}
+.btn.line:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.hot{background:var(--orange);border-color:var(--orange);color:var(--ink)}
+.btn.hot:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.btn.sm{min-height:44px;padding:0 18px;font-size:15px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;height:var(--navh);background:rgba(241,234,219,.78);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border-bottom:1.5px solid var(--ink)}
+.nav .wrap{height:100%;display:flex;align-items:center;gap:22px}
+.logo{font:900 30px/1 var(--display);text-transform:uppercase;text-decoration:none;letter-spacing:.01em}
+.nav nav{display:flex;gap:2px;margin-left:auto}
+.nav nav a{font:600 15px/1 var(--body);text-decoration:none;padding:14px 12px;border-radius:999px;transition:background .2s}
+.nav nav a:hover{background:var(--paper2)}
+.nav nav a.on{background:var(--ink);color:var(--paper)}
+.bagbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);border-radius:999px;background:none;cursor:pointer;font:600 15px/1 var(--body)}
+.bagbtn b{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:50%;background:var(--orange);font:500 13px/1 var(--mono);transition:transform .3s var(--ease)}
+.bagbtn b.pop{transform:scale(1.5)}
+.burger{display:none;width:46px;height:46px;background:none;border:0;cursor:pointer;padding:11px}
+.burger span{display:block;height:2.5px;background:var(--ink);margin:5px 0;transition:transform .25s var(--ease),opacity .2s}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){opacity:0}
+.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+
+/* hero */
+.hero{position:relative;padding:clamp(14px,2.4vw,30px) 0 0;overflow:hidden}
+.hero .word{font:900 min(22.4vw,290px)/.76 var(--display);text-transform:uppercase;color:var(--orange);margin:0 0 -.2em -.035em;white-space:nowrap;position:relative;z-index:2;letter-spacing:-.005em}
+.hero .word span{display:inline-block;animation:drop .8s var(--ease) both;animation-delay:calc(var(--i) * 45ms)}
+@keyframes drop{from{transform:translateY(60%);opacity:0}}
+.hero .photo{position:relative;height:min(74svh,720px);min-height:420px;overflow:hidden;z-index:1}
+.hero .photo img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;object-position:50% 60%;transform:translate3d(0,calc(var(--sy,0) * .08px),0);will-change:transform}
+.hero .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(29,20,16,.1) 0,rgba(29,20,16,0) 40%,rgba(29,20,16,.72) 100%)}
+.hero .over{position:absolute;left:0;right:0;bottom:0;z-index:2;color:var(--paper);padding-bottom:clamp(20px,3vw,40px)}
+.hero .over .wrap{display:flex;align-items:end;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.hero .what{font:600 clamp(21px,2.6vw,34px)/1.2 var(--body);max-width:17em;margin:0}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap}
+.hero .cta .btn.line{border-color:var(--paper);color:var(--paper)}
+.hero .cta .btn.line:hover{background:var(--paper);color:var(--ink)}
+.seal{position:absolute;right:max(var(--gut),4vw);top:clamp(96px,17vw,250px);z-index:3;width:clamp(104px,13vw,170px);aspect-ratio:1;border-radius:50%;background:var(--yellow);display:grid;place-items:center;transform:rotate(-8deg)}
+.seal svg{position:absolute;inset:6%;animation:spin 26s linear infinite}
+.seal text{font:500 9.6px var(--mono);letter-spacing:.14em;text-transform:uppercase;fill:var(--ink)}
+.seal b{font:900 clamp(26px,3.4vw,44px)/.82 var(--display);text-align:center;text-transform:uppercase}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* roast strip */
+.next{background:var(--ink);color:var(--paper)}
+.next .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.next .wrap>div{padding:22px 18px 22px 0;border-right:1px solid #ffffff26}
+.next .wrap>div+div{padding-left:18px}
+.next .wrap>div:last-child{border:0}
+.next .mono{color:#b9ab99;display:block;margin-bottom:8px}
+.next strong{font:900 clamp(24px,3vw,38px)/1 var(--display);text-transform:uppercase}
+
+/* pinned statement */
+.say{height:190vh;position:relative}
+.say .pin{position:sticky;top:0;height:100svh;display:flex;align-items:center}
+.say p{font:900 clamp(40px,7.6vw,118px)/.94 var(--display);text-transform:uppercase;margin:0;max-width:13.5em}
+.say p span{color:#1d141080;transition:color .25s}
+.say p span.lit{color:var(--ink)}
+.say p span.lit.hot{color:var(--orange)}
+.say .meter{position:absolute;left:var(--gut);right:var(--gut);bottom:28px;height:2px;background:var(--rule)}
+.say .meter i{display:block;height:100%;background:var(--ink);transform-origin:left;transform:scaleX(var(--p,0))}
+
+.band{padding:clamp(60px,8vw,120px) 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px 40px;flex-wrap:wrap;margin-bottom:34px}
+.lede{font-size:clamp(18px,1.6vw,21px);max-width:30em;color:var(--soft);margin:0}
+
+/* coffees */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.filters button{min-height:44px;padding:0 18px;border:1.5px solid var(--ink);border-radius:999px;background:none;cursor:pointer;font:600 15px/1 var(--body);transition:background .2s,color .2s}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.c{position:relative;display:flex;flex-direction:column;padding:22px 22px 20px;background:var(--bg,var(--paper2));color:var(--fg,var(--ink));min-height:500px;transition:transform .45s var(--ease),opacity .35s}
+.c:hover{transform:translateY(-6px) rotate(-.4deg)}
+.c.hide{display:none}
+.c .top{display:flex;justify-content:space-between;gap:10px;border-bottom:1.5px solid currentColor;padding-bottom:12px}
+.c h3{font-size:clamp(50px,5.6vw,78px);line-height:.82;margin:26px 0 12px}
+.c .notes{font:600 19px/1.3 var(--body);margin-bottom:auto}
+.c dl{margin:22px 0 16px;display:grid;grid-template-columns:auto 1fr;gap:6px 16px}
+.c dt{opacity:.86}
+.c dd{margin:0;text-align:right}
+.roast{display:flex;gap:4px;justify-content:flex-end;align-items:center}
+.roast i{width:22px;height:8px;border:1.5px solid currentColor}
+.roast i.f{background:currentColor}
+.c .buy{display:flex;gap:8px;align-items:stretch;border-top:1.5px solid currentColor;padding-top:14px}
+.size{display:flex;border:1.5px solid currentColor;border-radius:999px;overflow:hidden;flex:0 0 auto}
+.size label{position:relative;cursor:pointer}
+.size input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.size span{display:grid;place-items:center;min-height:46px;padding:0 13px;font:500 13px/1 var(--mono)}
+.size input:checked+span{background:var(--fg,var(--ink));color:var(--bg,var(--paper2))}
+.size input:focus-visible+span{outline:3px solid currentColor;outline-offset:-5px}
+.add{flex:1;min-height:46px;border-radius:999px;border:1.5px solid var(--fg,var(--ink));background:var(--fg,var(--ink));color:var(--bg,var(--paper2));cursor:pointer;font:600 15px/1 var(--body);display:flex;justify-content:space-between;align-items:center;padding:0 16px;gap:8px;transition:transform .2s var(--ease)}
+.add:active{transform:scale(.96)}
+.add .p{font:500 15px/1 var(--mono)}
+.add.ok{background:transparent;color:var(--fg,var(--ink))}
+.shelfnote{margin-top:16px;font-size:14px;color:var(--soft)}
+
+/* subscribe */
+.sub{background:var(--orange)}
+.sub .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(26px,5vw,80px);align-items:center}
+.sub .pic{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--paper2)}
+.sub .pic img{width:100%;height:100%;object-fit:cover}
+.sub .tag{position:absolute;left:16px;bottom:16px;right:16px;padding:14px 16px;background:rgba(241,234,219,.62);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border:1px solid rgba(255,255,255,.6);display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.sub .tag strong{font:900 34px/1 var(--display)}
+.sub h2{margin-bottom:18px}
+.sub .lede{color:var(--ink);margin-bottom:28px}
+.opt{border-top:1.5px solid var(--ink);padding:16px 0;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.opt>span{font-weight:600}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pills label{position:relative;cursor:pointer}
+.pills input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pills span{display:grid;place-items:center;min-height:44px;min-width:48px;padding:0 15px;border:1.5px solid var(--ink);border-radius:999px;font:600 15px/1 var(--body);transition:background .2s,color .2s}
+.pills input:checked+span{background:var(--ink);color:var(--paper)}
+.pills input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
+.sum{border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);padding:18px 0;display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:20px}
+.sum strong{font:900 clamp(56px,7vw,92px)/.8 var(--display)}
+.sum small{display:block;font:500 13px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.06em;text-align:right}
+.sub .btn:hover{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+
+/* brew */
+.brew{background:var(--ink);color:var(--paper)}
+.brew .lede{color:#cdbfad}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:0 calc(var(--gut) * -1) 26px;padding:4px var(--gut);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;min-height:48px;padding:0 20px;border:1.5px solid #ffffff55;border-radius:999px;background:none;color:var(--paper);cursor:pointer;font:600 16px/1 var(--body);transition:background .2s,color .2s,border-color .2s}
+.tabs button[aria-selected=true]{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+.calc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:stretch}
+.calc .left{display:flex;flex-direction:column;gap:22px}
+.cups{border:1.5px solid #ffffff40;padding:20px}
+.cups label{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+.cups output{font:900 54px/.8 var(--display)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:#ffffff40}
+input[type=range]::-moz-range-track{height:4px;background:#ffffff40}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--yellow);margin-top:-13px;border:0}
+input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:var(--yellow);border:0}
+.timer{border:1.5px solid #ffffff40;padding:20px;display:flex;align-items:center;justify-content:space-between;gap:16px;position:relative;overflow:hidden;flex:1}
+.timer::before{content:"";position:absolute;inset:0;background:var(--orange);transform-origin:left;transform:scaleX(var(--t,0));opacity:.9}
+.timer>*{position:relative}
+.timer .clock{font:900 clamp(60px,7vw,92px)/.8 var(--display);font-variant-numeric:tabular-nums}
+.timer .btn{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+.recipe{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid #ffffff40}
+.recipe div{padding:20px;border-bottom:1.5px solid #ffffff40}
+.recipe div:nth-child(odd){border-right:1.5px solid #ffffff40}
+.recipe div:nth-last-child(-n+2){border-bottom:0}
+.recipe .mono{color:#b9ab99;display:block;margin-bottom:10px}
+.recipe strong{font:900 clamp(40px,5vw,70px)/.85 var(--display);text-transform:uppercase;display:block}
+.recipe small{font-size:14.5px;color:#cdbfad}
+.recipe .wide{grid-column:1/-1;border-right:0!important}
+.recipe .wide strong{font-size:clamp(28px,3vw,40px)}
+.stepsb{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:26px;border-top:1.5px solid #ffffff40}
+.stepsb li{counter-increment:s;padding:18px 18px 0 0;font-size:15.5px;color:#e3d8c7}
+.stepsb li::before{content:"0" counter(s);display:block;font:500 13px/1 var(--mono);color:var(--yellow);margin-bottom:10px}
+
+/* origin */
+.origin .grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,72px);align-items:end}
+.origin .pics{display:grid;grid-template-columns:3fr 2fr;gap:14px;align-items:end}
+.origin .pics div{overflow:hidden}
+.origin .pics img{width:100%;height:100%;object-fit:cover;transform:scale(1.12) translate3d(0,calc(var(--py,0) * 1px),0)}
+.origin .pics .a{aspect-ratio:4/5}.origin .pics .b{aspect-ratio:3/4}
+.ledger{margin:26px 0 0;border-top:1.5px solid var(--ink)}
+.ledger div{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--rule)}
+.ledger dt{font-weight:600}
+.ledger dd{margin:0;font:500 14px/1.6 var(--mono)}
+
+/* visit */
+.visit{background:var(--sage)}
+.visit .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.visit .pic{aspect-ratio:5/4;overflow:hidden}
+.visit .pic img{width:100%;height:100%;object-fit:cover}
+.open{display:inline-flex;align-items:center;gap:9px;font:500 13px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;border:1.5px solid var(--ink);border-radius:999px;padding:9px 13px;margin-bottom:18px}
+.open i{width:9px;height:9px;border-radius:50%;background:var(--soft)}
+.open.yes i{background:#1f8a43}
+.hours{width:100%;border-collapse:collapse;margin:22px 0}
+.hours th,.hours td{padding:11px 0;border-bottom:1px solid var(--rule);text-align:left;font-weight:400}
+.hours td{text-align:right;font:500 14.5px/1.5 var(--mono)}
+.hours tr.today th,.hours tr.today td{font-weight:600}
+.hours tr.today th::after{content:"today";font:500 11px/1 var(--mono);text-transform:uppercase;background:var(--ink);color:var(--paper);padding:4px 7px;border-radius:99px;margin-left:8px}
+
+/* faq + wholesale */
+.more .grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,72px);align-items:start}
+details{border-top:1.5px solid var(--ink)}
+details:last-of-type{border-bottom:1.5px solid var(--ink)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:20px 0;font:600 clamp(18px,1.9vw,22px)/1.25 var(--body)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:900 34px/.6 var(--display);transition:transform .3s var(--ease)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{max-width:38em;color:var(--soft);padding-bottom:20px;margin:0}
+.whole{background:var(--yellow);padding:clamp(22px,3vw,34px)}
+.whole h3{font-size:clamp(38px,4vw,54px);margin-bottom:12px}
+.whole label{display:block;font:600 14.5px/1 var(--body);margin:14px 0 0}
+.whole label span{display:block;margin-bottom:8px}
+.whole input,.whole select{width:100%;min-height:50px;background:var(--paper);border:1.5px solid var(--ink);padding:10px 14px;font:400 17px/1.3 var(--body);color:var(--ink);border-radius:0}
+.whole .btn{width:100%;margin-top:18px}
+.whole .fine{font-size:13.5px;margin:12px 0 0}
+.whole .sent{display:none}
+.whole.done form{display:none}.whole.done .sent{display:block}
+
+footer{background:var(--ink);color:var(--paper);padding-top:54px;overflow:hidden}
+footer .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;padding-bottom:38px}
+footer .mono{color:#b9ab99;margin-bottom:12px;display:block}
+footer .word{font:900 24.4vw/.72 var(--display);text-transform:uppercase;color:var(--orange);white-space:nowrap;margin:0 0 -.06em -.03em}
+footer .fine{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px 0;font-size:13.5px;color:#b9ab99;border-top:1px solid #ffffff26}
+
+/* bag drawer */
+dialog.bag{margin:0 0 0 auto;height:100dvh;max-height:none;width:min(440px,100vw);max-width:none;border:0;padding:0;background:var(--paper);color:var(--ink);border-left:1.5px solid var(--ink)}
+dialog.bag::backdrop{background:rgba(29,20,16,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+dialog.bag[open]{display:flex;flex-direction:column;animation:in .35s var(--ease)}
+@keyframes in{from{transform:translateX(100%)}}
+.bag header{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1.5px solid var(--ink)}
+.bag header h2{font-size:40px}
+.bag .x{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--ink);background:none;cursor:pointer;font-size:20px}
+.ship{padding:14px 20px;border-bottom:1px solid var(--rule);font-size:14.5px}
+.ship .barr{height:8px;border:1.5px solid var(--ink);border-radius:99px;margin-top:8px;overflow:hidden}
+.ship .barr i{display:block;height:100%;background:var(--orange);width:var(--w,0%);transition:width .5s var(--ease)}
+.items{flex:1;overflow:auto;padding:0 20px;margin:0;list-style:none}
+.items li{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.items h3{font-size:30px}
+.items .q{display:flex;align-items:center;gap:4px}
+.items .q button{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--ink);background:none;cursor:pointer;font-size:18px}
+.items .q span{min-width:24px;text-align:center;font:500 15px var(--mono)}
+.items .empty{display:block;padding:40px 0;color:var(--soft)}
+.bag footer{background:none;color:inherit;padding:18px 20px calc(18px + env(safe-area-inset-bottom));border-top:1.5px solid var(--ink)}
+.bag footer .mono{color:var(--soft);margin:0}
+.bag .tot{display:flex;justify-content:space-between;align-items:end;margin-bottom:14px}
+.bag .tot strong{font:900 48px/.8 var(--display)}
+.bag .btn{width:100%}
+.bag .fine{font-size:13.5px;color:var(--soft);margin:10px 0 0}
+
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+
+@media (max-width:920px){
+  :root{--navh:58px}
+  .burger{display:block;order:3}
+  .bagbtn{margin-left:auto}
+  .nav nav{position:fixed;inset:var(--navh) 0 0 0;height:calc(100dvh - var(--navh));background:var(--paper);flex-direction:column;padding:8px var(--gut) 40px;margin:0;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .25s,transform .3s var(--ease),visibility 0s .3s;overflow:auto}
+  .nav nav.open{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+  .nav nav a{font:900 52px/1 var(--display);text-transform:uppercase;padding:16px 0;border-radius:0;border-bottom:1.5px solid var(--ink)}
+  .nav nav a.on{background:none;color:var(--orange)}
+  .hero .photo{height:66svh}
+  .hero .cta{width:100%}.hero .cta .btn{flex:1}
+  .seal{top:31vw;right:var(--gut)}
+  .next .wrap{grid-template-columns:1fr 1fr}
+  .next .wrap>div{border-bottom:1px solid #ffffff26}
+  .next .wrap>div:nth-child(2){border-right:0}
+  .next .wrap>div:nth-child(3){padding-left:0;border-bottom:0}.next .wrap>div:nth-child(4){border-bottom:0}
+  .shelf{grid-template-columns:1fr 1fr}
+  .sub .grid,.calc,.origin .grid,.visit .grid,.more .grid{grid-template-columns:1fr}
+  .stepsb{grid-template-columns:1fr 1fr}
+  footer .cols{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){
+  .shelf{grid-template-columns:1fr}
+  .c{min-height:0}
+  .c h3{font-size:64px}
+  .say{height:200vh}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv{opacity:1;transform:none}
+  .hero .photo img,.origin .pics img{transform:none!important}
+  .say{height:auto}.say .pin{position:static;height:auto;padding:80px 0}.say p span{color:var(--ink)}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#coffee">Skip to the coffee</a>
+<div class="example" role="note">Example site by <a href="https://driftmarkmd.com">Driftmark</a>. Longhand is a made-up roaster. Prices and details are samples, and nothing here can be bought.</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top">Longhand</a>
+    <nav id="menu" aria-label="Sections">
+      <a href="#coffee">Coffee</a>
+      <a href="#subscribe">Subscribe</a>
+      <a href="#brew">Brew guide</a>
+      <a href="#origin">Where it's from</a>
+      <a href="#visit">Visit</a>
+      <a href="#more">Shipping + wholesale</a>
+    </nav>
+    <button class="bagbtn" id="bagbtn" type="button" aria-haspopup="dialog">Bag <b id="bagn">0</b></button>
+    <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <h1 class="word" aria-label="Longhand Coffee Roasters"><span style="--i:0">L</span><span style="--i:1">o</span><span style="--i:2">n</span><span style="--i:3">g</span><span style="--i:4">h</span><span style="--i:5">a</span><span style="--i:6">n</span><span style="--i:7">d</span></h1>
+  </div>
+  <div class="seal" aria-hidden="true">
+    <svg viewBox="0 0 100 100"><defs><path id="circ" d="M50,50 m-41,0 a41,41 0 1,1 82,0 a41,41 0 1,1 -82,0"/></defs><text><textPath href="#circ">Roasted to order · Ships next morning · Roasted to order · </textPath></text></svg>
+    <b>All 50<br>states</b>
+  </div>
+  <div class="photo">
+    <picture>
+      <source media="(max-width:700px)" srcset="img/hero-m.webp">
+      <img src="img/hero.webp" width="1600" height="1067" alt="Roasted coffee beans pouring from a drum roaster into the cooling tray under a work lamp" fetchpriority="high">
+    </picture>
+    <div class="over">
+      <div class="wrap">
+        <p class="what">Small-batch coffee, roasted in Frederick, Maryland on Tuesdays and Thursdays. On your porch before it's a week old.</p>
+        <div class="cta"><a class="btn hot" href="#coffee">Shop the six coffees</a><a class="btn line" href="#brew">Brew calculator</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="next">
+  <div class="wrap">
+    <div><span class="mono">Next roast</span><strong id="nextroast">Tuesday</strong></div>
+    <div><span class="mono">Order by</span><strong id="orderby">Monday 8 PM ET</strong></div>
+    <div><span class="mono">Shipping</span><strong>Free over $40</strong></div>
+    <div><span class="mono">Roast date</span><strong>Stamped on every bag</strong></div>
+  </div>
+</div>
+
+<section class="say" id="say" aria-label="How fresh">
+  <div class="pin">
+    <div class="wrap">
+      <p id="sayp">We roast on Tuesday and Thursday. Your bag ships the next morning. <em style="font-style:normal" data-hot>Nothing on our shelf is older than a week.</em></p>
+    </div>
+    <div class="meter" aria-hidden="true"><i></i></div>
+  </div>
+</section>
+
+<section class="band" id="coffee">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="rv">Six coffees.<br>That's the list.</h2>
+      <p class="lede rv">We'd rather roast six well than thirty OK. Every bag is whole bean unless you ask, and every label says who grew it and when we roasted it.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filter by roast">
+      <button type="button" data-f="all" aria-pressed="true">All six</button>
+      <button type="button" data-f="light" aria-pressed="false">Light</button>
+      <button type="button" data-f="medium" aria-pressed="false">Medium</button>
+      <button type="button" data-f="dark" aria-pressed="false">Dark</button>
+      <button type="button" data-f="decaf" aria-pressed="false">Decaf</button>
+    </div>
+    <div class="shelf" id="shelf">
+      <article class="c rv" data-r="medium" data-n="Porchlight" data-p="17,40" style="--bg:#1d1410;--fg:#f1eadb">
+        <div class="top mono"><span>No. 01 / House blend</span><span>Medium</span></div>
+        <h3>Porch&shy;light</h3><p class="notes">Milk chocolate, toasted almond, orange peel.</p>
+        <dl class="mono"><dt>Origin</dt><dd>Colombia + Guatemala</dd><dt>Process</dt><dd>Washed</dd><dt>Good for</dt><dd>Drip, with milk</dd><dt>Roast</dt><dd><span class="roast" role="img" aria-label="Roast level 3 of 5"><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></span></dd></dl>
+        <div class="buy"><div class="size"><label><input type="radio" name="s1" value="0" checked><span>12 oz</span></label><label><input type="radio" name="s1" value="1"><span>2 lb</span></label></div><button class="add" type="button"><span>Add to bag</span><span class="p">$17</span></button></div>
+      </article>
+      <article class="c rv" data-r="light" data-n="First Draft" data-p="21,50" style="--bg:var(--yellow);--d:.06s">
+        <div class="top mono"><span>No. 02 / Single farm</span><span>Light</span></div>
+        <h3>First Draft</h3><p class="notes">Peach, jasmine, lemon candy.</p>
+        <dl class="mono"><dt>Origin</dt><dd>Guji, Ethiopia</dd><dt>Altitude</dt><dd>2,100 m</dd><dt>Good for</dt><dd>Pour-over, black</dd><dt>Roast</dt><dd><span class="roast" role="img" aria-label="Roast level 1 of 5"><i class="f"></i><i></i><i></i><i></i><i></i></span></dd></dl>
+        <div class="buy"><div class="size"><label><input type="radio" name="s2" value="0" checked><span>12 oz</span></label><label><input type="radio" name="s2" value="1"><span>2 lb</span></label></div><button class="add" type="button"><span>Add to bag</span><span class="p">$21</span></button></div>
+      </article>
+      <article class="c rv" data-r="light" data-n="Red Ink" data-p="22,52" style="--bg:var(--orange);--d:.12s">
+        <div class="top mono"><span>No. 03 / Co-op lot</span><span>Light</span></div>
+        <h3>Red Ink</h3><p class="notes">Blackcurrant, grapefruit, brown sugar.</p>
+        <dl class="mono"><dt>Origin</dt><dd>Nyeri, Kenya</dd><dt>Altitude</dt><dd>1,800 m</dd><dt>Good for</dt><dd>Pour-over, iced</dd><dt>Roast</dt><dd><span class="roast" role="img" aria-label="Roast level 2 of 5"><i class="f"></i><i class="f"></i><i></i><i></i><i></i></span></dd></dl>
+        <div class="buy"><div class="size"><label><input type="radio" name="s3" value="0" checked><span>12 oz</span></label><label><input type="radio" name="s3" value="1"><span>2 lb</span></label></div><button class="add" type="button"><span>Add to bag</span><span class="p">$22</span></button></div>
+      </article>
+      <article class="c rv" data-r="medium" data-n="Marginalia" data-p="19,45" style="--bg:var(--sage)">
+        <div class="top mono"><span>No. 04 / Single farm</span><span>Medium</span></div>
+        <h3>Margin&shy;alia</h3><p class="notes">Caramel, red apple, cocoa.</p>
+        <dl class="mono"><dt>Origin</dt><dd>Huehuetenango, Guatemala</dd><dt>Altitude</dt><dd>1,750 m</dd><dt>Good for</dt><dd>Anything</dd><dt>Roast</dt><dd><span class="roast" role="img" aria-label="Roast level 3 of 5"><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></span></dd></dl>
+        <div class="buy"><div class="size"><label><input type="radio" name="s4" value="0" checked><span>12 oz</span></label><label><input type="radio" name="s4" value="1"><span>2 lb</span></label></div><button class="add" type="button"><span>Add to bag</span><span class="p">$19</span></button></div>
+      </article>
+      <article class="c rv" data-r="dark" data-n="Night Shift" data-p="18,42" style="--bg:#3a2a22;--fg:#f1eadb;--d:.06s">
+        <div class="top mono"><span>No. 05 / Espresso</span><span>Dark</span></div>
+        <h3>Night Shift</h3><p class="notes">Dark chocolate, cedar, molasses.</p>
+        <dl class="mono"><dt>Origin</dt><dd>Sumatra + Brazil</dd><dt>Process</dt><dd>Wet-hulled, natural</dd><dt>Good for</dt><dd>Espresso, French press</dd><dt>Roast</dt><dd><span class="roast" role="img" aria-label="Roast level 5 of 5"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></span></dd></dl>
+        <div class="buy"><div class="size"><label><input type="radio" name="s5" value="0" checked><span>12 oz</span></label><label><input type="radio" name="s5" value="1"><span>2 lb</span></label></div><button class="add" type="button"><span>Add to bag</span><span class="p">$18</span></button></div>
+      </article>
+      <article class="c rv" data-r="decaf" data-n="Dead Letter" data-p="19,45" style="--bg:var(--sky);--d:.12s">
+        <div class="top mono"><span>No. 06 / Decaf</span><span>Medium</span></div>
+        <h3>Dead Letter</h3><p class="notes">Toffee, cherry, graham cracker.</p>
+        <dl class="mono"><dt>Origin</dt><dd>Huila, Colombia</dd><dt>Decaf by</dt><dd>Sugarcane process</dd><dt>Good for</dt><dd>After 3 PM</dd><dt>Roast</dt><dd><span class="roast" role="img" aria-label="Roast level 3 of 5"><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></span></dd></dl>
+        <div class="buy"><div class="size"><label><input type="radio" name="s6" value="0" checked><span>12 oz</span></label><label><input type="radio" name="s6" value="1"><span>2 lb</span></label></div><button class="add" type="button"><span>Add to bag</span><span class="p">$19</span></button></div>
+      </article>
+    </div>
+    <p class="shelfnote">Sample coffees and prices for this example. Prices checked November 2026.</p>
+  </div>
+</section>
+
+<section class="sub band" id="subscribe">
+  <div class="wrap grid">
+    <div class="pic rv">
+      <img src="img/bags.webp" width="1100" height="733" alt="Plain kraft coffee bag on a white table" loading="lazy">
+      <div class="tag"><span class="mono">Roaster's pick this week</span><strong>First Draft</strong></div>
+    </div>
+    <form id="subf" onsubmit="return false">
+      <h2 class="rv">Never run out.</h2>
+      <p class="lede rv">Set it once. We roast it the day before it ships. Skip, pause or cancel from any email, no phone call.</p>
+      <div class="opt rv"><span>Bags per box</span><div class="pills"><label><input type="radio" name="bags" value="1"><span>1</span></label><label><input type="radio" name="bags" value="2" checked><span>2</span></label><label><input type="radio" name="bags" value="3"><span>3</span></label><label><input type="radio" name="bags" value="4"><span>4</span></label></div></div>
+      <div class="opt rv"><span>How often</span><div class="pills"><label><input type="radio" name="freq" value="1"><span>Weekly</span></label><label><input type="radio" name="freq" value="2" checked><span>Every 2 weeks</span></label><label><input type="radio" name="freq" value="4"><span>Monthly</span></label></div></div>
+      <div class="opt rv"><span>Which coffee</span><div class="pills"><label><input type="radio" name="pick" value="19" checked><span>Roaster's pick</span></label><label><input type="radio" name="pick" value="17"><span>Always Porchlight</span></label><label><input type="radio" name="pick" value="19.01"><span>Always decaf</span></label></div></div>
+      <div class="sum rv" aria-live="polite"><div><span class="mono" style="display:block;margin-bottom:12px">Per box, shipping included</span><strong id="subp">$34</strong></div><small><span id="subcup">$0.77</span> a cup<br><span id="subcups">44 cups</span> per box<br>10% off the shelf price</small></div>
+      <button class="btn rv" type="button" id="subgo">Start my subscription</button>
+    </form>
+  </div>
+</section>
+
+<section class="brew band dark" id="brew">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="rv">How much coffee?</h2>
+      <p class="lede rv">Pick how you brew and how many cups. A cup here is a real mug, 10 ounces. Weigh if you can; spoons are close enough if you can't.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Brew method">
+      <button role="tab" aria-selected="true" data-m="pour">Pour-over</button>
+      <button role="tab" aria-selected="false" data-m="drip">Drip machine</button>
+      <button role="tab" aria-selected="false" data-m="press">French press</button>
+      <button role="tab" aria-selected="false" data-m="aero">AeroPress</button>
+      <button role="tab" aria-selected="false" data-m="cold">Cold brew</button>
+    </div>
+    <div class="calc rv">
+      <div class="left">
+        <div class="cups"><label for="cups"><span class="mono">Mugs</span><output id="cupsout">2</output></label><input id="cups" type="range" min="1" max="8" value="2" aria-label="Number of mugs"></div>
+        <div class="timer" id="timer"><div><span class="mono">Brew timer</span><div class="clock" id="clock">3:30</div></div><button class="btn" type="button" id="tgo">Start</button></div>
+      </div>
+      <div>
+        <div class="recipe" aria-live="polite">
+          <div><span class="mono">Coffee</span><strong id="r-g">38 g</strong><small id="r-tb">about 7½ tablespoons</small></div>
+          <div><span class="mono">Water</span><strong id="r-w">600 g</strong><small id="r-oz">20 oz, 205°F</small></div>
+          <div><span class="mono">Ratio</span><strong id="r-r">1 : 16</strong><small>coffee to water</small></div>
+          <div><span class="mono">Time</span><strong id="r-t">3:30</strong><small id="r-tn">total pour time</small></div>
+          <div class="wide"><span class="mono">Grind</span><strong id="r-gr">Medium-fine, like table salt</strong></div>
+        </div>
+      </div>
+    </div>
+    <ol class="stepsb" id="bsteps"><li>Rinse the paper filter with hot water.</li><li>Pour twice the coffee's weight in water. Wait 40 seconds.</li><li>Pour the rest in slow circles.</li><li>It should finish dripping near 3:30.</li></ol>
+  </div>
+</section>
+
+<section class="origin band" id="origin">
+  <div class="wrap grid">
+    <div class="pics" id="pics">
+      <div class="a rv"><img src="img/farm.webp" width="1600" height="1067" alt="Hands picking ripe red coffee cherries from the branch" loading="lazy"></div>
+      <div class="b rv" style="--d:.12s"><img src="img/beans.webp" width="1200" height="800" alt="Close-up of freshly roasted coffee beans" loading="lazy"></div>
+    </div>
+    <div>
+      <h2 class="rv" style="font-size:clamp(44px,6vw,84px)">We print what we paid.</h2>
+      <p class="lede rv" style="margin-top:18px">Four co-ops and two family farms, the same ones every year. The price we paid per pound is on the back of every bag, next to the roast date.</p>
+      <dl class="ledger rv">
+        <div><dt>Guji, Ethiopia</dt><dd>washed · 2,100 m</dd></div>
+        <div><dt>Nyeri, Kenya</dt><dd>washed · 1,800 m</dd></div>
+        <div><dt>Huehuetenango, Guatemala</dt><dd>washed · 1,750 m</dd></div>
+        <div><dt>Huila, Colombia</dt><dd>washed, decaf · 1,600 m</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="visit band" id="visit">
+  <div class="wrap grid">
+    <div class="pic rv"><img src="img/cafe.webp" width="1600" height="1068" alt="Café counter with an espresso machine under warm pendant lights" loading="lazy"></div>
+    <div>
+      <span class="open" id="open"><i></i><span>Café hours below</span></span>
+      <h2 class="rv" style="font-size:clamp(44px,6vw,84px)">Come smell it.</h2>
+      <p class="lede rv" style="color:var(--ink);margin-top:16px">The roaster is behind the counter. Tuesday and Thursday mornings you can watch a batch drop. 12 seats, no laptops at the bar.</p>
+      <table class="hours rv" id="hours"><caption class="sr">Café hours</caption>
+        <tr data-d="1,2,3,4,5"><th scope="row">Monday to Friday</th><td>7 AM to 3 PM</td></tr>
+        <tr data-d="6"><th scope="row">Saturday</th><td>8 AM to 4 PM</td></tr>
+        <tr data-d="0"><th scope="row">Sunday</th><td>8 AM to 1 PM</td></tr>
+      </table>
+      <p class="rv"><strong>Downtown Frederick, Maryland</strong><br>Example business, so there's no street address. A real site links this to Google Maps.<br><a href="tel:+13015550119">(301) 555-0119</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="more band" id="more">
+  <div class="wrap grid">
+    <div>
+      <h2 class="rv" style="font-size:clamp(44px,6vw,84px);margin-bottom:26px">Shipping, plainly.</h2>
+      <div class="rv">
+      <details open><summary>When will it get here?</summary><p>Orders in by Monday 8 PM ship Wednesday. Orders in by Wednesday 8 PM ship Friday. Most of the East Coast gets it in 2 days, the West Coast in 4.</p></details>
+      <details><summary>What does shipping cost?</summary><p>$5 flat for one bag. Free at $40. Subscriptions always ship free.</p></details>
+      <details><summary>Can you grind it?</summary><p>Yes. Leave a note at checkout with how you brew. Whole bean stays good about a month; ground, about two weeks.</p></details>
+      <details><summary>What if I don't like it?</summary><p>Email us. We'll send a different bag once, free, and help you pick better next time.</p></details>
+      </div>
+    </div>
+    <div class="whole rv" id="whole">
+      <form novalidate>
+        <span class="mono">Cafés, offices, restaurants</span>
+        <h3>Wholesale</h3>
+        <p style="margin:0">5 lb bags, roasted the day before delivery. We train your staff on the grinder for free.</p>
+        <label><span>Business name</span><input name="biz" required></label>
+        <label><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+        <label><span>Pounds a week, roughly</span><select name="lbs"><option>Under 10</option><option>10 to 25</option><option>25 to 60</option><option>More</option></select></label>
+        <button class="btn" type="submit">Send me the price sheet</button>
+        <p class="fine">Sample form. On this example page nothing is sent.</p>
+      </form>
+      <div class="sent" role="status" tabindex="-1"><h3>Thanks.</h3><p>On a real site this goes to the roaster's inbox. This is an example page, so nothing was sent.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap cols">
+    <div><span class="mono">Shop</span><a href="#coffee">Coffee</a><br><a href="#subscribe">Subscribe</a><br><a href="#more">Wholesale</a></div>
+    <div><span class="mono">Learn</span><a href="#brew">Brew guide</a><br><a href="#origin">Where it's from</a></div>
+    <div><span class="mono">Café</span>Downtown Frederick, MD<br>Mon to Fri 7 to 3<br>Sat 8 to 4, Sun 8 to 1</div>
+    <div><span class="mono">Say hi</span><a href="tel:+13015550119">(301) 555-0119</a><br><a href="mailto:hello@longhand.example">hello@longhand.example</a></div>
+  </div>
+  <p class="word" aria-hidden="true">Longhand</p>
+  <div class="wrap fine"><span>© 2026 Longhand Coffee Roasters (example business)</span><span>Site by <a href="https://driftmarkmd.com">Driftmark</a></span></div>
+</footer>
+
+<dialog class="bag" id="bag" aria-labelledby="bagh">
+  <header><h2 id="bagh">Your bag</h2><button class="x" type="button" id="bagx" aria-label="Close bag">✕</button></header>
+  <div class="ship"><span id="shipmsg">Add $40 for free shipping.</span><div class="barr"><i id="shipbar"></i></div></div>
+  <ul class="items" id="items"></ul>
+  <footer><div class="tot"><span class="mono">Subtotal</span><strong id="bagtot">$0</strong></div><button class="btn hot" type="button" id="checkout">Check out</button><p class="fine" id="bagfine">Sample bag. This is an example site, so nothing is charged or shipped.</p></footer>
+</dialog>
+
+<script>
+(function(){
+  var d=document; d.documentElement.classList.add('js');
+  var $=function(s,c){return (c||d).querySelector(s)}, $$=function(s,c){return [].slice.call((c||d).querySelectorAll(s))};
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.06});
+    $$('.rv').forEach(function(el){io.observe(el)});
+  } else $$('.rv').forEach(function(el){el.classList.add('in')});
+
+  /* pinned statement: split into words */
+  var sayp=$('#sayp'), words=[];
+  (function split(node,hot){[].slice.call(node.childNodes).forEach(function(n){
+    if(n.nodeType===3){var f=d.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(function(w){if(!w.trim()){f.appendChild(d.createTextNode(w));return}var s=d.createElement('span');s.textContent=w;if(hot)s.className='hot';words.push(s);f.appendChild(s)});node.replaceChild(f,n)}
+    else split(n,n.hasAttribute('data-hot'))})})(sayp,false);
+  if(reduce) words.forEach(function(w){w.classList.add('lit')});
+
+  var say=$('#say'), hero=$('.hero'), pics=$('#pics'), tick=false;
+  function onScroll(){
+    var y=scrollY;
+    if(!reduce){
+      if(y<1400)hero.style.setProperty('--sy',y);
+      var r=say.getBoundingClientRect(), p=Math.max(0,Math.min(1,(-r.top+innerHeight*.25)/(r.height-innerHeight*.75)));
+      var n=Math.round(p*words.length*1.08); words.forEach(function(w,i){w.classList.toggle('lit',i<n)});
+      say.style.setProperty('--p',p.toFixed(3));
+      var pr=pics.getBoundingClientRect(); if(pr.top<innerHeight&&pr.bottom>0)pics.style.setProperty('--py',((pr.top-innerHeight/2)*-.05).toFixed(1));
+    }
+    tick=false;
+  }
+  addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true}); onScroll();
+
+  /* menu + active link */
+  var burger=$('.burger'), menu=$('#menu');
+  function setMenu(o){menu.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);d.body.style.overflow=o?'hidden':''}
+  burger.addEventListener('click',function(){setMenu(!menu.classList.contains('open'))});
+  menu.addEventListener('click',function(e){if(e.target.tagName==='A')setMenu(false)});
+  addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false)});
+  var links=$$('#menu a'), map={}; links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+  if('IntersectionObserver' in window){
+    var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.remove('on')});map[e.target.id].classList.add('on')}})},{rootMargin:'-45% 0px -50% 0px'});
+    Object.keys(map).forEach(function(id){so.observe(d.getElementById(id))});
+  }
+
+  /* next roast + open now (Eastern) */
+  try{
+    var o={}; new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()).forEach(function(p){o[p.type]=p.value});
+    var dow=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(o.weekday), h=(+o.hour%24)+(+o.minute)/60;
+    var tue=(dow===3&&h>=20)||dow===4||dow===5||dow===6||dow===0||(dow===1&&h<20);
+    $('#nextroast').textContent=tue?'Tuesday':'Thursday'; $('#orderby').textContent=(tue?'Monday':'Wednesday')+' 8 PM ET';
+    var hrs={0:[8,13],6:[8,16]}, t=hrs[dow]||[7,15], op=$('#open');
+    $$('#hours tr').forEach(function(r){if(r.dataset.d.split(',').indexOf(String(dow))>-1)r.classList.add('today')});
+    if(h>=t[0]&&h<t[1]){op.classList.add('yes');op.lastElementChild.textContent='Café open now, until '+(t[1]-12)+' PM'}
+    else op.lastElementChild.textContent='Café closed right now';
+  }catch(e){}
+
+  /* filters */
+  var fb=$$('.filters button');
+  fb.forEach(function(b){b.addEventListener('click',function(){
+    fb.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+    $$('#shelf .c').forEach(function(c){c.classList.toggle('hide',b.dataset.f!=='all'&&c.dataset.r!==b.dataset.f);c.classList.add('in')});
+  })});
+
+  /* bag */
+  var bag={}, dlg=$('#bag'), sizes=['12 oz','2 lb'];
+  function money(n){return '$'+(n%1?n.toFixed(2):n)}
+  function render(){
+    var ul=$('#items'), keys=Object.keys(bag), tot=0, count=0; ul.innerHTML='';
+    keys.forEach(function(k){var it=bag[k]; tot+=it.p*it.q; count+=it.q;
+      var li=d.createElement('li'); li.innerHTML='<div><h3></h3><span class="mono"></span></div><div class="q"><button type="button" aria-label="One less">−</button><span></span><button type="button" aria-label="One more">+</button></div>';
+      $('h3',li).textContent=it.n; $('.mono',li).textContent=it.s+' · '+money(it.p)+' each'; $('.q span',li).textContent=it.q;
+      var bs=$$('button',li); bs[0].onclick=function(){it.q--; if(it.q<1)delete bag[k]; render()}; bs[1].onclick=function(){it.q++; render()};
+      ul.appendChild(li)});
+    if(!keys.length){var e=d.createElement('li');e.className='empty';e.textContent='Nothing in here yet. Start with Porchlight if you are not sure.';ul.appendChild(e)}
+    $('#bagtot').textContent=money(tot); var b=$('#bagn'); b.textContent=count;
+    $('#shipbar').style.setProperty('--w',Math.min(100,tot/40*100)+'%');
+    $('#shipmsg').textContent=tot>=40?'Free shipping unlocked.':'Add '+money(40-tot)+' for free shipping.';
+  }
+  $$('#shelf .c').forEach(function(c){
+    var prices=c.dataset.p.split(','), add=$('.add',c), ptxt=$('.p',add);
+    function idx(){return +$('input:checked',c).value}
+    $$('.size input',c).forEach(function(i){i.addEventListener('change',function(){ptxt.textContent='$'+prices[idx()]})});
+    add.addEventListener('click',function(){
+      var i=idx(), k=c.dataset.n+i; if(!bag[k])bag[k]={n:c.dataset.n,s:sizes[i],p:+prices[i],q:0}; bag[k].q++; render();
+      var b=$('#bagn'); b.classList.add('pop'); setTimeout(function(){b.classList.remove('pop')},300);
+      var l=add.firstElementChild; l.textContent='Added ✓'; add.classList.add('ok'); setTimeout(function(){l.textContent='Add to bag';add.classList.remove('ok')},1100);
+    });
+  });
+  $('#bagbtn').addEventListener('click',function(){render(); if(dlg.showModal)dlg.showModal()});
+  $('#bagx').addEventListener('click',function(){dlg.close()});
+  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+  $('#checkout').addEventListener('click',function(){$('#bagfine').innerHTML='<strong>This is where checkout would open.</strong> Example site: nothing is charged or shipped.'});
+
+  /* subscription */
+  var sf=$('#subf');
+  function sub(){
+    var n=+sf.bags.value, per=Math.floor(+sf.pick.value), total=Math.round(n*per*.9), cups=n*22;
+    $('#subp').textContent='$'+total; $('#subcups').textContent=cups+' cups'; $('#subcup').textContent='$'+(total/cups).toFixed(2);
+  }
+  sf.addEventListener('change',sub); sub();
+  $('#subgo').addEventListener('click',function(){this.textContent='Example site: nothing to sign up for';this.disabled=true});
+
+  /* brew calculator */
+  var M={
+    pour:{r:16,g:'Medium-fine, like table salt',t:210,tn:'total pour time',temp:'205°F',s:['Rinse the paper filter with hot water.','Pour twice the coffee’s weight in water. Wait 40 seconds.','Pour the rest in slow circles.','It should finish dripping near 3:30.']},
+    drip:{r:17,g:'Medium, like beach sand',t:300,tn:'machine does the work',temp:'machine heats it',s:['Use a fresh paper filter.','Level the grounds in the basket.','Fill the tank with cold filtered water.','Pull the pot off the hot plate when it’s done.']},
+    press:{r:15,g:'Coarse, like sea salt',t:240,tn:'steep, then press',temp:'205°F',s:['Warm the press with hot water, then empty it.','Add coffee, pour all the water, stir once.','Lid on, plunger up. Wait 4 minutes.','Press slow. Pour it all out right away.']},
+    aero:{r:14,g:'Fine-medium, finer than table salt',t:120,tn:'steep, then press',temp:'195°F',s:['Rinse the filter in the cap.','Add coffee and water, stir for 10 seconds.','Cap on. Wait until 1:30.','Press for 30 seconds. Add hot water to taste.']},
+    cold:{r:8,g:'Extra coarse, like cracked pepper',t:0,tn:'in the fridge',temp:'cold water',s:['Coffee and cold water in a jar. Stir.','Lid on, into the fridge for 16 hours.','Strain through a paper filter.','It’s a concentrate: cut it half and half with water or milk.']}
+  }, cur='pour', left=210, run=null;
+  function mmss(s){return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+  function brew(){
+    var m=M[cur], cups=+$('#cups').value, w=cups*300, g=Math.round(w/m.r), tb=Math.round(g/5*2)/2;
+    $('#cupsout').textContent=cups; $('#r-g').textContent=g+' g'; $('#r-tb').textContent='about '+String(tb).replace('.5','½')+' tablespoons';
+    $('#r-w').textContent=w+' g'; $('#r-oz').textContent=cups*10+' oz, '+m.temp; $('#r-r').textContent='1 : '+m.r;
+    $('#r-t').textContent=m.t?mmss(m.t):'16 hr'; $('#r-tn').textContent=m.tn; $('#r-gr').textContent=m.g;
+    $$('#bsteps li').forEach(function(li,i){li.textContent=m.s[i]});
+  }
+  function resetTimer(){clearInterval(run);run=null;left=M[cur].t;$('#clock').textContent=left?mmss(left):'16 hr';$('#timer').style.setProperty('--t',0);$('#tgo').textContent='Start';$('#tgo').disabled=!left}
+  $$('.tabs button').forEach(function(b){b.addEventListener('click',function(){$$('.tabs button').forEach(function(x){x.setAttribute('aria-selected',x===b)});cur=b.dataset.m;brew();resetTimer()})});
+  $('#cups').addEventListener('input',brew);
+  $('#tgo').addEventListener('click',function(){
+    if(run){clearInterval(run);run=null;this.textContent='Resume';return}
+    if(left<=0)left=M[cur].t; this.textContent='Pause'; var btn=this, total=M[cur].t;
+    run=setInterval(function(){left--;$('#clock').textContent=mmss(Math.max(0,left));$('#timer').style.setProperty('--t',(1-left/total).toFixed(3)); if(left<=0){clearInterval(run);run=null;btn.textContent='Again';$('#clock').textContent='Pour!'}},1000);
+  });
+  brew();
+
+  /* wholesale sample form */
+  $('#whole form').addEventListener('submit',function(e){e.preventDefault(); if(!this.biz.value.trim()){this.biz.focus();return} if(!this.email.value.trim()){this.email.focus();return} $('#whole').classList.add('done'); $('#whole .sent').focus()});
+})();
+</script>
+</body>
+</html>
