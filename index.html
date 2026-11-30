@@ -39,7 +39,9 @@
    Libre Franklin for headings and labels, Source Serif for reading text. No glows, gradients,
    icon grids or scroll effects. Everything listed on the page comes from the DATA block in the script. */
 *{box-sizing:border-box;min-width:0}
-:root{color-scheme:dark;--bg:#111113;--ink:#f2f1ee;--soft:#a9a9a6;--line:#303033;--wash:#19191c;--purple:#a78bfa;--btn:#7c5cff;--btn-dk:#6a4be8;--sans:"Libre Franklin",system-ui,sans-serif;--serif:"Source Serif 4",Georgia,serif}
+:root{color-scheme:dark;--bg:#111113;--ink:#f2f1ee;--soft:#a9a9a6;--line:#303033;--wash:#19191c;--purple:#a78bfa;--btn:#6a4be8;--btn-dk:#5a3bd6;--sans:"Libre Franklin",system-ui,sans-serif;--serif:"Source Serif 4",Georgia,serif}
+::selection{background:var(--purple);color:var(--bg)}
+input,select,textarea{caret-color:var(--purple);accent-color:var(--btn)}
 html{scroll-behavior:smooth;scroll-padding-top:16px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 var(--serif);overflow-x:clip}
 h1,h2,h3,p{margin:0}
@@ -56,6 +58,9 @@ button,input,select,textarea{font:inherit}
 .band.wash{background:var(--wash)}
 .sub{margin-top:14px;color:var(--soft);max-width:48ch}
 .note{font:500 14.5px/1.5 var(--sans);color:var(--soft);margin-top:18px}
+.qa{margin:34px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px 32px;border-top:1px solid var(--line);padding-top:22px}
+.qa dt{font:700 15.5px/1.35 var(--sans)}
+.qa dd{margin:4px 0 0;font:500 15px/1.5 var(--sans);color:var(--soft)}
 .split{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:28px clamp(32px,6vw,88px);align-items:start}
 .tlink{font:700 16px var(--sans);text-decoration:underline;text-decoration-color:var(--purple);text-decoration-thickness:2px;text-underline-offset:4px}
 .tlink:hover{color:var(--purple)}
@@ -85,11 +90,11 @@ header nav a:hover{text-decoration:underline;text-decoration-color:var(--purple)
 /* hero */
 .hero{padding:clamp(32px,5vw,64px) max(5vw,20px) clamp(40px,6vw,72px)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:36px}
-.where{font:700 14.5px var(--sans);color:var(--purple);margin-bottom:14px}
+.where{font:600 clamp(15.5px,1.5vw,17px)/1.4 var(--sans);color:var(--ink);margin-top:14px}
 .lead{font-size:clamp(19px,1.8vw,22px);line-height:1.5;margin:20px 0 26px;max-width:36ch}
 .terms{list-style:none;margin:24px 0 0;padding:0;font:500 15.5px/1.4 var(--sans);color:var(--soft);display:grid;gap:6px}
 .terms b{color:var(--ink)}
-.terms .fo{color:var(--ink);border-left:3px solid var(--purple);padding-left:12px;margin-top:6px}
+.terms .fo{color:var(--ink);border:1px solid var(--line);background:var(--wash);border-radius:4px;padding:10px 12px;margin-top:8px}
 .spots{display:inline-flex;gap:4px;vertical-align:-2px;margin-right:8px}
 .spots i{width:14px;height:14px;border:2px solid var(--purple);display:block}
 .spots i.open{background:var(--purple)}
@@ -111,7 +116,7 @@ header nav a:hover{text-decoration:underline;text-decoration-color:var(--purple)
 .tab small{font:500 13.5px var(--sans)}
 .tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--purple)}
 .viewer{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(24px,4vw,56px);align-items:start}
-.info .kind{font:700 14px var(--sans);color:var(--purple)}
+.info .kind{display:block;font:600 14.5px var(--sans);color:var(--soft);margin:-4px 0 10px}
 .info h3{font-size:26px;font-weight:800;letter-spacing:-.02em;margin:6px 0 10px}
 .info p{color:var(--soft)}
 .info ul{margin:16px 0 22px;padding:0 0 0 20px}
@@ -146,7 +151,7 @@ header nav a:hover{text-decoration:underline;text-decoration-color:var(--purple)
 /* pricing: two plain blocks, uneven */
 .plans{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px clamp(32px,6vw,80px);margin-top:30px}
 .plan{border-top:2px solid var(--ink);padding-top:20px;position:relative}
-.plan .tag{font:700 13px var(--sans);color:var(--purple);display:block;margin-bottom:4px}
+.plan .tag{font:600 14px var(--sans);color:var(--purple);margin-left:10px;letter-spacing:0}
 .plan h3{font-size:22px;font-weight:800}
 .amt{font:500 15.5px var(--sans);color:var(--soft);margin:6px 0 12px}
 .amt b{font:800 clamp(52px,7vw,76px)/1 var(--sans);letter-spacing:-.04em;color:var(--ink);margin-right:8px}
@@ -156,7 +161,7 @@ header nav a:hover{text-decoration:underline;text-decoration-color:var(--purple)
 .plan h4{font:700 14.5px var(--sans);margin:20px 0 0}
 .plan ul{margin:6px 0 0;padding:0 0 0 20px}
 .plan ul.not{color:var(--soft);list-style:'–  '}
-.plan .fineprint{font:500 15px/1.45 var(--sans);color:var(--ink);margin-top:16px;border-left:3px solid var(--purple);padding-left:12px}
+.plan .fineprint{font:500 15px/1.45 var(--sans);color:var(--ink);margin-top:16px;border:1px solid var(--line);background:var(--bg);border-radius:4px;padding:10px 12px}
 .plan .fineprint.offer{margin:0 0 14px;max-width:40ch}
 .plan .btn{margin-top:22px}
 .plan li{padding:2px 0}
@@ -172,8 +177,9 @@ header nav a:hover{text-decoration:underline;text-decoration-color:var(--purple)
 .about blockquote{margin:14px 0 0;font-size:clamp(21px,2.5vw,26px);line-height:1.45}
 .sig{font:500 16px var(--sans);margin-top:18px;color:var(--soft)}
 .sig b{color:var(--ink)}
-.vals{margin-top:30px;display:grid;gap:14px}
-.vals div{border-left:3px solid var(--purple);padding-left:14px}
+.vals{margin-top:30px;display:grid;gap:0}
+.vals div{border-top:1px solid var(--line);padding:12px 0}
+.vals div:first-child{border-top:2px solid var(--ink)}
 .vals b{display:block;font:700 17px var(--sans)}
 .vals span{color:var(--soft)}
 
@@ -188,7 +194,7 @@ details[open] summary::after{content:"\2212"}
 details p{color:var(--soft);padding:0 30px 20px 0;max-width:60ch}
 
 /* contact */
-.contact{background:#000;color:#fff;border-top:1px solid var(--line)}
+.contact{background:#0a0a0b;color:var(--ink);border-top:1px solid var(--line)}
 .contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:start}
 .contact .sub{color:rgba(255,255,255,.78)}
 .ways{margin-top:26px;display:grid}
@@ -222,7 +228,7 @@ footer nav{display:flex;gap:20px}
   .hero .btns .btn{flex:1 1 100%}
   .hero .wrap{gap:0}
   .hero .wrap>div:first-child{display:contents}
-  .hero .where{order:1}.hero h1{order:2}.hero .pair{order:3;margin:22px 0 4px}.hero .lead{order:4}.hero .btns{order:5}.hero .terms{order:6}
+  .hero h1{order:1}.hero .where{order:2}.hero .pair{order:3;margin:22px 0 4px}.hero .lead{order:4}.hero .btns{order:5}.hero .terms{order:6}
   .hero .pair figure:last-child{margin-top:0}
   .hero .pair img{aspect-ratio:600/640}
   .split,.viewer,.plans,.contact .wrap,.row{grid-template-columns:minmax(0,1fr)}
@@ -251,8 +257,8 @@ footer nav{display:flex;gap:20px}
 <section class="hero">
   <div class="wrap">
     <div>
-      <p class="where" data-c="area"></p>
       <h1>Websites for local businesses in the DMV.</h1>
+      <p class="where" data-c="area"></p>
       <p class="lead">I'm Trushaun. I live in Indian Head, Maryland, and I build simple, fast websites that get local businesses more calls. You see yours before you pay anything.</p>
       <div class="btns"><a class="btn primary" href="#contact">Get a free mockup</a><a class="btn ghost" href="#work">See example sites</a></div>
       <ul class="terms"><li><b>$349 flat</b> to build and launch. No contract.</li><li><b>Free mockup first.</b> Pay only if you like it.</li><li><b>Local.</b> Based in Southern Maryland. I meet in person nearby and work by call and text across DC, Maryland and Virginia.</li><li class="fo" id="foHero" hidden></li></ul>
@@ -287,7 +293,7 @@ footer nav{display:flex;gap:20px}
     <h2>What it costs</h2>
     <p class="sub">Two things, and you only need the first. Shop Launch gets your site built and online for one payment. Shop Care is optional monthly upkeep after that.</p>
     <div class="plans" id="plans"></div>
-    <p class="note"><b>Launch only?</b> That works. You pay $349 once<span class="fo-only"> ($249 if you are one of the first 5 businesses)</span> plus about $12 a year for your domain, and the site stays online. <b>After day 30 without Shop Care?</b> Nothing changes and nothing is switched off. If you need an update later, text me and I quote it before I touch anything. <b>Rather not deal with the domain?</b> I register and renew it for you, in your name, for a flat $25 a year. It is free while you are on Shop Care. <b>Want Shop Care later?</b> Add it or drop it any month.</p>
+    <dl class="qa"><div><dt>Launch only?</dt><dd>That works. You pay $349 once<span class="fo-only"> ($249 if you are one of the first 5 businesses)</span> plus about $12 a year for your domain, and the site stays online.</dd></div><div><dt>After day 30 without Shop Care?</dt><dd>Nothing changes and nothing is switched off. If you need an update later, text me and I quote it before I touch anything.</dd></div><div><dt>Rather not deal with the domain?</dt><dd>I register and renew it for you, in your name, for a flat $25 a year. It is free while you are on Shop Care.</dd></div><div><dt>Want Shop Care later?</dt><dd>Add it or drop it any month.</dd></div></dl>
   </div>
 </section>
 
@@ -460,7 +466,7 @@ if(FOUNDING.left>0){const h=$('#foHero');h.hidden=false;h.innerHTML=foHTML+` ${F
 else document.querySelectorAll('.fo-only').forEach(e=>e.remove());
 
 /* plans */
-$('#plans').innerHTML=PLANS.map(p=>`<article class="plan${p.featured?' feat':''}">${p.tag?`<span class="tag">${esc(p.tag)}</span>`:''}<h3>${esc(p.name)}</h3><div class="amt"><b>${esc(p.price)}</b>${esc(p.per)}</div>${p.offer&&FOUNDING.left>0?`<p class="fineprint offer">${foHTML} The first ${FOUNDING.total} businesses pay ${FOUNDING.price} instead of ${esc(p.price)}. In return I ask for your OK to show your site as an example and a short quote about working with me for this site.</p>`:''}<p>${esc(p.text)}</p><p class="who">${esc(p.who)}</p>${p.value?`<p class="value">${esc(p.value)}</p>`:''}<h4>What you get</h4><ul>${p.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul><h4>Not included</h4><ul class="not">${p.not.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>${p.fine?`<p class="fineprint">${esc(p.fine)}</p>`:''}<a class="btn ${p.featured?'primary':'ghost'}" href="#contact">${esc(p.cta)}</a></article>`).join('');
+$('#plans').innerHTML=PLANS.map(p=>`<article class="plan${p.featured?' feat':''}"><h3>${esc(p.name)}${p.tag?` <span class="tag">${esc(p.tag)}</span>`:''}</h3><div class="amt"><b>${esc(p.price)}</b>${esc(p.per)}</div>${p.offer&&FOUNDING.left>0?`<p class="fineprint offer">${foHTML} The first ${FOUNDING.total} businesses pay ${FOUNDING.price} instead of ${esc(p.price)}. In return I ask for your OK to show your site as an example and a short quote about working with me for this site.</p>`:''}<p>${esc(p.text)}</p><p class="who">${esc(p.who)}</p>${p.value?`<p class="value">${esc(p.value)}</p>`:''}<h4>What you get</h4><ul>${p.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul><h4>Not included</h4><ul class="not">${p.not.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>${p.fine?`<p class="fineprint">${esc(p.fine)}</p>`:''}<a class="btn ${p.featured?'primary':'ghost'}" href="#contact">${esc(p.cta)}</a></article>`).join('');
 
 /* steps + faq */
 $('#steps').innerHTML=STEPS.map(([h,p])=>`<li><b>${esc(h)}</b> ${esc(p)}</li>`).join('');
@@ -485,7 +491,7 @@ function select(w){
     return;
   }
   panel.innerHTML=`<div class="viewer">
-    <div class="info"><span class="kind">${esc(w.kind)} · example</span><h3>${esc(w.name)}</h3><p>${esc(w.blurb)}</p>
+    <div class="info"><h3>${esc(w.name)}</h3><span class="kind">${esc(w.kind)} · example</span><p>${esc(w.blurb)}</p>
       <ul>${w.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>
       <div class="btns"><a class="btn primary" href="${esc(w.url)}" target="_blank" rel="noopener">Open full site</a><a class="btn ghost" href="#contact">Request one for my business</a></div>
       <p class="disc">Sample business, photos and reviews, shown for demonstration. Designed and built by Driftmark.</p></div>
