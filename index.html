@@ -45,7 +45,7 @@
 @font-face{font-family:"Source Serif 4";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/source-serif-4-latin-400-italic.woff2) format("woff2")}
 @property --prog{syntax:"<number>";inherits:true;initial-value:0}
 *{box-sizing:border-box;min-width:0}
-:root{color-scheme:dark;--ink:#0d0d10;--coal:#15151a;--coal2:#1c1c23;--line:#2e2e37;--bone:#f1ede4;--paper:#e6e0d2;--soft:#aaa8a2;--mute:#57544c;--rule:#cfc8b8;--purple:#7c5cff;--lilac:#a78bfa;--btn:#6a4be8;--btn-dk:#5a3bd6;--deep:#4a2fcf;
+:root{color-scheme:dark;--ink:#0d0d10;--coal:#15151a;--coal2:#1c1c23;--line:#2e2e37;--bone:#f1ede4;--paper:#e6e0d2;--soft:#aaa8a2;--mute:#57544c;--rule:#cfc8b8;--purple:#7c5cff;--lilac:#a78bfa;--btn:#6a4be8;--btn-dk:#5a3bd6;--deep:#4a2fcf;--sun:#bcbccb;--sun-dk:#4f4f66;
   --disp:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif;--sans:"Libre Franklin",system-ui,sans-serif;--serif:"Source Serif 4",Georgia,serif;--pad:max(5vw,20px);--navh:68px}
 ::selection{background:var(--purple);color:#fff}
 html{background:#0d0d10;scroll-behavior:smooth;scroll-padding-top:calc(var(--navh) + 12px);-webkit-text-size-adjust:100%}
@@ -73,8 +73,12 @@ button,input,select,textarea{font:inherit;color:inherit}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;font:700 16.5px var(--sans);text-decoration:none;border:2px solid transparent;cursor:pointer;white-space:nowrap;transition:transform .2s,background-color .2s,color .2s}
 .btn:active{transform:scale(.97)}
 .btn.sm{min-height:44px;padding:0 18px;font-size:15px}
-.btn.primary{background:var(--btn);color:#fff}
-.btn.primary:hover{background:var(--btn-dk)}
+.btn.primary{background:var(--sun);color:var(--ink)}
+.btn.primary:hover{background:#d6d6e2}
+.light .btn.primary{background:var(--ink);color:var(--bone)}
+.light .btn.primary:hover{background:#2a2a33}
+.light .feat .btn.primary{background:var(--sun);color:var(--ink)}
+.light .feat .btn.primary:hover{background:#d6d6e2}
 .btn.ghost{border-color:currentColor;background:transparent}
 .btn.ghost:hover{background:var(--bone);color:var(--ink);border-color:var(--bone)}
 .light .btn.ghost:hover{background:var(--ink);color:var(--bone);border-color:var(--ink)}
@@ -123,8 +127,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .drift path{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round}
 .js .drift{clip-path:inset(0 100% 0 0);animation:draw 1.8s .25s cubic-bezier(.6,0,.2,1) forwards}
 @keyframes draw{to{clip-path:inset(0 0 0 0)}}
-.where{font:600 15px/1.4 var(--sans);color:var(--lilac);display:flex;align-items:center;gap:10px;margin-bottom:18px}
-.where::before{content:"";width:28px;height:2px;background:currentColor}
+.where{font:600 15px/1.4 var(--sans);color:var(--sun);display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.where::before{content:"";width:28px;height:2px;background:var(--purple)}
 .hero h1 span{display:block}
 .js .hero h1 span{opacity:0;transform:translateY(.35em);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i)*.09s + .05s)}
 @keyframes rise{to{opacity:1;transform:none}}
@@ -132,12 +136,12 @@ button,input,select,textarea{font:inherit;color:inherit}
 .lead{font-size:clamp(18px,1.7vw,21.5px);line-height:1.5;margin:26px 0 28px;max-width:40ch;color:#dedbd3}
 .terms{list-style:none;margin:30px 0 0;padding:0;font:500 15px/1.45 var(--sans);color:var(--soft);display:grid;gap:8px;max-width:54ch}
 .terms b{color:var(--bone)}
-.fo{color:var(--bone);border:1px solid rgba(167,139,250,.45);background:rgba(124,92,255,.12);border-radius:12px;padding:12px 14px;margin-top:8px}
-.light .fo{color:var(--ink);border-color:rgba(74,47,207,.4);background:rgba(106,75,232,.09)}
+.fo{color:var(--bone);border:1px solid rgba(188,188,203,.5);background:rgba(188,188,203,.1);border-radius:12px;padding:12px 14px;margin-top:8px}
+.light .fo{color:var(--ink);border-color:rgba(138,88,0,.55);background:rgba(188,188,203,.22)}
 .spots{display:inline-flex;gap:4px;vertical-align:-2px;margin-right:8px}
-.spots i{width:14px;height:14px;border:2px solid var(--lilac);display:block;border-radius:3px}
-.spots i.open{background:var(--lilac)}
-.light .spots i{border-color:var(--deep)}.light .spots i.open{background:var(--deep)}
+.spots i{width:14px;height:14px;border:2px solid var(--sun);display:block;border-radius:3px}
+.spots i.open{background:var(--sun)}
+.light .spots i{border-color:var(--sun-dk)}.light .spots i.open{background:var(--sun-dk)}
 .fan{position:relative;margin-top:30px;padding-top:34px;height:clamp(330px,88vw,460px)}
 .fan a{position:absolute;display:block;width:44%;max-width:270px;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.22);background:var(--coal);box-shadow:0 30px 60px -20px rgba(0,0,0,.8);transform:translate3d(0,calc(var(--p,0)*var(--k,0)*1px),0) rotate(var(--r,0deg));transition:transform .5s cubic-bezier(.2,.7,.2,1);will-change:transform}
 .fan a:hover{transform:translate3d(0,calc(var(--p,0)*var(--k,0)*1px - 10px),0) rotate(0deg)}
@@ -145,8 +149,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .fan a:nth-child(1){left:0;top:60px;--r:-6deg;--k:-50}
 .fan a:nth-child(2){left:28%;top:34px;z-index:2;--k:-110}
 .fan a:nth-child(3){left:56%;top:68px;--r:6deg;--k:-30}
-.js .fan a{opacity:0;animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
-.js .fan a:nth-child(1){animation-delay:.55s}.js .fan a:nth-child(2){animation-delay:.4s}.js .fan a:nth-child(3){animation-delay:.7s}
+.js .fan a:not(:nth-child(2)){opacity:0;animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+.js .fan a:nth-child(1){animation-delay:.45s}.js .fan a:nth-child(3){animation-delay:.6s}
 .fan figcaption{position:absolute;left:0;top:0;font:600 13.5px/1.3 var(--sans);color:var(--soft)}
 
 .ticker{border-block:1px solid var(--line);overflow:hidden;background:var(--ink);position:relative;z-index:2}
@@ -185,9 +189,11 @@ a.shot:hover img,button.shot:hover img{transform:scale(1.03)}
 button.shot{padding:0;width:100%;cursor:pointer;text-align:left;color:inherit}
 .try{position:absolute;left:16px;bottom:calc(9% + 16px);z-index:2;font:700 14px var(--sans);background:rgba(13,13,16,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:10px 16px;pointer-events:none;display:flex;align-items:center;gap:8px}
 .try::before{content:"";width:8px;height:8px;border-radius:50%;background:#6ee7a0}
-.info .kind{font:600 14.5px var(--sans);color:var(--lilac)}
+.info .kind{font:600 14.5px var(--sans);color:var(--sun)}
 .info h3{font:800 clamp(34px,4.4vw,52px)/1 var(--disp);font-stretch:78%;letter-spacing:-.02em;margin:6px 0 12px}
 .info p{color:var(--soft);max-width:46ch}
+.info p.best{color:var(--bone);font:500 15.5px/1.45 var(--sans);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:12px;background:rgba(255,255,255,.03)}
+.info p.best b{color:var(--lilac);font-weight:700}
 .info ul{list-style:none;margin:20px 0 26px;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
 .info li{padding:11px 0 11px 30px;border-bottom:1px solid var(--line);position:relative;font-weight:500}
 .info li::before{content:"";position:absolute;left:0;top:19px;width:18px;height:8px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 10'%3E%3Cpath d='M1 9c8 0 10-8 24-8' fill='none' stroke='%23a78bfa' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E")}
@@ -232,7 +238,7 @@ dialog[open]{animation:pop .3s cubic-bezier(.2,.7,.2,1)}
 .gets{list-style:none;padding:0;border-top:1px solid var(--rule)}
 .gets li{display:flex;justify-content:space-between;gap:14px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--rule);font-weight:600}
 .gets li span{flex:1}
-.gets li em{flex:none;font:700 12.5px var(--sans);font-style:normal;color:#fff;background:var(--btn);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.gets li em{flex:none;font:700 12.5px var(--sans);font-style:normal;color:var(--ink);background:var(--sun);border-radius:999px;padding:3px 10px;white-space:nowrap}
 .pl-note{font:500 14px/1.5 var(--sans);color:var(--mute)}
 .phone{width:min(320px,100%);margin:0 auto;border-radius:38px;background:#0a0a0c;padding:10px;box-shadow:0 50px 90px -40px rgba(13,13,16,.75),0 0 0 1px rgba(0,0,0,.4);position:sticky;top:calc(var(--navh) + 24px)}
 .phone::before{content:"";position:absolute;top:18px;left:50%;width:74px;height:20px;margin-left:-37px;border-radius:12px;background:#0a0a0c;z-index:2}
@@ -266,7 +272,8 @@ dialog[open]{animation:pop .3s cubic-bezier(.2,.7,.2,1)}
 .svc li.seen::before{color:var(--lilac)}
 .svc h3{font-size:clamp(20px,2.1vw,24px);font-weight:700}
 .svc p{color:var(--soft);max-width:52ch}
-.svc .inc{font:600 13px var(--sans);color:var(--lilac);margin-top:6px}
+.svc .inc{font:600 13px var(--sans);color:var(--sun);margin-top:6px;display:flex;align-items:center;gap:7px}
+.svc .inc::before{content:"";width:16px;height:16px;border-radius:50%;flex:none;background:var(--btn) no-repeat center/10px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 5.4l2.3 2.3 4.7-5.2' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 
 /* pricing */
 .plans{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:40px}
@@ -289,16 +296,21 @@ dialog[open]{animation:pop .3s cubic-bezier(.2,.7,.2,1)}
 .feat ul.not{color:var(--soft)}
 .plan .fineprint{font:500 15px/1.45 var(--sans);margin-top:18px;border:1px solid var(--rule);border-radius:12px;padding:12px 14px}
 .plan .fo{font:500 15px/1.45 var(--sans);margin:0 0 16px;max-width:44ch}
-.feat .fo{color:var(--bone);border-color:rgba(167,139,250,.45);background:rgba(124,92,255,.14)}
-.feat .spots i{border-color:var(--lilac)}.feat .spots i.open{background:var(--lilac)}
+.feat .fo{color:var(--bone);border-color:rgba(188,188,203,.5);background:rgba(188,188,203,.1)}
+.feat .spots i{border-color:var(--sun)}.feat .spots i.open{background:var(--sun)}
 .plan .btn{margin-top:24px}
+.claim{display:block;margin-bottom:8px}
+.claim b{display:block;margin-bottom:7px}
+.claimbar{display:flex;gap:4px}
+.claimbar i{flex:1;height:8px;border-radius:4px;background:rgba(167,139,250,.3);display:block}
+.claimbar i.took{background:var(--lilac)}
 .calc{margin-top:18px;border-radius:22px;background:var(--paper);padding:clamp(22px,3vw,36px);display:grid;grid-template-columns:minmax(0,1fr);gap:28px clamp(28px,5vw,64px)}
 .calc h3{font:800 clamp(28px,3vw,36px)/1 var(--disp);font-stretch:78%}
 .calc fieldset{border:0;padding:0;margin:18px 0 0;display:grid;gap:8px}
 .calc legend{font:700 15px var(--sans);padding:0;margin-bottom:8px}
 .opt{display:flex;gap:12px;align-items:center;min-height:48px;padding:8px 14px;border:1.5px solid var(--rule);border-radius:12px;cursor:pointer;font-weight:500;background:#f8f5ee;transition:border-color .2s}
 .opt:has(input:checked){border-color:var(--ink)}
-.opt input{width:20px;height:20px;accent-color:var(--btn);flex:none;margin:0}
+.opt input{width:20px;height:20px;accent-color:var(--ink);flex:none;margin:0}
 .rcpt{background:#fffdf8;border-radius:6px;padding:22px 20px 26px;box-shadow:0 20px 40px -24px rgba(13,13,16,.5);font-variant-numeric:tabular-nums;align-self:start;position:relative}
 .rcpt::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:10px;background:linear-gradient(135deg,#fffdf8 50%,transparent 50%) 0 0/14px 10px repeat-x,linear-gradient(-135deg,#fffdf8 50%,transparent 50%) 0 0/14px 10px repeat-x}
 .rcpt h4{font:800 15px var(--sans);display:flex;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:10px}
@@ -317,15 +329,15 @@ dialog[open]{animation:pop .3s cubic-bezier(.2,.7,.2,1)}
 .side h2+.sub{margin-top:14px}
 .steps{list-style:none;padding:0 0 0 clamp(54px,7vw,84px);position:relative;display:grid;gap:0}
 .rail{position:absolute;left:clamp(18px,2.4vw,28px);top:14px;bottom:14px;width:2px;background:var(--line)}
-.rail i{position:absolute;inset:0;background:var(--lilac);transform-origin:50% 0;transform:scaleY(var(--prog))}
+.rail i{position:absolute;inset:0;background:var(--purple);transform-origin:50% 0;transform:scaleY(var(--prog))}
 .steps li{padding:clamp(22px,4vw,44px) 0;position:relative}
 .js .steps li:not(.on) b{color:#8f8d88}
 .steps li::before{content:"";position:absolute;left:calc(clamp(18px,2.4vw,28px) - clamp(54px,7vw,84px) - 7px);top:calc(clamp(22px,4vw,44px) + 16px);width:16px;height:16px;border-radius:50%;background:var(--ink);border:2px solid var(--line);transition:background-color .3s,border-color .3s,transform .3s}
 .coal .steps li::before{background:var(--coal)}
-.steps li.on::before{background:var(--lilac);border-color:var(--lilac);transform:scale(1.2)}
+.steps li.on::before{background:var(--purple);border-color:var(--purple);transform:scale(1.2)}
 .steps b{transition:color .4s;display:block;font:800 clamp(30px,4.2vw,50px)/1 var(--disp);font-stretch:78%;letter-spacing:-.02em;margin-bottom:10px}
 .steps span{color:var(--soft);display:block;max-width:44ch;font-size:clamp(17px,1.5vw,19px)}
-.steps small{font:600 13.5px var(--sans);color:var(--lilac);display:block;margin-bottom:8px}
+.steps small{font:600 13.5px var(--sans);color:var(--sun);display:block;margin-bottom:8px}
 
 /* about */
 .about blockquote{font:400 clamp(26px,4.1vw,50px)/1.22 var(--serif);font-style:italic;max-width:24em;letter-spacing:-.01em}
@@ -352,19 +364,26 @@ details p{color:var(--soft);padding:0 54px 24px 0;max-width:62ch}
 details[open] p{animation:rise .35s cubic-bezier(.2,.7,.2,1)}
 
 /* contact */
-.contact{background:var(--btn-dk);color:#fff;overflow:clip}
-.contact .drift2{position:absolute;right:-10%;top:-20%;width:90%;max-width:1000px;color:#fff;opacity:.16;pointer-events:none}
+.contact{background:var(--sun);color:var(--ink);overflow:clip;color-scheme:light}
+.contact .drift2{position:absolute;right:-10%;top:-20%;width:90%;max-width:1000px;color:var(--ink);opacity:.14;pointer-events:none}
 .contact .drift2 path{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round}
 .contact .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:36px clamp(28px,5vw,72px);align-items:start;position:relative}
-.contact .sub{color:#ebe6ff}
-.contact :focus-visible{outline-color:#fff}
-.ways{margin-top:30px;display:grid}
-.way{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;border-top:1px solid rgba(255,255,255,.3);text-decoration:none;min-height:44px}
-.way:last-child{border-bottom:1px solid rgba(255,255,255,.3)}
+.contact .sub{color:#1c1c26}
+.contact :focus-visible{outline-color:var(--ink)}
+.contact form :focus-visible{outline-color:var(--lilac)}
+.contact form{color-scheme:dark}
+.how{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:10px;counter-reset:h}
+.how li{counter-increment:h;display:grid;grid-template-columns:auto 1fr;gap:2px 14px;background:rgba(255,255,255,.34);border:1px solid rgba(13,13,16,.28);border-radius:14px;padding:14px 16px}
+.how li::before{content:counter(h);grid-row:1/3;font:800 30px/1 var(--disp);font-stretch:78%;width:22px}
+.how b{font:700 17px/1.3 var(--sans)}
+.how span{font:500 15px/1.45 var(--sans);color:#1c1c26}
+.ways{margin-top:22px;display:grid}
+.way{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;border-top:1px solid rgba(13,13,16,.35);text-decoration:none;min-height:44px}
+.way:last-child{border-bottom:1px solid rgba(13,13,16,.35)}
 .way b{display:block;font:800 clamp(24px,3vw,32px)/1.1 var(--disp);font-stretch:80%;overflow-wrap:anywhere}
-.way small{font:500 14.5px var(--sans);color:#e6e0ff}
-.way i{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);display:grid;place-items:center;font-style:normal;font-size:20px;transition:transform .3s,background-color .3s,color .3s}
-.way:hover i{background:#fff;color:var(--btn-dk);transform:translateX(4px)}
+.way small{font:500 14.5px var(--sans);color:#1c1c26}
+.way i{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(13,13,16,.7);display:grid;place-items:center;font-style:normal;font-size:20px;transition:transform .3s,background-color .3s,color .3s}
+.way:hover i{background:var(--ink);color:var(--sun);transform:translateX(4px)}
 form{background:var(--ink);color:var(--bone);border-radius:22px;padding:clamp(22px,3vw,36px);display:grid;gap:16px;box-shadow:0 40px 80px -40px rgba(0,0,0,.7)}
 form h3{font:800 clamp(28px,3vw,36px)/1 var(--disp);font-stretch:78%}
 form .small{font:500 14.5px var(--sans);color:var(--soft);margin-top:-8px}
@@ -373,6 +392,13 @@ form input,form select,form textarea{font:17px var(--sans);background:var(--coal
 form :is(input,select,textarea):focus{outline:none;border-color:var(--lilac);box-shadow:0 0 0 2px var(--lilac)}
 form ::placeholder{color:#9a98a2}
 textarea{min-height:96px;resize:vertical}
+form details.more{border:0}
+form details.more summary{padding:6px 0;font:600 15px var(--sans);min-height:44px;justify-content:flex-start;gap:10px;color:var(--sun)}
+form details.more summary::after{width:24px;height:24px;background-size:10px}
+form details.more .in{display:grid;gap:14px;padding:8px 0 4px}
+form .send{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+form .send .btn{padding:0 12px}
+form .err{color:#ffb4a8;font:600 14.5px var(--sans)}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
 
 /* footer */
@@ -380,8 +406,8 @@ footer{padding:clamp(48px,6vw,80px) var(--pad) 0;overflow:clip;border-top:1px so
 .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:32px}
 .fgrid h3{font:700 14px var(--sans);color:var(--soft);margin-bottom:10px}
 .fgrid ul{list-style:none;padding:0;display:grid}
-.fgrid a{text-decoration:none;display:inline-flex;min-height:36px;align-items:center}
-.fgrid a:hover{color:var(--lilac)}
+.fgrid a{text-decoration:none;display:inline-flex;min-height:44px;align-items:center}
+.fgrid a:hover{color:var(--sun)}
 .fgrid p{color:var(--soft);max-width:30ch}
 .legal{font:500 14px var(--sans);color:var(--soft);margin-top:40px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 .bigwm{font:800 23.4vw/.74 var(--disp);font-stretch:76%;letter-spacing:-.04em;text-align:center;margin:clamp(28px,4vw,48px) -4vw 0;color:var(--coal2);white-space:nowrap;-webkit-user-select:none;user-select:none;transform:translateY(calc((1 - var(--foot,1))*60px))}
@@ -424,7 +450,7 @@ footer{padding:clamp(48px,6vw,80px) var(--pad) 0;overflow:clip;border-top:1px so
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .js .rv,.js .hero h1 span,.js .fan a{opacity:1;transform:none}
+  .js .rv,.js .hero h1 span,.js .fan a:not(:nth-child(2)){opacity:1;transform:none}
   .js .drift{clip-path:none}
   .fan a{transform:rotate(var(--r,0deg))}
   .about blockquote span{opacity:1}
@@ -504,6 +530,7 @@ footer{padding:clamp(48px,6vw,80px) var(--pad) 0;overflow:clip;border-top:1px so
       <div class="info">
         <span class="kind">Mobile detailing · example</span>
         <h3>Mirrorline Mobile Detail</h3>
+        <p class="best"><b>Best for:</b> businesses that travel to the customer and quote by the job.</p>
         <p>For a mobile detailer who wants the calendar full without answering the same questions all day.</p>
         <ul><li>Quote builder that prices the job and texts it</li><li>Before and after slider</li><li>ZIP check for the service area</li><li>Open-now status and a four-step walk-through</li></ul>
         <div class="btns"><a class="btn primary" href="work/mobile-detailing/" data-live>Try it here</a><a class="btn ghost" href="work/mobile-detailing/" target="_blank" rel="noopener">Open full site</a></div>
@@ -520,6 +547,7 @@ footer{padding:clamp(48px,6vw,80px) var(--pad) 0;overflow:clip;border-top:1px so
       <div class="info">
         <span class="kind">Coffee roaster that ships nationwide · example</span>
         <h3>Longhand Coffee Roasters</h3>
+        <p class="best"><b>Best for:</b> makers and shops that sell online and ship.</p>
         <p>For a brand that sells online and ships, and still has a counter people walk up to.</p>
         <ul><li>Shop with a roast filter and a bag</li><li>Subscription builder</li><li>Brew calculator with a timer</li><li>Next roast day and café hours</li></ul>
         <div class="btns"><a class="btn primary" href="work/coffee-roaster/" data-live>Try it here</a><a class="btn ghost" href="work/coffee-roaster/" target="_blank" rel="noopener">Open full site</a></div>
@@ -536,6 +564,7 @@ footer{padding:clamp(48px,6vw,80px) var(--pad) 0;overflow:clip;border-top:1px so
       <div class="info">
         <span class="kind">Interior design studio · example</span>
         <h3>Larkmoor Interiors</h3>
+        <p class="best"><b>Best for:</b> studios and professionals who work by appointment.</p>
         <p>For a studio whose customers need to see the taste, the price range and the process before they write.</p>
         <ul><li>Project grid with a filter and a viewer</li><li>Three service tiers and a budget guide</li><li>Style quiz that ends in a palette</li><li>Inquiry form</li></ul>
         <div class="btns"><a class="btn primary" href="work/interior-studio/" data-live>Try it here</a><a class="btn ghost" href="work/interior-studio/" target="_blank" rel="noopener">Open full site</a></div>
@@ -552,6 +581,7 @@ footer{padding:clamp(48px,6vw,80px) var(--pad) 0;overflow:clip;border-top:1px so
       <div class="info">
         <span class="kind">Auto repair · example</span>
         <h3>Hilltop Auto Repair</h3>
+        <p class="best"><b>Best for:</b> shops people call for a price before they drive over.</p>
         <p>For a neighborhood repair shop that wants more booked jobs and fewer "how much for brakes?" calls.</p>
         <ul><li>Phone number and today's hours at the very top</li><li>A price list for common jobs</li><li>Quote form that asks for the vehicle and the problem</li><li>Service-area map and Google reviews</li></ul>
         <div class="btns"><a class="btn primary" href="driftmark-demo/#repair" data-live>Try it here</a><a class="btn ghost" href="driftmark-demo/#repair" target="_blank" rel="noopener">Open full site</a></div>
@@ -597,7 +627,7 @@ footer{padding:clamp(48px,6vw,80px) var(--pad) 0;overflow:clip;border-top:1px so
           <div><h3>Your customers ask</h3><ul class="asks" id="plAsks"></ul></div>
           <div><h3>So your site gets</h3><ul class="gets" id="plGets"></ul></div>
           <div class="btns"><button class="btn primary" type="button" id="plSend">Ask Trushaun for this mockup</button></div>
-          <p class="pl-note">This is a sketch of the plan, not your design. Your real mockup is built around your own name, photos, prices and colors, and it is free.</p>
+          <p class="pl-note">This is a live, rough sketch of the plan, not your design. Your real mockup is a fully designed site built around your own name, photos, prices and colors, and it is free.</p>
       </div>
     </div>
   </div>
@@ -624,7 +654,7 @@ footer{padding:clamp(48px,6vw,80px) var(--pad) 0;overflow:clip;border-top:1px so
       <article class="plan feat rv">
         <h3>Shop Launch <span class="tag">Start here</span></h3>
         <div class="amt"><b>$349</b>one time</div>
-        <p class="fo fo-only"><span class="spots" aria-hidden="true"></span><b><span class="fo-left">5</span> of 5 founding spots left.</b> The first 5 businesses pay $249 instead of $349. In return I ask for your OK to show your site as an example and a short quote about working with me for this site.</p>
+        <p class="fo fo-only"><span class="claim"><b>Founding spots claimed: <span class="fo-claimed">0</span> of 5</b><span class="claimbar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></span>The first 5 businesses pay $249 instead of $349. In return I ask for your OK to show your site as an example and a short quote about working with me for this site.</p>
         <p class="txt">I build your business a website and put it online.</p>
         <p class="who">For a business with no website, or one that is out of date.</p>
         <h4>What you get</h4>
@@ -723,6 +753,11 @@ footer{padding:clamp(48px,6vw,80px) var(--pad) 0;overflow:clip;border-top:1px so
     <div>
       <h2 class="rv">See your site before you spend a dollar</h2>
       <p class="sub rv" style="--d:.08s">Send me your business name. I build a sample site around your services and text you a link to look at on your phone. No cost, no obligation.</p>
+      <ol class="how rv" style="--d:.12s" aria-label="How the free mockup works">
+        <li><b>You send your business name.</b><span>Text, call, email or use the form.</span></li>
+        <li><b>I build a real preview link.</b><span>A working sample site around your services.</span></li>
+        <li><b>You look at it on your phone.</b><span>No payment info, no contract, no catch. Pay only if you want it built.</span></li>
+      </ol>
       <div class="ways rv" style="--d:.14s">
         <a class="way" href="sms:+18548552155"><span><b>Text (854) 855-2155</b><small>The fastest way to reach me</small></span><i aria-hidden="true">→</i></a>
         <a class="way" href="tel:+18548552155"><span><b>Call (854) 855-2155</b><small>Leave a voicemail any time</small></span><i aria-hidden="true">→</i></a>
@@ -731,11 +766,16 @@ footer{padding:clamp(48px,6vw,80px) var(--pad) 0;overflow:clip;border-top:1px so
     </div>
     <form id="form" class="rv" style="--d:.1s" novalidate>
       <h3>Request your free mockup</h3>
-      <p class="small">Sending opens a text message with your details filled in.</p>
-      <div class="row"><label class="f">Your name<input name="n" autocomplete="name"></label><label class="f">Business name<input name="s" autocomplete="organization"></label></div>
-      <div class="row"><label class="f">Type of business<select name="t"><option>Auto repair</option><option>Detailing</option><option>Salon or barber</option><option>Contractor or home services</option><option>Restaurant or food</option><option>Shop that ships</option><option>Studio or professional</option><option>Something else</option></select></label><label class="f">Town<input name="w" placeholder="Waldorf" autocomplete="address-level2"></label></div>
-      <label class="f">Anything else I should know?<textarea name="m" placeholder="We have a Facebook page but no website."></textarea></label>
-      <button class="btn primary" type="submit">Request my mockup</button>
+      <p class="small">Two things are all I need. Nothing is stored on this site: the button opens your own text or email app with the request filled in, and it goes straight to Trushaun.</p>
+      <label class="f">Business name<input name="s" autocomplete="organization" required></label>
+      <label class="f">Your phone or email<input name="c" autocomplete="tel" placeholder="So I can send you the link"></label>
+      <details class="more" id="more"><summary>Add details (optional)</summary><div class="in">
+        <label class="f">Your name<input name="n" autocomplete="name"></label>
+        <div class="row"><label class="f">Type of business<select name="t"><option value="">Choose one</option><option>Auto repair</option><option>Detailing</option><option>Salon or barber</option><option>Contractor or home services</option><option>Restaurant or food</option><option>Shop that ships</option><option>Studio or professional</option><option>Something else</option></select></label><label class="f">Town<input name="w" placeholder="Waldorf" autocomplete="address-level2"></label></div>
+        <label class="f">Anything else I should know?<textarea name="m" placeholder="We have a Facebook page but no website."></textarea></label>
+      </div></details>
+      <p class="err" id="formErr" role="alert" hidden>Add your business name so I know who to build it for.</p>
+      <div class="send"><button class="btn primary" type="submit" value="sms">Send by text</button><button class="btn ghost" type="submit" value="mail">Send by email</button></div>
     </form>
   </div>
 </section>
@@ -764,7 +804,7 @@ footer{padding:clamp(48px,6vw,80px) var(--pad) 0;overflow:clip;border-top:1px so
    At 0 the founding offer disappears from the whole page by itself.
    ===================================================================== */
 const FOUNDING_LEFT=5, FOUNDING_TOTAL=5;
-const CONTACT={name:'Trushaun',tel:'+18548552155'};
+const CONTACT={name:'Trushaun',tel:'+18548552155',email:'driftmarkmd@gmail.com'};
 
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -774,6 +814,8 @@ $('#yr').textContent=new Date().getFullYear();
 /* founding offer */
 if(FOUNDING_LEFT>0){
   $$('.fo-left').forEach(e=>e.textContent=FOUNDING_LEFT);
+  $$('.fo-claimed').forEach(e=>e.textContent=FOUNDING_TOTAL-FOUNDING_LEFT);
+  $$('.claimbar i').forEach((e,i)=>e.classList.toggle('took',i<FOUNDING_TOTAL-FOUNDING_LEFT));
   $$('.spots').forEach(e=>e.innerHTML=Array.from({length:FOUNDING_TOTAL},(_,i)=>`<i class="${i<FOUNDING_TOTAL-FOUNDING_LEFT?'':'open'}"></i>`).join(''));
 }else $$('.fo-only').forEach(e=>e.remove());
 
@@ -887,7 +929,8 @@ $('#plSend').addEventListener('click',()=>{
   form.s.value=plName.value.trim();form.w.value=plTown.value.trim();form.t.value=plType.k;
   if(!form.m.value)form.m.value='Planner: '+plType.gets.map(g=>g[0]).slice(0,3).join('; ')+'.';
   $('#contact').scrollIntoView({behavior:calm?'auto':'smooth'});
-  setTimeout(()=>form.n.focus({preventScroll:true}),calm?0:700);
+  $('#more').open=true;
+  setTimeout(()=>form.c.focus({preventScroll:true}),calm?0:700);
 });
 
 /* cost calculator */
@@ -908,11 +951,16 @@ const q=$('#quote');
 q.innerHTML=q.textContent.trim().split(' ').map(w=>`<span>${esc(w)}</span>`).join(' ');
 const qs=[...q.children];
 
-/* form: opens a text to Trushaun with the details filled in */
+/* form: opens the visitor's own text or email app with the request filled in. Nothing is sent from this page. */
 form.addEventListener('submit',e=>{
-  e.preventDefault();const d=new FormData(form);
-  const body=`Hi ${CONTACT.name}, I'd like a free website mockup.\nName: ${d.get('n')||'-'}\nBusiness: ${d.get('s')||'-'} (${d.get('t')})\nTown: ${d.get('w')||'-'}\n${d.get('m')||''}`.trim();
-  location.href=`sms:${CONTACT.tel}${/iPhone|iPad|Mac/.test(navigator.userAgent)?'&':'?'}body=${encodeURIComponent(body)}`;
+  e.preventDefault();const d=new FormData(form), v=k=>(d.get(k)||'').trim();
+  if(!v('s')){$('#formErr').hidden=false;form.s.focus();return}
+  $('#formErr').hidden=true;
+  const body=[`Hi ${CONTACT.name}, I'd like a free website mockup.`,`Business: ${v('s')}${v('t')?' ('+v('t')+')':''}`,v('c')&&`Reach me at: ${v('c')}`,v('n')&&`Name: ${v('n')}`,v('w')&&`Town: ${v('w')}`,v('m')].filter(Boolean).join('\n');
+  const mail=e.submitter&&e.submitter.value==='mail';
+  const link=mail?`mailto:${CONTACT.email}?subject=${encodeURIComponent('Free mockup request: '+v('s'))}&body=${encodeURIComponent(body)}`
+    :`sms:${CONTACT.tel}${/iPhone|iPad|Mac/.test(navigator.userAgent)?'&':'?'}body=${encodeURIComponent(body)}`;
+  form.dataset.last=link;location.href=link;
 });
 
 /* one scroll handler: hero parallax, steps progress, quote, mobile bar, footer wordmark */
