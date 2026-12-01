@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pay online · Driftmark</title>
+<meta name="description" content="Pay your Driftmark deposit, balance, Shop Care or domain handling online once your job is confirmed.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://driftmarkmd.com/pay/">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d0d10'/%3E%3Cpath d='M7 5h9.5a11 11 0 010 22H7z' fill='%237c5cff'/%3E%3Cpath d='M7 21c5 0 6-10 12-10M7 26c7 0 8-10 15-10' fill='none' stroke='%230d0d10' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="../fonts/fraunces-latin-opsz-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../hub.css">
+</head>
+<body class="font-sans text-ink antialiased">
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-white focus:px-4 focus:py-2 focus:rounded-lg">Skip to content</a>
+<header class="sticky top-0 z-50 glass-nav">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-16 md:h-20 gap-4">
+    <a href="../" class="flex items-center gap-2.5"><svg viewBox="0 0 48 48" class="w-9 h-9 shrink-0" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#06070b"/><g transform="translate(9.5 8)"><path d="M7 5h9.5a11 11 0 010 22H7z" fill="#7c5cff"/><path d="M7 21c5 0 6-10 12-10M7 26c7 0 8-10 15-10" fill="none" stroke="#06070b" stroke-width="2.6" stroke-linecap="round"/></g></svg><span class="font-display font-bold text-2xl tracking-tight text-ink">Driftmark</span></a>
+    <div class="flex items-center gap-3 text-sm font-semibold">
+      <a href="../" class="py-2 text-slate-600 hover:text-ink whitespace-nowrap">Back to site</a>
+      <a href="sms:+18548552155" class="inline-flex items-center justify-center px-4 h-11 text-white bg-navy-900 hover:bg-navy-800 rounded-full">Text</a>
+    </div>
+  </div>
+</header>
+<main id="main" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+  <h1 class="font-display font-semibold text-4xl sm:text-5xl text-ink">Pay online</h1>
+  <p class="text-slate-600 mt-4 text-base sm:text-lg leading-relaxed max-w-2xl">For businesses whose job is confirmed. Pick what you are paying for. Card payments are taken on Stripe's secure checkout page, never on this site, and Stripe emails you a receipt.</p>
+  <p id="paidNote" role="status" hidden class="mt-6 p-4 rounded-xl bg-[#f6f6f9] border border-slate-200 text-sm"><b>Payment received. Thank you.</b> Stripe has emailed your receipt. You get a text within a day about next steps.</p>
+  <form id="payBox" onsubmit="return false" class="grid lg:grid-cols-5 gap-8 mt-10 items-start">
+    <div class="lg:col-span-3 space-y-6">
+      <fieldset class="space-y-3"><legend class="font-semibold text-slate-700 text-xs uppercase tracking-wider mb-3">Your site</legend>
+        <label class="flex items-center gap-3 p-4 rounded-xl bg-white border border-slate-200 cursor-pointer has-[:checked]:border-navy-900"><input type="radio" name="pItem" value="dep" checked class="accent-teal-600 w-4 h-4 shrink-0"><span class="grow"><span class="block font-semibold text-ink">Deposit to start</span><span class="block text-sm text-slate-600">Half the package. Paid once you say go.</span></span><span class="font-semibold text-ink whitespace-nowrap" data-p="dep">$125</span></label>
+        <label class="flex items-center gap-3 p-4 rounded-xl bg-white border border-slate-200 cursor-pointer has-[:checked]:border-navy-900"><input type="radio" name="pItem" value="bal" class="accent-teal-600 w-4 h-4 shrink-0"><span class="grow"><span class="block font-semibold text-ink">Balance at launch</span><span class="block text-sm text-slate-600">The other half, the day your site goes live.</span></span><span class="font-semibold text-ink whitespace-nowrap" data-p="bal">$124</span></label>
+      </fieldset>
+      <fieldset class="space-y-3"><legend class="font-semibold text-slate-700 text-xs uppercase tracking-wider mb-3">After launch</legend>
+        <label class="flex items-center gap-3 p-4 rounded-xl bg-white border border-slate-200 cursor-pointer has-[:checked]:border-navy-900"><input type="radio" name="pItem" value="care" class="accent-teal-600 w-4 h-4 shrink-0"><span class="grow"><span class="block font-semibold text-ink">Shop Care</span><span class="block text-sm text-slate-600">Monthly, billed automatically. Cancel any time.</span></span><span class="font-semibold text-ink whitespace-nowrap">$79 a month</span></label>
+        <label class="flex items-center gap-3 p-4 rounded-xl bg-white border border-slate-200 cursor-pointer has-[:checked]:border-navy-900"><input type="radio" name="pItem" value="dom" class="accent-teal-600 w-4 h-4 shrink-0"><span class="grow"><span class="block font-semibold text-ink">Domain handling</span><span class="block text-sm text-slate-600">Registered and renewed in your name. Free on Shop Care.</span></span><span class="font-semibold text-ink whitespace-nowrap">$25 a year</span></label>
+      </fieldset>
+    </div>
+    <div class="lg:col-span-2 bg-navy-900 text-white rounded-[22px] p-6 sm:p-7 lg:sticky lg:top-28" aria-live="polite">
+      <h2 class="not-italic font-sans text-xs font-bold uppercase tracking-wider text-teal-400">Checkout</h2>
+      <dl class="mt-4 space-y-2 text-sm text-slate-200">
+        <div class="flex justify-between gap-4"><dt>Paying for</dt><dd id="pFor" class="text-right">Shop Launch deposit</dd></div>
+        <div class="flex justify-between gap-4"><dt id="pTotL">Package total</dt><dd id="pTot" class="text-right">$249</dd></div>
+        <div class="flex justify-between gap-4"><dt id="pLeftL">Left at launch</dt><dd id="pLeft" class="text-right">$124</dd></div>
+        <div class="flex justify-between items-baseline gap-4 border-t border-slate-600 pt-3 mt-3 text-white"><dt class="font-semibold">Due now</dt><dd id="pNow" class="font-display font-bold text-3xl">$125</dd></div>
+      </dl>
+      <a id="pGo" href="sms:+18548552155" class="mt-5 w-full inline-flex items-center justify-center px-5 h-14 text-base font-bold text-ink bg-white hover:bg-slate-100 rounded-full transition-colors">Text to pay</a>
+      <p id="pNote" class="text-xs text-slate-300 mt-3">Card, Apple Pay or Google Pay on Stripe's checkout page.</p>
+      <p class="text-xs text-slate-300 mt-3 pt-3 border-t border-slate-600">Payments are handled by Stripe. Driftmark never sees or stores your card number.</p>
+    </div>
+  </form>
+  <dl class="grid sm:grid-cols-2 gap-x-10 gap-y-6 mt-14 pt-10 border-t border-slate-200">
+    <div><dt class="font-semibold text-ink">When do I pay?</dt><dd class="text-sm text-slate-600 mt-1">Once your job is confirmed in writing, half starts the work and the rest is due the day your site goes live.</dd></div>
+    <div><dt class="font-semibold text-ink">Change your mind?</dt><dd class="text-sm text-slate-600 mt-1">Cancel before I show you the first version and I refund the deposit in full.</dd></div>
+    <div><dt class="font-semibold text-ink">Rather pay in person?</dt><dd class="text-sm text-slate-600 mt-1">Cash, check or card in person all work. <a href="tel:+18548552155" class="font-semibold text-teal-600 underline underline-offset-4">Call or text (854) 855-2155</a> and you get a written receipt.</dd></div>
+    <div><dt class="font-semibold text-ink">Stopping Shop Care?</dt><dd class="text-sm text-slate-600 mt-1">Text me and I cancel it before your next bill. Your site stays online.</dd></div>
+  </dl>
+</main>
+<footer class="bg-navy-900 text-slate-300 py-8">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap justify-between gap-4 text-sm">
+    <span>&copy; <span id="yr">2026</span> Driftmark</span>
+    <span><a href="sms:+18548552155" class="text-teal-400">Text (854) 855-2155</a> · <a href="mailto:driftmarkmd@gmail.com" class="hover:text-white">driftmarkmd@gmail.com</a></span>
+  </div>
+</footer>
+<script>
+/* PAY: paste each Stripe Payment Link (https://buy.stripe.com/...) between the quotes.
+   An empty link falls back to "Text to pay", so nothing breaks before the links exist.
+   In Stripe, set each link's "After payment" redirect to https://driftmarkmd.com/pay/?paid=1
+   SPECIAL mirrors the hub: when off, the regular $349 price and links are used. */
+const SPECIAL={on:true,price:249,regular:349};
+const PAY={
+  launchDeposit:'',   // Shop Launch deposit, $175 one time (regular price)
+  launchBalance:'',   // Shop Launch balance, $174 one time (regular price)
+  introDeposit:'',    // Introductory special deposit, $125 one time
+  introBalance:'',    // Introductory special balance, $124 one time
+  care:'',            // Shop Care, $79 per month (recurring)
+  domain:''           // Domain handling, $25 per year (recurring)
+};
+(()=>{
+  const $=s=>document.querySelector(s),money=n=>'$'+n,sp=SPECIAL.on;
+  $('#yr').textContent=new Date().getFullYear();
+  if(/[?&]paid=1/.test(location.search))$('#paidNote').hidden=false;
+  const tot=sp?SPECIAL.price:SPECIAL.regular,dep=Math.ceil(tot/2),bal=tot-dep;
+  $('[data-p=dep]').textContent=money(dep);$('[data-p=bal]').textContent=money(bal);
+  function draw(){
+    const item=$('input[name=pItem]:checked').value,name=sp?'Shop Launch (introductory special)':'Shop Launch';
+    const r={dep:[name+' deposit','Package total',money(tot),'Left at launch',money(bal),money(dep),sp?'introDeposit':'launchDeposit'],
+      bal:[name+' balance','Package total',money(tot),'Deposit already paid',money(dep),money(bal),sp?'introBalance':'launchBalance'],
+      care:['Shop Care','Price','$79 a month','Billed','Monthly, cancel any time','$79','care'],
+      dom:['Domain handling','Price','$25 a year','Billed','Yearly, free on Shop Care','$25','domain']}[item];
+    $('#pFor').textContent=r[0];$('#pTotL').textContent=r[1];$('#pTot').textContent=r[2];$('#pLeftL').textContent=r[3];$('#pLeft').textContent=r[4];$('#pNow').textContent=r[5];
+    const url=PAY[r[6]],go=$('#pGo');
+    if(url){go.href=url;go.textContent='Pay '+r[5]+' securely';$('#pNote').textContent="Opens Stripe's checkout page. Card, Apple Pay or Google Pay."}
+    else{go.href='sms:+18548552155?&body='+encodeURIComponent('Hi Driftmark, I want to pay for: '+r[0]+' ('+r[5]+').');go.textContent='Text to pay '+r[5];$('#pNote').textContent='Online checkout is being set up. Text me and I send you a secure payment link.'}
+  }
+  $('#payBox').addEventListener('change',draw);draw();
+})();
+</script>
+</body>
+</html>
