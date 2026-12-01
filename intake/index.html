@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Project details · Driftmark</title>
+<style>
+/* Full project intake, sent as a private link once a job is confirmed (2026-12-01). Same look as the hub: white, Fraunces Italic, Public Sans, deep slate, purple as a small accent. */
+@font-face{font-family:"Fraunces";font-style:normal;font-weight:100 900;font-display:swap;src:url(../fonts/fraunces-latin-opsz-normal.woff2) format("woff2")}
+@font-face{font-family:"Fraunces";font-style:italic;font-weight:100 900;font-display:swap;src:url(../fonts/fraunces-latin-opsz-italic.woff2) format("woff2")}
+@font-face{font-family:"Public Sans";font-style:normal;font-weight:100 900;font-display:swap;src:url(../fonts/public-sans-latin-wght-normal.woff2) format("woff2")}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+:root{--ink:#0d0d10;--night:#2b2a3a;--mute:#4a4956;--rule:#d5d5de;--card:#f6f6f9;--purple:#6a4be8;--disp:"Fraunces",Georgia,serif;--sans:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.55 var(--sans)}
+h1,h2,h3,p,ul,ol,fieldset{margin:0}
+h1,h2{font-family:var(--disp);font-style:italic;font-weight:600;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,58px)}
+h2{font-size:clamp(28px,4vw,40px)}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,20px)}
+.lede{max-width:60ch;color:var(--mute);margin-top:14px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:30px 0 0;position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);padding:10px 0;z-index:5;border-bottom:1px solid var(--rule)}
+.tabs button{font:600 15.5px var(--sans);min-height:48px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--night);border-color:var(--night);color:#fff}
+.pane{display:grid;gap:28px clamp(28px,5vw,72px);padding-top:36px;align-items:start}
+.pane[hidden]{display:none}
+.about .tag{font:600 14px var(--sans);color:var(--purple)}
+.about p{color:var(--mute);margin-top:12px;max-width:46ch}
+.about ul{margin:16px 0 0;padding:0;list-style:none;border-top:1px solid var(--rule)}
+.about li{padding:10px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:110px 1fr;gap:12px;font-size:15.5px}
+.about li b{font-weight:600}
+form{background:var(--night);color:#f3f1f8;border-radius:22px;padding:clamp(20px,3vw,34px);display:grid;gap:16px;color-scheme:dark}
+form h3{font:500 clamp(26px,3vw,34px)/1.2 var(--disp);font-style:italic}
+form .small{font-size:14.5px;color:#c4c2d2}
+label.f{display:grid;gap:6px;font:600 15px var(--sans)}
+label.f small{font-weight:400;color:#c4c2d2}
+input:not([type=radio]):not([type=checkbox]),select,textarea{font:17px var(--sans);background:#3a384c;border:1.5px solid #77758a;border-radius:10px;padding:11px 12px;min-height:52px;width:100%;color:#f3f1f8}
+textarea{min-height:92px;resize:vertical}
+:is(input,select,textarea):focus{outline:none;border-color:#c4b5fd;box-shadow:0 0 0 2px #c4b5fd}
+button:focus-visible,summary:focus-visible{outline:3px solid #c4b5fd;outline-offset:3px}
+::placeholder{color:#b5b3c2}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+fieldset{border:0;padding:0;display:grid;gap:8px}
+legend{font:600 15px var(--sans);padding:0;margin-bottom:8px}
+.opt{display:flex;gap:12px;align-items:center;min-height:48px;padding:8px 14px;border:1.5px solid #56546a;border-radius:12px;cursor:pointer;font-size:16px}
+.opt:has(input:checked){border-color:#fff;background:rgba(255,255,255,.07)}
+.opt input{width:20px;height:20px;accent-color:#c4b5fd;flex:none;margin:0}
+.opt small{display:block;color:#c4c2d2;font-size:13.5px}
+.grid2{grid-template-columns:1fr 1fr}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 22px;border-radius:999px;font:600 16px var(--sans);border:2px solid #fff;cursor:pointer;background:#fff;color:var(--ink)}
+.btn.ghost{background:transparent;color:#fff}
+.send{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.online{font-size:14px;color:#c4c2d2}
+.err{color:#ffb4a8;font:600 14.5px var(--sans)}
+.sec{border-top:1px solid #56546a;padding-top:16px;display:grid;gap:14px}
+.sec>b{font:500 22px/1.2 var(--disp);font-style:italic}
+.hours{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:center;font-size:15.5px}
+.hours input{min-height:44px!important;padding:8px 10px!important}
+/* guided form */
+.prog{display:flex;gap:6px}
+.prog i{flex:1;height:6px;border-radius:3px;background:#56546a}
+.prog i.on{background:#c4b5fd}
+.stepno{font:600 14px var(--sans);color:#c4c2d2}
+.step[hidden]{display:none}
+.step{display:grid;gap:14px}
+.nav2{display:flex;gap:10px;justify-content:space-between}
+.sum{background:#3a384c;border-radius:12px;padding:14px 16px;font-size:15.5px;white-space:pre-wrap}
+@media(min-width:900px){.pane{grid-template-columns:minmax(0,4fr) minmax(0,6fr)}.about{position:sticky;top:96px}}
+@media(max-width:560px){.row,.grid2,.send{grid-template-columns:1fr}}
+.top{display:flex;align-items:center;gap:9px;text-decoration:none;color:inherit;font:700 24px/1 var(--disp);font-style:normal;margin-bottom:28px}
+.top svg{width:30px;height:30px}
+.one{max-width:760px;margin:0 auto}
+.one form{margin-top:28px}
+.done{background:var(--card);border-left:4px solid var(--purple);border-radius:10px;padding:14px 18px;margin-top:20px}
+form>.sec:first-child{border-top:0;padding-top:0}
+</style>
+</head>
+<body>
+<div class="wrap one">
+  <a class="top" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 5h9.5a11 11 0 010 22H7z" fill="#7c5cff"/><path d="M7 21c5 0 6-10 12-10M7 26c7 0 8-10 15-10" fill="none" stroke="#0d0d10" stroke-width="2.6" stroke-linecap="round"/></svg>Driftmark</a>
+  <h1>Your project details</h1>
+  <p class="lede">Thanks for confirming your site. This is everything needed to build it, in one sitting of about 10 to 15 minutes. Fill in what you know and leave the rest blank.</p>
+  <form data-subject="Project intake" data-hello="Here are my details for the website." data-mailonly novalidate>
+            <div class="sec"><b>1. The business</b>
+        <div class="row"><label class="f">Business name<input name="Business" required autocomplete="organization"></label><label class="f">Your name<input name="Owner" autocomplete="name"></label></div>
+        <div class="row"><label class="f">Phone customers should call<input name="Business phone" autocomplete="tel"></label><label class="f">Email for you<input name="Email" type="email" autocomplete="email"></label></div>
+        <label class="f">Address, or the towns you serve<input name="Address or service area"></label>
+        <label class="f">Sample you picked<select name="Sample"><option value="">Not sure yet</option><option>Sample 1 · Mobile detailing</option><option>Sample 2 · Shop that ships</option><option>Sample 3 · Studio or professional</option><option>Sample 4 · Auto repair</option></select></label>
+      </div>
+      <div class="sec"><b>2. Hours</b>
+        <div class="hours"><span>Mon</span><input name="Mon" placeholder="8 to 5, or closed"><span>Tue</span><input name="Tue"><span>Wed</span><input name="Wed"><span>Thu</span><input name="Thu"><span>Fri</span><input name="Fri"><span>Sat</span><input name="Sat"><span>Sun</span><input name="Sun"></div>
+      </div>
+      <div class="sec"><b>3. Services and prices</b>
+        <label class="f">List each service with its price <small>One per line. Write "call for quote" where the price varies.</small><textarea name="Services and prices" style="min-height:150px" placeholder="Oil change, $55&#10;Brake pads, from $180 per axle&#10;Engine work, call for quote"></textarea></label>
+        <label class="f">Questions customers ask you most<textarea name="Common questions"></textarea></label>
+      </div>
+      <div class="sec"><b>4. Photos and logo</b>
+        <fieldset><legend>What can you send? Reply to the email with the files.</legend>
+          <label class="opt"><input type="checkbox" name="Can send" value="Logo">A logo</label>
+          <label class="opt"><input type="checkbox" name="Can send" value="5 to 10 photos of the work">5 to 10 photos of the work</label>
+          <label class="opt"><input type="checkbox" name="Can send" value="Photo of the storefront or vehicle">A photo of the storefront or vehicle</label>
+          <label class="opt"><input type="checkbox" name="Can send" value="Photo of the owner or team">A photo of you or the team</label>
+        </fieldset>
+        <label class="f">Colors, or a website you like the look of<input name="Look"></label>
+      </div>
+      <div class="sec"><b>5. Domain and Google</b>
+        <fieldset><legend>Your domain name</legend>
+          <label class="opt"><input type="radio" name="Domain" value="I already own one" checked>I already own one</label>
+          <label class="opt"><input type="radio" name="Domain" value="I will buy it myself">I will buy it myself</label>
+          <label class="opt"><input type="radio" name="Domain" value="Driftmark handles it, $25 a year">Driftmark handles it for me, $25 a year</label>
+        </fieldset>
+        <label class="f">Domain you own or want<input name="Domain name" placeholder="yourbusiness.com"></label>
+        <fieldset><legend>Google Business Profile</legend>
+          <label class="opt"><input type="radio" name="Google profile" value="I have one and can log in" checked>I have one and can log in</label>
+          <label class="opt"><input type="radio" name="Google profile" value="There is one but I cannot log in">There is one but I cannot log in</label>
+          <label class="opt"><input type="radio" name="Google profile" value="None yet">None yet</label>
+        </fieldset>
+      </div>
+      <div class="sec"><b>6. Where requests go</b>
+        <fieldset><legend>When a customer fills in your quote form, send it to</legend>
+          <label class="opt"><input type="checkbox" name="Send requests by" value="Text">A text to my phone</label>
+          <label class="opt"><input type="checkbox" name="Send requests by" value="Email">My email</label>
+        </fieldset>
+        <label class="f">Anything else I should know?<textarea name="Notes"></textarea></label>
+      </div>
+      <p class="online">Nothing is stored on this page. The button opens your own email app with your answers filled in. Press send there, then reply to that email with your photos and logo.</p>
+      <p class="err" role="alert" hidden></p>
+      <div class="send" style="grid-template-columns:1fr"><button class="btn" value="mail">Send by email</button></div>
+    </form>
+  <p class="lede" style="font-size:15px">Questions? Text <a href="sms:+18548552155">(854) 855-2155</a> or email <a href="mailto:driftmarkmd@gmail.com">driftmarkmd@gmail.com</a>.</p>
+</div>
+<script>
+const TEL='+18548552155', EMAIL='driftmarkmd@gmail.com';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+function send(subject,body,mail){
+  location.href=mail?`mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+    :`sms:${TEL}${/iPhone|iPad|Mac/.test(navigator.userAgent)?'&':'?'}body=${encodeURIComponent(body)}`;
+}
+/* forms 1 and 3: every named field becomes a "Label: answer" line */
+$$('form[data-subject]').forEach(f=>f.addEventListener('submit',e=>{
+  e.preventDefault();const err=f.querySelector('.err');
+  const need=[...f.querySelectorAll('[required]')].find(i=>!i.value.trim());
+  if(need){err.textContent='Please fill in: '+need.name+'.';err.hidden=false;need.focus();return}
+  err.hidden=true;
+  const d=new FormData(f), seen={}, lines=[];
+  for(const [k,v] of d){if(!String(v).trim())continue;if(seen[k]!==undefined)lines[seen[k]]+=', '+v;else{seen[k]=lines.length;lines.push(k+': '+v)}}
+  const body=['Hi Driftmark. '+f.dataset.hello,...lines].join('\n');
+  send(f.dataset.subject+': '+(d.get('Business')||''),body,'mailonly' in f.dataset||(e.submitter&&e.submitter.value==='mail'));
+}));
+</script>
+</body>
+</html>
