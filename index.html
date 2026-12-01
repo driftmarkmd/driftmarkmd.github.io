@@ -11,8 +11,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Driftmark">
 <meta property="og:url" content="https://driftmarkmd.com/">
-<meta property="og:image" content="https://driftmarkmd.com/img/og.jpg?v=2">
-<meta property="og:image:secure_url" content="https://driftmarkmd.com/img/og.jpg?v=2">
+<meta property="og:image" content="https://driftmarkmd.com/img/og.jpg?v=3">
+<meta property="og:image:secure_url" content="https://driftmarkmd.com/img/og.jpg?v=3">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Driftmark · Websites for small businesses in the DMV">
 <meta name="twitter:description" content="Websites your customers can actually use, for small businesses across the DMV. See the Best 4 sample sites.">
-<meta name="twitter:image" content="https://driftmarkmd.com/img/og.jpg?v=2">
+<meta name="twitter:image" content="https://driftmarkmd.com/img/og.jpg?v=3">
 <meta name="theme-color" content="#ffffff">
 <script type="application/ld+json">
 {
@@ -44,1073 +44,531 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d0d10'/%3E%3Cpath d='M7 5h9.5a11 11 0 010 22H7z' fill='%237c5cff'/%3E%3Cpath d='M7 21c5 0 6-10 12-10M7 26c7 0 8-10 15-10' fill='none' stroke='%230d0d10' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/fraunces-latin-opsz-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="hub.css">
 <script>document.documentElement.classList.add('js')</script>
-<style>
-/* Driftmark hub, Nov 30 2026 rebuild.
-   Direction: night studio, drift lines. Charcoal and bone, the Driftmark purple used flat, the two
-   drift lines from the logo as the running motif. Fraunces (soft serif, optical sizes) for display,
-   Public Sans for text, Fraunces Italic for headings and quotes.
-   Signature: the site planner (#plan). Type a business name, pick a type, get a sketch and a section plan.
-   All copy is in the HTML. Settings live at the top of the script: CONTACT and SPECIAL. */
-@font-face{font-family:"Fraunces";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/fraunces-latin-opsz-normal.woff2) format("woff2")}
-@font-face{font-family:"Fraunces";font-style:italic;font-weight:100 900;font-display:swap;src:url(fonts/fraunces-latin-opsz-italic.woff2) format("woff2")}
-@font-face{font-family:"Public Sans";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/public-sans-latin-wght-normal.woff2) format("woff2")}
-@property --prog{syntax:"<number>";inherits:true;initial-value:0}
-*{box-sizing:border-box;min-width:0}
-:root{color-scheme:light;--pew:#fff;--night:#2b2a3a;--ink:#0d0d10;--coal:#15151a;--coal2:#1c1c23;--line:#2e2e37;--bone:#f1ede4;--paper:#e6e0d2;--soft:#aaa8a2;--mute:#57544c;--rule:#cfc8b8;--purple:#7c5cff;--lilac:#a78bfa;--btn:#6a4be8;--btn-dk:#5a3bd6;--deep:#4a2fcf;--sun:#bcbccb;--card:#f8f5ee;--sun-dk:#4f4f66;
-  --disp:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--serif:"Fraunces",Georgia,serif;--pad:max(5vw,20px);--navh:68px}
-::selection{background:var(--purple);color:#fff}
-html{background:#fff;scroll-behavior:smooth;scroll-padding-top:calc(var(--navh) + 12px);-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--ink);color:var(--bone);font:400 17.5px/1.55 var(--sans);overflow-x:clip}
-h1,h2,h3,h4,p,ul,ol,dl,dd,figure,blockquote{margin:0}
-h1,h2,.disp{font-family:var(--disp);font-style:italic;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
-h1{font-size:clamp(38px,10.6vw,92px);line-height:1.08}
-h2{font-size:clamp(33px,5.2vw,62px);line-height:1.15;letter-spacing:-.005em}
-h3{font:600 19px/1.3 var(--sans)}
-a{color:inherit}
-img{display:block;max-width:100%;height:auto}
-button,input,select,textarea{font:inherit;color:inherit}
-[hidden]{display:none!important}
-:focus-visible{outline:3px solid var(--lilac);outline-offset:3px}
-.light :focus-visible{outline-color:var(--deep)}
-.wrap{max-width:1180px;margin:0 auto}
-.band{padding:clamp(64px,9vw,128px) var(--pad);position:relative}
-.coal{background:var(--coal)}
-.light{background:#fff;color:#000;color-scheme:light;--mute:#3d3d42;--rule:#cdcdd4;--paper:#f1f1f4;--sun-dk:#4f4f66;--card:#f6f6f8}
-.sub{margin-top:18px;color:var(--soft);max-width:54ch;font-size:clamp(17px,1.5vw,19.5px)}
-.light .sub{color:var(--mute)}
-.skip{position:absolute;left:-999px;top:8px;background:var(--bone);color:var(--ink);padding:12px 16px;z-index:99;font-weight:600}
-.skip:focus{left:8px}
-
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;font:600 16.5px var(--sans);text-decoration:none;border:2px solid transparent;cursor:pointer;white-space:nowrap;transition:transform .2s,background-color .2s,color .2s}
-.btn:active{transform:scale(.97)}
-.btn.sm{min-height:44px;padding:0 18px;font-size:15px}
-.btn.primary{background:var(--sun);color:var(--ink)}
-.btn.primary:hover{background:#d6d6e2}
-.light .btn.primary{background:var(--ink);color:var(--bone)}
-.light .btn.primary:hover{background:#2a2a33}
-.light .feat .btn.primary{background:var(--sun);color:var(--ink)}
-.light .feat .btn.primary:hover{background:#d6d6e2}
-.btn.ghost{border-color:currentColor;background:transparent}
-.btn.ghost:hover{background:var(--bone);color:var(--ink);border-color:var(--bone)}
-.light .btn.ghost:hover{background:var(--ink);color:var(--bone);border-color:var(--ink)}
-.btn.bone{background:var(--bone);color:var(--ink)}
-.btn.bone:hover{background:#fff}
-.btn svg{width:18px;height:18px;flex:none}
-.btns{display:flex;flex-wrap:wrap;gap:10px}
-.tlink{font-weight:600;text-decoration:underline;text-decoration-color:var(--lilac);text-decoration-thickness:2px;text-underline-offset:4px}
-.light .tlink{text-decoration-color:var(--deep)}
-
-/* reveal on scroll (only when JS is on) */
-.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
-.js .rv.seen{opacity:1;transform:none}
-
-/* nav */
-.nav{position:sticky;top:0;z-index:40;padding:0 var(--pad);background:rgba(13,13,16,.88);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.08)}
-.nav .wrap{display:flex;align-items:center;gap:10px 26px;height:var(--navh)}
-.logo{display:flex;align-items:center;gap:9px;text-decoration:none;margin-right:auto;min-height:44px}
-.logo svg{width:30px;height:30px;flex:none}
-.wm{font:700 24px/1 var(--disp);letter-spacing:-.02em}
-.nav nav{display:flex;gap:4px;font:400 15px var(--sans)}
-.nav nav a{text-decoration:none;padding:13px 10px;border-radius:8px;color:var(--soft);position:relative;transition:color .2s}
-.nav nav a:hover{color:var(--bone)}
-.nav nav a::after{content:"";position:absolute;left:10px;right:10px;bottom:6px;height:2px;background:var(--lilac);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s}
-.nav nav a[aria-current]{color:var(--bone)}
-.nav nav a[aria-current]::after{transform:none}
-.hcall{font:600 15px/1.2 var(--sans);text-decoration:none;white-space:nowrap;min-height:44px;display:flex;flex-direction:column;justify-content:center;text-align:right}
-.hcall small{font-weight:400;font-size:12px;color:var(--soft)}
-.burger{display:none;width:48px;height:48px;border:0;background:none;cursor:pointer;margin-right:-10px;position:relative}
-.burger i{position:absolute;left:12px;right:12px;height:2px;background:var(--bone);transition:transform .25s,opacity .2s}
-.burger i:nth-child(1){top:17px}.burger i:nth-child(2){top:23px}.burger i:nth-child(3){top:29px}
-.burger[aria-expanded=true] i:nth-child(1){transform:translateY(6px) rotate(45deg)}
-.burger[aria-expanded=true] i:nth-child(2){opacity:0}
-.burger[aria-expanded=true] i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
-.menu{position:fixed;inset:var(--navh) 0 0;z-index:39;background:rgba(13,13,16,.96);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);padding:18px var(--pad) 32px;display:flex;flex-direction:column;overflow:auto;visibility:hidden;opacity:0;transform:translateY(-10px);transition:opacity .25s,transform .25s,visibility 0s .25s}
-.menu.open{visibility:visible;opacity:1;transform:none;transition:opacity .25s,transform .25s}
-.menu a.m{font:700 clamp(34px,10vw,48px)/1.05 var(--disp);letter-spacing:-.02em;text-decoration:none;padding:11px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline}
-.menu a.m span{font:400 14px var(--sans);letter-spacing:0;color:var(--soft)}
-.menu .btns{margin-top:auto;padding-top:24px}
-.menu .btns .btn{flex:1 1 100%}
-
-/* hero */
-.hero{padding:clamp(28px,5vw,72px) var(--pad) 0;position:relative;overflow:clip}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);position:relative}
-.drift{position:absolute;inset:-6% -12% auto auto;width:min(1100px,130%);pointer-events:none;color:var(--purple);opacity:.5}
-.drift path{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round}
-.js .drift{clip-path:inset(0 100% 0 0);animation:draw 1.8s .25s cubic-bezier(.6,0,.2,1) forwards}
-@keyframes draw{to{clip-path:inset(0 0 0 0)}}
-.where{font:600 15px/1.4 var(--sans);color:var(--sun);display:flex;align-items:center;gap:10px;margin-bottom:18px}
-.where::before{content:"";width:28px;height:2px;background:var(--purple)}
-.hero h1 span{display:block}
-.js .hero h1 span{opacity:0;transform:translateY(.35em);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i)*.09s + .05s)}
-@keyframes rise{to{opacity:1;transform:none}}
-.hero h1 em{font-style:normal;color:var(--lilac)}
-.lead{font-size:clamp(18px,1.7vw,21.5px);line-height:1.5;margin:26px 0 28px;max-width:40ch;color:#dedbd3}
-.terms{list-style:none;margin:30px 0 0;padding:0;font:400 15px/1.45 var(--sans);color:var(--soft);display:grid;gap:8px;max-width:54ch}
-.terms b{color:var(--bone)}
-.fo{color:var(--bone);border:1px solid rgba(255,255,255,.34);background:rgba(255,255,255,.07);border-radius:12px;padding:12px 14px;margin-top:8px}
-.light .fo{color:var(--ink);border-color:rgba(13,13,16,.3);background:#f6f6f9}
-.fan{position:relative;margin-top:30px;padding-top:34px;height:clamp(330px,88vw,460px)}
-.fan a{position:absolute;display:block;width:44%;max-width:270px;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.22);background:var(--coal);box-shadow:0 30px 60px -20px rgba(0,0,0,.8);transform:translate3d(0,calc(var(--p,0)*var(--k,0)*1px),0) rotate(var(--r,0deg));transition:transform .5s cubic-bezier(.2,.7,.2,1);will-change:transform}
-.fan a:hover{transform:translate3d(0,calc(var(--p,0)*var(--k,0)*1px - 10px),0) rotate(0deg)}
-.fan img{width:100%;aspect-ratio:600/1298;object-fit:cover;object-position:top}
-.fan a:nth-child(1){left:0;top:60px;--r:-6deg;--k:-50}
-.fan a:nth-child(2){left:28%;top:34px;z-index:2;--k:-110}
-.fan a:nth-child(3){left:56%;top:68px;--r:6deg;--k:-30}
-.js .fan a:not(:nth-child(2)){opacity:0;animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
-.js .fan a:nth-child(1){animation-delay:.45s}.js .fan a:nth-child(3){animation-delay:.6s}
-.fan figcaption{position:absolute;left:0;top:0;font:600 13.5px/1.3 var(--sans);color:var(--soft)}
-
-.ticker{border-block:1px solid var(--line);overflow:hidden;background:var(--coal);position:relative;z-index:2}
-.ticker div{display:flex;width:max-content;animation:slide 38s linear infinite}
-.ticker span{font:700 clamp(22px,3vw,34px)/1 var(--disp);padding:16px 0;white-space:nowrap;color:var(--soft)}
-.ticker span::after{content:"";display:inline-block;width:26px;height:10px;margin:0 22px;vertical-align:middle;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 10'%3E%3Cpath d='M1 9c8 0 10-8 24-8' fill='none' stroke='%237c5cff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E")}
-@keyframes slide{to{transform:translateX(-50%)}}
-
-/* work */
-.workhead{display:grid;gap:18px 60px;grid-template-columns:minmax(0,1fr);align-items:end}
-@keyframes stagein{from{opacity:0;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
-.stage{position:relative;padding:0 0 9% 0}
-.shot{display:block;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.18);background:var(--coal2);box-shadow:0 40px 80px -30px rgba(0,0,0,.9)}
-.shot .bar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#22222a;font:400 12.5px var(--sans);color:var(--soft)}
-.shot .bar::before{content:"";width:9px;height:9px;border-radius:50%;background:#55555f;box-shadow:15px 0 #55555f,30px 0 #55555f;margin-right:38px}
-.shot img{width:100%;aspect-ratio:1280/800;object-fit:cover;object-position:top;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-a.shot:hover img,button.shot:hover img{transform:scale(1.03)}
-.stage .ph{position:absolute;right:4%;bottom:0;width:23%;min-width:104px;border-radius:16px;overflow:hidden;border:3px solid #0a0a0c;outline:1px solid rgba(255,255,255,.28);box-shadow:0 30px 50px -18px rgba(0,0,0,.9)}
-.stage .ph img{width:100%;aspect-ratio:600/1298;object-fit:cover;object-position:top}
-button.shot{padding:0;width:100%;cursor:pointer;text-align:left;color:inherit}
-.info .kind{font:600 14.5px var(--sans);color:var(--sun)}
-.info h3{font:700 clamp(30px,3.8vw,46px)/1.05 var(--disp);letter-spacing:-.02em;margin:6px 0 12px}
-.info p{color:var(--soft);max-width:46ch}
-.info p.best{color:var(--bone);font:400 15.5px/1.45 var(--sans);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:12px;background:rgba(255,255,255,.03)}
-.info p.best b{color:var(--lilac);font-weight:600}
-.info ul{list-style:none;margin:20px 0 26px;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
-.info li{padding:11px 0 11px 30px;border-bottom:1px solid var(--line);position:relative;font-weight:400}
-.info li::before{content:"";position:absolute;left:0;top:19px;width:18px;height:8px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 10'%3E%3Cpath d='M1 9c8 0 10-8 24-8' fill='none' stroke='%23a78bfa' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E")}
-.info .disc{font:400 13.5px/1.5 var(--sans);margin-top:18px}
-.note{font:400 15px/1.5 var(--sans);color:var(--soft);margin-top:34px}
-
-dialog{border:0;padding:0;background:var(--coal);color:var(--bone);border-radius:18px;width:min(1240px,96vw);max-width:none;max-height:94dvh;overflow:hidden}
-dialog::backdrop{background:rgba(5,5,8,.7);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-dialog[open]{animation:pop .3s cubic-bezier(.2,.7,.2,1)}
-@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.98)}}
-.dhead{display:flex;align-items:center;gap:10px 16px;padding:10px 12px 10px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.dhead b{font:600 16px var(--sans);margin-right:auto}
-.dhead b small{display:block;font:400 12.5px var(--sans);color:var(--soft)}
-.seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;padding:3px;gap:2px}
-.seg button{border:0;background:none;font:600 14px var(--sans);min-height:38px;padding:0 14px;cursor:pointer;border-radius:999px;color:var(--soft)}
-.seg button[aria-pressed=true]{background:var(--bone);color:var(--ink)}
-.x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;cursor:pointer;font-size:22px;line-height:1}
-.x:hover{background:var(--bone);color:var(--ink)}
-.dbody{padding:14px;background:#08080a;overflow:hidden}
-
-/* planner (signature) */
-.plan-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:36px clamp(32px,5vw,72px);margin-top:40px;align-items:start}
-.pl-in{display:grid;gap:22px}
-.fld{display:grid;gap:8px;font:600 15px var(--sans)}
-.fld input{font:600 20px var(--sans);background:#fff;border:2px solid var(--ink);border-radius:12px;padding:12px 16px;min-height:56px;width:100%;color:var(--ink)}
-.fld input:focus{outline:none;border-color:var(--deep);box-shadow:0 0 0 3px rgba(106,75,232,.3)}
-.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1.5px solid var(--ink);background:transparent;border-radius:999px;min-height:44px;padding:0 16px;font:600 15px var(--sans);cursor:pointer;color:var(--ink);transition:background-color .2s,color .2s,transform .15s}
-.chip:hover{background:rgba(13,13,16,.08)}
-.chip:active{transform:scale(.96)}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bone)}
-.pl-out{display:grid;gap:22px;border-top:2px solid var(--ink);padding-top:22px;align-self:start}
-.pl-out h3{font:600 14.5px var(--sans);color:var(--mute);margin-bottom:8px}
-.asks{list-style:none;padding:0;display:grid;gap:6px}
-.asks li{font:400 clamp(21px,2.3vw,26px)/1.25 var(--serif);font-style:italic}
-.gets{list-style:none;padding:0;border-top:1px solid var(--rule)}
-.gets li{display:flex;justify-content:space-between;gap:14px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--rule);font-weight:600}
-.gets li span{flex:1}
-.gets li em{flex:none;font:600 12.5px var(--sans);font-style:normal;color:var(--ink);background:var(--sun);border-radius:999px;padding:3px 10px;white-space:nowrap}
-.pl-note{font:400 14px/1.5 var(--sans);color:var(--mute)}
-.phone{width:min(320px,100%);margin:0 auto;border-radius:38px;background:#0a0a0c;padding:10px;box-shadow:0 50px 90px -40px rgba(13,13,16,.75),0 0 0 1px rgba(0,0,0,.4);position:sticky;top:calc(var(--navh) + 24px)}
-.phone::before{content:"";position:absolute;top:18px;left:50%;width:74px;height:20px;margin-left:-37px;border-radius:12px;background:#0a0a0c;z-index:2}
-.scr{border-radius:29px;overflow:hidden;background:var(--s-bg);color:var(--s-ink);height:620px;display:flex;flex-direction:column;transition:background-color .45s,color .45s;font-family:var(--sans)}
-.scr .top{display:flex;justify-content:space-between;align-items:center;padding:42px 16px 12px;font:600 13px var(--sans);gap:10px}
-.scr .top b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.scr .top i{flex:none;width:18px;height:10px;border-block:2px solid currentColor}
-.scr .hero2{background:var(--s-ac);color:var(--s-on);padding:22px 16px 18px;transition:background-color .45s,color .45s}
-.scr .hero2 small{font:600 11px var(--sans);opacity:.85}
-.scr .nm{font:700 34px/.95 var(--disp);letter-spacing:-.02em;margin:6px 0 10px;overflow-wrap:anywhere}
-.scr .ln{font:400 12.5px/1.4 var(--sans);opacity:.92}
-.scr .act{display:inline-block;margin-top:14px;background:var(--s-on);color:var(--s-ac);font:600 12.5px var(--sans);border-radius:999px;padding:9px 16px}
-.scr .blocks{padding:6px 16px 16px;display:grid;gap:0;overflow:hidden}
-.scr .bl{padding:11px 0;border-bottom:1px solid color-mix(in srgb,var(--s-ink) 18%,transparent);display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;animation:rise .45s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*.05s)}
-.scr .bl b{font:600 12.5px var(--sans)}
-.scr .bl u{text-decoration:none;font:600 9.5px var(--sans);border:1px solid currentColor;border-radius:999px;padding:2px 7px;opacity:.8}
-.scr .bl s{grid-column:1/-1;text-decoration:none;height:6px;border-radius:3px;background:color-mix(in srgb,var(--s-ink) 14%,transparent);width:var(--w,70%)}
-.scr .bl .tiles{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
-.scr .bl .tiles i{aspect-ratio:1;border-radius:5px;background:color-mix(in srgb,var(--s-ink) 14%,transparent)}
-.scr .bl .tiles i:nth-child(2){background:color-mix(in srgb,var(--s-ac) 55%,transparent)}
-.scr .bl .rows{grid-column:1/-1;display:grid;gap:5px}
-.scr .bl .rows i{height:6px;border-radius:3px;background:linear-gradient(90deg,color-mix(in srgb,var(--s-ink) 14%,transparent) 0 62%,transparent 62% 84%,color-mix(in srgb,var(--s-ac) 70%,transparent) 84%)}
-.scr .bl .rows i:nth-child(2){background:linear-gradient(90deg,color-mix(in srgb,var(--s-ink) 14%,transparent) 0 48%,transparent 48% 84%,color-mix(in srgb,var(--s-ac) 70%,transparent) 84%)}
-
-/* services */
-.split{display:grid;grid-template-columns:minmax(0,1fr);gap:32px clamp(32px,6vw,96px);align-items:start}
-.svc{list-style:none;padding:0;counter-reset:s}
-.svc li{counter-increment:s;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 22px;padding:24px 0;border-top:1px solid var(--line);position:relative}
-.svc li:last-child{border-bottom:1px solid var(--line)}
-.svc li::before{content:counter(s,decimal-leading-zero);font:700 clamp(34px,4vw,46px)/1 var(--disp);color:var(--line);grid-row:1/4;transition:color .4s}
-.svc li.seen::before{color:var(--lilac)}
-.svc h3{font-size:clamp(20px,2.1vw,24px);font-weight:600}
-.svc p{color:var(--soft);max-width:52ch}
-.svc .inc{font:600 13px var(--sans);color:var(--sun);margin-top:6px;display:flex;align-items:center;gap:7px}
-.svc .inc::before{content:"";width:16px;height:16px;border-radius:50%;flex:none;background:var(--btn) no-repeat center/10px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 5.4l2.3 2.3 4.7-5.2' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
-
-/* pricing */
-.plans{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:40px}
-.plan{border:2px solid var(--ink);border-radius:22px;padding:clamp(22px,3vw,36px);background:var(--card);position:relative}
-.plan.feat{background:var(--ink);color:var(--bone);color-scheme:dark}
-.light .gets li em{background:var(--ink);color:var(--bone)}
-.plan .tag{font:600 13px var(--sans);background:var(--btn);color:#fff;border-radius:999px;padding:5px 12px;margin-left:10px;vertical-align:4px;letter-spacing:0}
-.plan h3{font:700 clamp(28px,3vw,36px)/1 var(--disp);letter-spacing:-.015em}
-.amt{font:400 15.5px var(--sans);color:var(--mute);margin:10px 0 14px}
-.feat .amt{color:var(--soft)}
-.amt b{font:700 clamp(72px,10vw,120px)/.85 var(--disp);letter-spacing:-.04em;color:var(--ink);margin-right:10px}
-.feat .amt b{color:var(--bone)}
-.plan:not(.feat) .amt b{font-size:clamp(56px,7vw,84px)}
-.plan p{max-width:46ch}
-.plan .who,.plan .value{margin-top:8px}
-.plan .txt{color:var(--mute)}.feat .txt{color:var(--soft)}
-.plan h4{font:600 14.5px var(--sans);margin:22px 0 0}
-.plan ul{margin:8px 0 0;padding:0 0 0 20px}
-.plan li{padding:3px 0}
-.plan ul.not{color:var(--mute);list-style:'–  '}
-.feat ul.not{color:var(--soft)}
-.plan .fineprint{font:400 15px/1.45 var(--sans);margin-top:18px;border:1px solid var(--rule);border-radius:12px;padding:12px 14px}
-.plan .fo{font:400 15px/1.45 var(--sans);margin:0 0 16px;max-width:44ch}
-.feat .fo{color:var(--bone);border-color:rgba(255,255,255,.34);background:rgba(255,255,255,.07)}
-.plan .btn{margin-top:24px}
-.calc{margin-top:18px;border-radius:22px;background:var(--paper);padding:clamp(22px,3vw,36px);display:grid;grid-template-columns:minmax(0,1fr);gap:28px clamp(28px,5vw,64px)}
-.calc h3{font:700 clamp(28px,3vw,36px)/1 var(--disp)}
-.calc fieldset{border:0;padding:0;margin:18px 0 0;display:grid;gap:8px}
-.calc legend{font:600 15px var(--sans);padding:0;margin-bottom:8px}
-.opt{display:flex;gap:12px;align-items:center;min-height:48px;padding:8px 14px;border:1.5px solid var(--rule);border-radius:12px;cursor:pointer;font-weight:400;background:var(--card);transition:border-color .2s}
-.opt:has(input:checked){border-color:var(--ink)}
-.opt input{width:20px;height:20px;accent-color:var(--ink);flex:none;margin:0}
-.rcpt{background:#fffdf8;border-radius:6px;padding:22px 20px 26px;box-shadow:0 20px 40px -24px rgba(13,13,16,.5);font-variant-numeric:tabular-nums;align-self:start;position:relative}
-.rcpt::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:10px;background:linear-gradient(135deg,#fffdf8 50%,transparent 50%) 0 0/14px 10px repeat-x,linear-gradient(-135deg,#fffdf8 50%,transparent 50%) 0 0/14px 10px repeat-x}
-.rcpt h4{font:600 15px var(--sans);display:flex;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:10px}
-.rcpt dl{display:grid;gap:0}
-.rcpt dl div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px dashed var(--rule)}
-.rcpt dt{font-weight:400}.rcpt dd{font-weight:600;text-align:right}
-.rcpt .tot{border-bottom:0;padding-top:16px;align-items:baseline}
-.rcpt .tot dt{font-weight:600}
-.rcpt .tot dd{font:700 46px/1 var(--disp)}
-.rcpt p{font:400 14px/1.5 var(--sans);color:var(--mute);margin-top:6px}
-.qa{margin:44px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:22px 32px;border-top:2px solid var(--ink);padding-top:24px}
-.qa dt{font:600 16px/1.35 var(--sans)}
-.qa dd{margin:4px 0 0;font:400 15px/1.5 var(--sans);color:var(--mute)}
-
-/* process */
-.side h2+.sub{margin-top:14px}
-.steps{list-style:none;padding:0 0 0 clamp(54px,7vw,84px);position:relative;display:grid;gap:0}
-.rail{position:absolute;left:clamp(18px,2.4vw,28px);top:14px;bottom:14px;width:2px;background:var(--line)}
-.rail i{position:absolute;inset:0;background:var(--purple);transform-origin:50% 0;transform:scaleY(var(--prog))}
-.steps li{padding:clamp(22px,4vw,44px) 0;position:relative}
-.js .steps li:not(.on) b{color:#5f5e6d}
-.steps li::before{content:"";position:absolute;left:calc(clamp(18px,2.4vw,28px) - clamp(54px,7vw,84px) - 7px);top:calc(clamp(22px,4vw,44px) + 16px);width:16px;height:16px;border-radius:50%;background:var(--ink);border:2px solid var(--line);transition:background-color .3s,border-color .3s,transform .3s}
-.coal .steps li::before{background:var(--coal)}
-.steps li.on::before{background:var(--purple);border-color:var(--purple);transform:scale(1.2)}
-.steps b{transition:color .4s;display:block;font:700 clamp(28px,3.6vw,44px)/1.05 var(--disp);letter-spacing:-.02em;margin-bottom:10px}
-.steps span{color:var(--soft);display:block;max-width:44ch;font-size:clamp(17px,1.5vw,19px)}
-.steps small{font:600 13.5px var(--sans);color:var(--sun);display:block;margin-bottom:8px}
-
-.vals{margin-top:clamp(40px,6vw,72px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:0 36px}
-.vals div{border-top:2px solid var(--bone);padding:16px 0 20px}
-.vals b{display:block;font:600 19px/1.3 var(--sans);margin-bottom:4px}
-.vals span{color:var(--soft)}
-
-/* faq */
-details{border-top:1px solid var(--line)}
-details:last-child{border-bottom:1px solid var(--line)}
-summary{list-style:none;cursor:pointer;padding:20px 0;font:600 clamp(18px,1.8vw,21px)/1.3 var(--sans);display:flex;justify-content:space-between;gap:20px;align-items:center;min-height:44px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"";flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:no-repeat center/14px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M7 1v12M1 7h12' stroke='%234a2fcf' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");transition:transform .3s,background-color .3s}
-details[open] summary::after{transform:rotate(45deg);background-color:var(--coal2)}
-summary:hover::after{background-color:var(--coal2)}
-details p{color:var(--soft);padding:0 54px 24px 0;max-width:62ch}
-details[open] p{animation:rise .35s cubic-bezier(.2,.7,.2,1)}
-
-/* contact */
-.contact{background:var(--pew);color:var(--ink);overflow:clip;color-scheme:light}
-.contact .drift2{position:absolute;right:-10%;top:-20%;width:90%;max-width:1000px;color:var(--ink);opacity:.14;pointer-events:none}
-.contact .drift2 path{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round}
-.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:36px clamp(28px,5vw,72px);align-items:start;position:relative}
-.contact .sub{color:#1c1c26}
-.contact :focus-visible{outline-color:var(--ink)}
-.contact form :focus-visible{outline-color:var(--lilac)}
-.contact form{color-scheme:dark}
-.how{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:10px;counter-reset:h}
-.how li{counter-increment:h;display:grid;grid-template-columns:auto 1fr;gap:2px 14px;background:rgba(255,255,255,.34);border:1px solid rgba(13,13,16,.28);border-radius:14px;padding:14px 16px}
-.how li::before{content:counter(h);grid-row:1/3;font:700 30px/1 var(--disp);width:22px}
-.how b{font:600 17px/1.3 var(--sans)}
-.how span{font:400 15px/1.45 var(--sans);color:#1c1c26}
-.ways{margin-top:22px;display:grid}
-.way{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;border-top:1px solid rgba(13,13,16,.35);text-decoration:none;min-height:44px}
-.way:last-child{border-bottom:1px solid rgba(13,13,16,.35)}
-.way b{display:block;font:700 clamp(19.5px,2.6vw,30px)/1.15 var(--disp);overflow-wrap:anywhere}
-.way small{font:400 14.5px var(--sans);color:#1c1c26}
-.way i{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(13,13,16,.7);display:grid;place-items:center;font-style:normal;font-size:20px;transition:transform .3s,background-color .3s,color .3s}
-.way:hover i{background:var(--ink);color:var(--sun);transform:translateX(4px)}
-form{background:var(--ink);color:var(--bone);border-radius:22px;padding:clamp(22px,3vw,36px);display:grid;gap:16px;box-shadow:0 40px 80px -40px rgba(0,0,0,.7)}
-form h3{font:700 clamp(28px,3vw,36px)/1 var(--disp)}
-form .small{font:400 14.5px var(--sans);color:var(--soft);margin-top:-8px}
-label.f{font:600 15px var(--sans);display:grid;gap:6px}
-form input,form select,form textarea{font:17px var(--sans);background:var(--coal2);border:1.5px solid #6d6d78;border-radius:10px;padding:11px 12px;min-height:52px;width:100%;color:var(--bone)}
-form :is(input,select,textarea):focus{outline:none;border-color:var(--lilac);box-shadow:0 0 0 2px var(--lilac)}
-form ::placeholder{color:#9a98a2}
-textarea{min-height:96px;resize:vertical}
-form details.more{border:0}
-form details.more summary{padding:6px 0;font:600 15px var(--sans);min-height:44px;justify-content:flex-start;gap:10px;color:var(--sun)}
-form details.more summary::after{width:24px;height:24px;background-size:10px}
-form details.more .in{display:grid;gap:14px;padding:8px 0 4px}
-form .send{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-form .send .btn{padding:0 12px}
-form .err{color:#ffb4a8;font:600 14.5px var(--sans)}
-.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
-
-/* footer */
-footer{padding:clamp(48px,6vw,80px) var(--pad) 0;overflow:clip;border-top:1px solid var(--line)}
-.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:32px}
-.fgrid h3{font:600 14px var(--sans);color:var(--soft);margin-bottom:10px}
-.fgrid ul{list-style:none;padding:0;display:grid}
-.fgrid a{text-decoration:none;display:inline-flex;min-height:44px;align-items:center}
-.fgrid a:hover{color:var(--sun)}
-.fgrid p{color:var(--soft);max-width:30ch}
-.legal{font:400 14px var(--sans);color:var(--soft);margin-top:40px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
-.bigwm{font:700 20vw/.8 var(--disp);letter-spacing:-.03em;text-align:center;margin:clamp(28px,4vw,48px) -4vw 0;color:var(--coal2);white-space:nowrap;-webkit-user-select:none;user-select:none;transform:translateY(calc((1 - var(--foot,1))*60px))}
-
-.mbar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));display:none;gap:8px;padding:8px;background:rgba(21,21,26,.78);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.14);border-radius:999px;z-index:30;transform:translateY(160%);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
-.mbar.on{transform:none}
-.mbar .btn{flex:1;min-height:48px;padding:0 6px;font-size:15px}
-
-@media(min-width:900px){
-  .hero .wrap{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:start}
-  .hero{padding-bottom:0}
-  .hero .wrap{grid-template-columns:minmax(0,6.4fr) minmax(0,5.6fr)}
-  .hero h1{font-size:clamp(46px,7.3vw,100px)}.hero h1 span{white-space:nowrap}
-  .fan{margin-top:0;height:auto;aspect-ratio:1/1.2}
-  .fan a{max-width:none;width:50%}
-  .fan a:nth-child(1){top:16%}.fan a:nth-child(2){left:25%;top:7%}.fan a:nth-child(3){left:50%;top:22%}
-  .heroText{padding-bottom:clamp(40px,6vw,84px)}
-  .workhead{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .plan-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);grid-template-rows:auto 1fr}
-  .pl-in{grid-column:1;grid-row:1}.pl-out{grid-column:1;grid-row:2}.plan-grid .phone{grid-column:2;grid-row:1/3}
-  .split{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}
-  .side{position:sticky;top:calc(var(--navh) + 28px)}
-  .plans{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
-  .calc{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
-  .contact .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
-}
-@media(max-width:1020px){.nav nav,.hcall{display:none}.burger{display:block}}
-@media(max-width:899px){
-  .nav .btn{display:none}
-  .hero .btns .btn{flex:1 1 100%}
-  .two,.row{grid-template-columns:minmax(0,1fr)}
-  .mbar{display:flex}
-  details p{padding-right:0}
-  .phone{position:relative;top:0}
-  .stage{padding-bottom:14%}
-  .stage .ph{width:27%}
-}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .js .rv,.js .hero h1 span,.js .fan a:not(:nth-child(2)){opacity:1;transform:none}
-  .js .drift{clip-path:none}
-  .fan a{transform:rotate(var(--r,0deg))}
-  .bigwm{transform:none}
-}
-/* ---- no black backgrounds (2026-11-30): pewter and white bands, deep slate for the few dark cards ---- */
-body{background:var(--pew);color:var(--ink);--bone:#0d0d10;--soft:#3b3a45;--line:#b4b4c2;--coal:#fff;--coal2:#f1f1f5;--lilac:#4a2fcf;--sun:#38384e}
-form,.plan.feat,dialog,footer,.mbar,.menu{--bone:#f3f1f8;--soft:#c4c2d2;--line:#56546a;--coal:#34324a;--coal2:#3a384c;--lilac:#c4b5fd;--sun:#ececf2;background:var(--night);color:var(--bone);color-scheme:dark}
-.btn.primary,.light .btn.primary{background:var(--night);color:#fff}
-.btn.primary:hover,.light .btn.primary:hover{background:#3d3b52}
-:is(form,.plan.feat,.mbar,.menu) .btn.primary,.light .feat .btn.primary{background:#fff;color:var(--ink)}
-:is(form,.plan.feat,.mbar,.menu) .btn.primary:hover,.light .feat .btn.primary:hover{background:#e6e6ee}
-.btn.ghost:hover,.light .btn.ghost:hover{background:var(--night);color:#fff;border-color:var(--night)}
-:is(form,.plan.feat,.mbar,.menu,dialog) .btn.ghost:hover{background:var(--bone);color:var(--ink);border-color:var(--bone)}
-.nav{background:rgba(255,255,255,.92);border-bottom-color:rgba(13,13,16,.12)}
-.menu{background:rgba(43,42,58,.97)}
-.mbar{background:rgba(43,42,58,.86)}
-.lead{color:#1d1c24}
-.fo{border-color:rgba(13,13,16,.22);background:#f6f6f9}
-.feat .fo{border-color:rgba(255,255,255,.34);background:rgba(255,255,255,.07)}
-.fan a{box-shadow:0 30px 60px -22px rgba(30,28,50,.55)}
-.shot{border-color:rgba(13,13,16,.22);box-shadow:0 40px 80px -34px rgba(30,28,50,.6)}
-.shot .bar{background:var(--night);color:#c4c2d2}
-.info p.best{background:#f6f6f9}
-dialog::backdrop{background:rgba(43,42,58,.62)}
-.chip[aria-pressed=true]{background:var(--night);color:#fff;border-color:var(--night)}
-.light .gets li em{background:var(--night);color:#fff}
-.phone{background:var(--night)}
-.steps li::before{background:var(--pew)}
-.coal .steps li::before{background:var(--coal)}
-.steps li.on::before,.coal .steps li.on::before{background:var(--purple)}
-.way:hover i{background:var(--night);color:#fff}
-form ::placeholder{color:#b5b3c2}
-form details.more summary::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M7 1v12M1 7h12' stroke='%23c4b5fd' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")}
-footer{border-top:0}
-/* all-white bands (2026-11-30): thin rules separate sections */
-.band{border-top:1px solid #e4e4eb}
-.how li{background:#f6f6f9;border-color:rgba(13,13,16,.18)}
-.light .fo{background:#f6f6f9}
-.light{--card:#f7f7fa;--paper:#f3f3f7}
-/* flowy headings: Fraunces Italic (2026-11-30). Logo, prices, numbers, buttons and menu stay upright. */
-.info h3,.plan h3,.calc h3,form h3,.steps b{font-style:italic;font-weight:500;line-height:1.25;letter-spacing:0}
-.light .feat .fo{color:var(--bone);border-color:rgba(255,255,255,.34);background:rgba(255,255,255,.07)}
-/* pay online (2026-12-01): Stripe Payment Links, no card data on this site */
-.paybox .opt{justify-content:flex-start}
-.paybox .opt span{flex:1;display:flex;flex-direction:column;line-height:1.3}
-.paybox .opt small{font-size:14px;color:var(--mute);margin-top:2px}
-.paybox .opt em{font:600 17px var(--sans);font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap}
-.paybox .opt:has(input:checked){border-color:var(--purple);box-shadow:inset 3px 0 0 var(--purple)}
-.paybox .opt input{accent-color:var(--purple)}
-.payslip .paybtn{display:flex;width:100%;margin-top:22px;white-space:normal;text-align:center}
-.payslip .lock{display:flex;gap:8px;align-items:flex-start;border-top:1px dashed var(--rule);padding-top:12px;margin-top:14px}
-.payslip .lock svg{width:16px;height:16px;flex:none;margin-top:2px;fill:none;stroke:var(--purple);stroke-width:1.6}
-#pay .paid{margin-top:20px;border-left:4px solid var(--purple);background:#f6f6f9;border-radius:10px;padding:14px 18px;max-width:62ch}
-#pay .qa a{color:inherit}
-/* ---- Best 4 restructure (2026-12-01): samples gallery, nav dropdown, get started + inquiry, intro special ---- */
-.dd{position:relative;display:flex}
-.ddb{border:0;background:none;font:400 15px var(--sans);color:var(--soft);padding:13px 10px;border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:7px;min-height:44px;position:relative}
-.ddb:hover,.ddb[aria-current]{color:var(--bone)}
-.ddb::after{content:"";position:absolute;left:10px;right:10px;bottom:6px;height:2px;background:var(--lilac);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s}
-.ddb[aria-current]::after{transform:none}
-.ddb svg{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
-.ddm{position:absolute;top:100%;left:-6px;width:300px;background:#fff;color:var(--ink);border:1px solid #dcdce4;border-radius:16px;box-shadow:0 26px 50px -22px rgba(30,28,50,.4);padding:8px;display:grid;gap:2px;visibility:hidden;opacity:0;transform:translateY(-6px);transition:opacity .2s,transform .2s,visibility 0s .2s}
-.dd:hover .ddm,.ddb[aria-expanded=true]+.ddm{visibility:visible;opacity:1;transform:none;transition:opacity .2s,transform .2s}
-html:not(.js) .dd:focus-within .ddm{visibility:visible;opacity:1;transform:none}
-.dd:hover .ddb svg,.ddb[aria-expanded=true] svg{transform:rotate(180deg)}
-.nav .ddm a{display:grid;grid-template-columns:auto 1fr;gap:0 12px;align-items:center;padding:8px 10px;border-radius:10px;color:var(--ink)}
-.nav .ddm a::after{display:none}
-.nav .ddm a:hover,.nav .ddm a:focus-visible{background:#f3f3f7}
-.ddm img{grid-row:1/3;width:32px;height:44px;object-fit:cover;object-position:top;border-radius:6px;border:1px solid #dcdce4}
-.ddm b{font:600 15px/1.2 var(--sans)}
-.ddm small{font:400 13px/1.3 var(--sans);color:#57566a}
-.nav .ddm a.all{display:block;margin-top:4px;border-top:1px solid #e4e4eb;border-radius:0 0 10px 10px;font:600 14.5px var(--sans);padding:12px 10px}
-.msub{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 0 14px;border-bottom:1px solid var(--line)}
-.msub a{text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;font:600 15px/1.25 var(--sans)}
-.msub a span{display:block;font-weight:400;font-size:13px;color:var(--soft)}
-.alt{margin-top:16px;font-size:15.5px;color:var(--soft)}
-.terms s{color:var(--soft)}
-.sbar{display:flex;align-items:center;gap:10px 14px;margin-top:30px;flex-wrap:wrap}
-.sbar label{font:600 15px var(--sans)}
-.sbar select{font:600 16px var(--sans);min-height:48px;padding:0 44px 0 14px;border:1.5px solid var(--ink);border-radius:12px;color:var(--ink);-webkit-appearance:none;appearance:none;cursor:pointer;background:#fff no-repeat right 16px center/12px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 3.5L5 7l3.5-3.5' fill='none' stroke='%230d0d10' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E")}
-.gallery{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,3vw,32px);margin-top:26px}
-.card{border:1px solid #dcdce4;border-radius:24px;padding:clamp(14px,2vw,20px) clamp(14px,2vw,20px) clamp(20px,2.4vw,26px);background:#fff;display:grid;gap:18px;align-content:start;scroll-margin-top:calc(var(--navh) + 16px);transition:border-color .3s,box-shadow .3s}
-.card:hover{border-color:#b9b9c6}
-.card.flash{border-color:var(--night);box-shadow:inset 0 0 0 1px var(--night)}
-.card .stage{padding-bottom:12%}
-.card .shot{border-radius:14px}
-.card .stage .ph{width:24%}
-.card .info{padding:0 clamp(4px,1vw,10px)}
-.card .info h3{margin:0}
-.card .info p.kind{font:600 15px var(--sans);color:var(--sun);margin:6px 0 14px}
-.card .info ul{margin:14px 0 20px}
-.card .info .btns .btn{flex:1 1 auto}
-.card .disc{font:400 13.5px/1.5 var(--sans)}
-.pscroll{max-height:calc(94dvh - 96px);overflow:auto;overscroll-behavior:contain;margin:0 auto;border-radius:10px;background:#fff;width:100%}
-.pscroll.ph-mode{width:min(390px,100%)}
-.pscroll img{width:100%;height:auto}
-.pend{position:relative;margin-top:-300px;padding:180px 24px 36px;text-align:center;display:grid;gap:8px;justify-items:center;color:#fff;background:linear-gradient(to bottom,rgba(43,42,58,0),rgba(43,42,58,.94) 48%,var(--night))}
-.pend b{font:500 clamp(24px,3vw,34px)/1.2 var(--disp);font-style:italic}
-.pend span{color:#d6d4e2;max-width:40ch}
-.pend .btn{margin-top:12px;background:#fff;color:var(--ink)}
-.dbody{background:var(--night)}
-.plan .amt .was{font:600 clamp(26px,3vw,36px)/1 var(--disp);color:var(--soft);margin-right:10px}
-form .mode{justify-self:start;border-color:var(--line)}
-form .mode button[aria-pressed=true]{background:#fff;color:var(--ink)}
-form[data-mode=ask] .m-start,form[data-mode=start] .m-ask{display:none}
-form .online{display:flex;gap:9px;align-items:flex-start;font:400 14px/1.45 var(--sans);color:var(--soft)}
-form .online svg{width:16px;height:16px;flex:none;margin-top:2px;fill:none;stroke:var(--lilac);stroke-width:1.5}
-.side .vals{margin-top:34px;grid-template-columns:minmax(0,1fr);gap:0}
-.side .vals div{padding:14px 0 16px;border-top-width:1px}
-.side .vals b{font-size:17px}
-.side .vals span{font-size:15.5px}
-@media(min-width:900px){.gallery{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-@media(min-width:1021px) and (max-width:1279px){.hcall{display:none}}
-@media(max-width:1020px){.hinq{display:none}}
-</style>
 </head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
+<body class="font-sans text-ink antialiased pb-16 md:pb-0">
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-white focus:px-4 focus:py-2 focus:rounded-lg">Skip to content</a>
 
-<header class="nav" id="hdr"><div class="wrap">
-  <a class="logo" href="#top" aria-label="Driftmark home">
-    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 5h9.5a11 11 0 010 22H7z" fill="#7c5cff"/><path d="M7 21c5 0 6-10 12-10M7 26c7 0 8-10 15-10" fill="none" stroke="#0d0d10" stroke-width="2.6" stroke-linecap="round"/></svg>
-    <span class="wm">Driftmark</span>
-  </a>
-  <nav aria-label="Main" id="mainnav"><div class="dd" id="dd"><button type="button" class="ddb" id="ddb" aria-expanded="false" aria-controls="ddm">Sample sites<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5L5 7l3.5-3.5"/></svg></button><div class="ddm" id="ddm"><a href="#sample-1" data-go="1"><img src="img/mirrorline-phone.webp" alt="" width="34" height="46" loading="lazy"><b>Sample 1</b><small>Mobile detailing</small></a><a href="#sample-2" data-go="2"><img src="img/longhand-phone.webp" alt="" width="34" height="46" loading="lazy"><b>Sample 2</b><small>Shop that ships</small></a><a href="#sample-3" data-go="3"><img src="img/larkmoor-phone.webp" alt="" width="34" height="46" loading="lazy"><b>Sample 3</b><small>Studio or professional</small></a><a href="#sample-4" data-go="4"><img src="img/hilltop-phone.webp" alt="" width="34" height="46" loading="lazy"><b>Sample 4</b><small>Auto repair</small></a><a class="all" href="#samples">See all four side by side</a></div></div><a href="#plan">Plan yours</a><a href="#pricing">Pricing</a><a href="#process">How it works</a><a href="#faq">Questions</a><a href="#pay">Pay</a></nav>
-  <a class="hcall" href="tel:+18548552155"><small>Call or text</small><span>(854) 855-2155</span></a>
-  <a class="btn ghost sm hinq" href="#start" data-mode="ask">Inquiry</a>
-  <a class="btn primary sm" href="#start" data-mode="start">Get started</a>
-  <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i><i></i></button>
-</div></header>
-<div class="menu" id="menu">
-  <a class="m" href="#samples">Sample sites <span>The Best 4</span></a>
-  <div class="msub"><a href="#sample-1" data-go="1">Sample 1<span>Mobile detailing</span></a><a href="#sample-2" data-go="2">Sample 2<span>Shop that ships</span></a><a href="#sample-3" data-go="3">Sample 3<span>Studio or professional</span></a><a href="#sample-4" data-go="4">Sample 4<span>Auto repair</span></a></div>
-  <a class="m" href="#plan">Plan yours <span>30 seconds</span></a>
-  <a class="m" href="#pricing">Pricing <span class="sp-only">$249 special</span></a>
-  <a class="m" href="#process">How it works</a>
-  <a class="m" href="#faq">Questions</a>
-  <a class="m" href="#pay">Pay online <span>Clients</span></a>
-  <div class="btns"><a class="btn ghost" href="#start" data-mode="ask">Send an inquiry</a><a class="btn primary" href="#start" data-mode="start">Get started</a></div>
-</div>
+<header class="sticky top-0 z-50 glass-nav">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-16 md:h-20 gap-4">
+      <a href="#top" class="flex items-center gap-2.5"><svg viewBox="0 0 48 48" class="w-9 h-9 shrink-0" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#06070b"/><g transform="translate(9.5 8)"><path d="M7 5h9.5a11 11 0 010 22H7z" fill="#7c5cff"/><path d="M7 21c5 0 6-10 12-10M7 26c7 0 8-10 15-10" fill="none" stroke="#06070b" stroke-width="2.6" stroke-linecap="round"/></g></svg>
+        <span><span class="font-display font-bold text-2xl tracking-tight text-ink">Driftmark</span><span class="hidden xl:inline-block text-xs font-medium text-slate-500 ml-2 border-l border-slate-300 pl-2">Southern MD and the DMV</span></span>
+      </a>
+      <nav id="mainnav" aria-label="Main" class="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-medium text-slate-600">
+        <div class="relative" id="dd">
+          <button type="button" id="ddb" aria-expanded="false" aria-controls="ddm" class="py-2 hover:text-ink transition-colors inline-flex items-center gap-1.5">Sample sites<svg class="w-3 h-3" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1.5 3.5L5 7l3.5-3.5"/></svg></button>
+          <div id="ddm" hidden class="absolute left-0 top-full mt-2 w-64 p-2 bg-white rounded-xl border border-slate-200 shadow-xl"><a href="#sample-1" class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-50"><img src="img/mirrorline-phone.webp" alt="" width="34" height="46" loading="lazy" class="w-8 h-11 object-cover object-top rounded border border-slate-200"><span><b class="block text-ink text-sm">Sample 1</b><span class="text-xs text-slate-500">Mobile detailing</span></span></a><a href="#sample-2" class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-50"><img src="img/longhand-phone.webp" alt="" width="34" height="46" loading="lazy" class="w-8 h-11 object-cover object-top rounded border border-slate-200"><span><b class="block text-ink text-sm">Sample 2</b><span class="text-xs text-slate-500">Shop that ships</span></span></a><a href="#sample-3" class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-50"><img src="img/larkmoor-phone.webp" alt="" width="34" height="46" loading="lazy" class="w-8 h-11 object-cover object-top rounded border border-slate-200"><span><b class="block text-ink text-sm">Sample 3</b><span class="text-xs text-slate-500">Studio or professional</span></span></a><a href="#sample-4" class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-50"><img src="img/hilltop-phone.webp" alt="" width="34" height="46" loading="lazy" class="w-8 h-11 object-cover object-top rounded border border-slate-200"><span><b class="block text-ink text-sm">Sample 4</b><span class="text-xs text-slate-500">Auto repair</span></span></a><a href="#samples" class="block px-3 py-2 mt-1 border-t border-slate-100 text-xs font-bold text-teal-600">See all four side by side</a></div>
+        </div>
+        <a href="#planner" class="py-2 hover:text-ink transition-colors">Site planner</a>
+        <a href="#pricing" class="py-2 hover:text-ink transition-colors">Pricing</a>
+        <a href="#how-it-works" class="py-2 hover:text-ink transition-colors">How it works</a>
+        <a href="#faq" class="py-2 hover:text-ink transition-colors">Questions</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <a href="tel:+18548552155" class="hidden lg:inline-flex items-center gap-1.5 text-sm font-semibold text-ink hover:text-teal-600 transition-colors">
+          <svg class="w-4 h-4 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>(854) 855-2155</a>
+        <a href="#start" class="hidden sm:inline-flex items-center justify-center px-4 py-2.5 text-sm font-semibold text-white bg-navy-900 hover:bg-navy-800 rounded-full shadow-sm transition-all">Get started · $249</a>
+        <button type="button" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu" class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-full border border-slate-300 text-ink"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <div id="menu" hidden class="md:hidden border-t border-slate-200 bg-white px-4 py-3 text-base font-medium text-ink max-h-[75vh] overflow-auto">
+    <a href="#samples" class="block py-2.5">Sample sites</a><a href="#sample-1" class="block py-2.5 pl-4 text-slate-600">Sample 1 · Mobile detailing</a><a href="#sample-2" class="block py-2.5 pl-4 text-slate-600">Sample 2 · Shop that ships</a><a href="#sample-3" class="block py-2.5 pl-4 text-slate-600">Sample 3 · Studio or professional</a><a href="#sample-4" class="block py-2.5 pl-4 text-slate-600">Sample 4 · Auto repair</a>
+    <a href="#planner" class="block py-2.5">Site planner</a><a href="#pricing" class="block py-2.5">Pricing</a><a href="#how-it-works" class="block py-2.5">How it works</a><a href="#faq" class="block py-2.5">Questions</a>
+    <a href="#start" class="block py-2.5 text-teal-600 font-bold">Get started</a>
+  </div>
+</header>
 
 <main id="main">
-<span id="top"></span>
+<section id="top" class="relative overflow-hidden bg-white pt-10 pb-24 lg:pt-20 lg:pb-36 border-b border-slate-200/80">
+  <svg class="drift absolute inset-x-0 bottom-0 w-full h-20 lg:h-28 pointer-events-none" viewBox="0 0 1440 260" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M-20 200c420 0 520-150 900-150 260 0 380 60 580 60" stroke="#7c5cff" stroke-width="2.5" stroke-linecap="round"/><path d="M-20 250c460 0 560-150 940-150 240 0 360 50 540 50" stroke="#c4b5fd" stroke-width="2.5" stroke-linecap="round"/></svg>
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-teal-50 border border-teal-200 text-teal-800 text-xs font-semibold"><span class="w-2 h-2 rounded-full bg-teal-500"></span>Serving DC, Maryland and Virginia · Based in Indian Head, MD</div>
+        <h1 class="font-display font-semibold text-4xl sm:text-5xl lg:text-[3.4rem] text-ink leading-[1.12] tracking-tight">Your business deserves better than a <span class="not-italic text-teal-600">plain</span> website.</h1>
+        <p class="text-lg text-slate-600 leading-relaxed max-w-2xl">Fast, customer-ready websites for local service businesses and shops. Your prices, a quote form that reaches your phone, a Google Business tune-up and your real reviews, built around your brand.</p>
+        <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+          <a href="#samples" class="inline-flex items-center justify-center px-6 py-3.5 text-base font-semibold text-white bg-navy-900 hover:bg-navy-800 rounded-full shadow-md transition-all">See the Best 4 samples<svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></a>
+          <a href="#start" data-mode="ask" class="inline-flex items-center justify-center px-6 py-3.5 text-base font-semibold text-ink bg-white hover:bg-slate-50 border border-slate-300 rounded-full shadow-sm transition-all">Send a quick inquiry</a>
+        </div>
+        <div class="pt-5 grid sm:grid-cols-3 gap-4 border-t border-slate-200/80 text-sm">
+          <div class="flex items-start gap-2.5"><svg class="w-5 h-5 text-teal-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span><strong class="text-ink">$249 launch special</strong><br><span class="text-slate-500 text-xs">One-time build (regularly $349)</span></span></div><div class="flex items-start gap-2.5"><svg class="w-5 h-5 text-teal-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span><strong class="text-ink">You own it</strong><br><span class="text-slate-500 text-xs">No contract, no lock-in</span></span></div><div class="flex items-start gap-2.5"><svg class="w-5 h-5 text-teal-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span><strong class="text-ink">Online first</strong><br><span class="text-slate-500 text-xs">In person once your job is confirmed</span></span></div>
+        </div>
+      </div>
 
-<section class="hero" id="hero">
-  <svg class="drift" viewBox="0 0 1100 520" aria-hidden="true"><path d="M-20 430C330 430 400 90 1120 90"/><path d="M-20 510C380 510 470 170 1120 170"/></svg>
-  <div class="wrap">
-    <div class="heroText">
-      <p class="where">Serving the DMV · Based in Southern Maryland</p>
-      <h1><span style="--i:0">Your business</span><span style="--i:1">deserves better</span><span style="--i:2">than a <em>plain</em></span><span style="--i:3">website.</span></h1>
-      <p class="lead">Fast, detailed websites your customers can use: prices, booking, photos and answers. Start from one of the Best 4 sample sites and it gets rebuilt around your business.</p>
-      <div class="btns"><a class="btn primary" href="#start" data-mode="start">Get started</a></div>
-      <p class="alt">Have a question first? <a class="tlink" href="#start" data-mode="ask">Send an inquiry online</a></p>
-      <ul class="terms"><li class="fo sp-only"><b>Introductory special: $249</b> <s>$349</s> to build and launch. Limited time<span class="sp-end"></span>.</li><li><b>Pick from the Best 4.</b> Four sample sites to start from, reshaped to fit you. No contract.</li><li><b>Online first.</b> Inquiries by form, text or email across DC, Maryland and Virginia. I meet in person once your job is confirmed.</li></ul>
+      <div class="lg:col-span-5">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xl p-5 sm:p-6 space-y-4">
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <div class="flex items-center justify-between px-3 py-2 bg-slate-50 border-b border-slate-200">
+              <div class="flex items-center gap-1.5" aria-hidden="true"><span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span><span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span><span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span></div>
+              <span class="text-xs text-slate-500">Sample 1 · mobile detailing</span>
+            </div>
+            <button type="button" data-prev="1" aria-label="Preview Sample 1" class="block w-full"><img src="img/mirrorline-desk.webp" alt="Sample 1, a mobile detailing site, on a desktop screen" width="1280" height="800" fetchpriority="high" class="w-full h-auto"></button>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70 flex items-center justify-between gap-3">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-teal-700">What a quote request looks like</p>
+              <p class="text-sm font-bold text-ink mt-0.5">New quote request · Full SUV detail</p>
+              <p class="text-xs text-slate-500">Sent straight to your phone by text</p>
+            </div>
+            <span class="px-2.5 py-1 text-xs font-bold bg-slate-200 text-slate-700 rounded-md shrink-0">Sample</span>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="p-3.5 rounded-xl border border-slate-200"><p class="text-xs text-slate-500">Google Business Profile</p><p class="text-sm font-bold text-ink mt-1">Tuned and linked</p><p class="text-xs text-teal-700 mt-0.5">Included in Shop Launch</p></div>
+            <div class="p-3.5 rounded-xl border border-slate-200"><p class="text-xs text-slate-500">Hosting</p><p class="text-sm font-bold text-ink mt-1">$0 a month</p><p class="text-xs text-slate-500 mt-0.5">Stays online, stays yours</p></div>
+          </div>
+          <div><p class="text-xs font-medium text-slate-500 mb-2">Built for DMV trades and shops:</p><div class="flex flex-wrap gap-1.5"><span class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded-md text-xs font-medium">Auto repair</span><span class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded-md text-xs font-medium">Mobile detailing</span><span class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded-md text-xs font-medium">Contractors</span><span class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded-md text-xs font-medium">Salons and barbers</span><span class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded-md text-xs font-medium">Landscapers</span><span class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded-md text-xs font-medium">Restaurants</span><span class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded-md text-xs font-medium">Shops that ship</span></div></div>
+        </div>
+      </div>
     </div>
-    <figure class="fan" id="fan">
-      <a href="#sample-1" data-go="1"><img src="img/mirrorline-phone.webp" alt="Phone view of Sample 1, mobile detailing" width="600" height="1298"></a>
-      <a href="#sample-2" data-go="2"><img src="img/longhand-phone.webp" alt="Phone view of Sample 2, shop that ships" width="600" height="1298" fetchpriority="high"></a>
-      <a href="#sample-3" data-go="3"><img src="img/larkmoor-phone.webp" alt="Phone view of Sample 3, studio" width="600" height="1298"></a>
-      <figcaption>Samples 1, 2 and 3. Tap one to see it.</figcaption>
-    </figure>
   </div>
 </section>
 
-<div class="ticker" aria-hidden="true"><div>
-  <span>Auto repair</span><span>Detailers</span><span>Salons</span><span>Barbers</span><span>Contractors</span><span>Restaurants</span><span>Carryouts</span><span>Landscapers</span><span>Roasters</span><span>Bakeries</span><span>Studios</span><span>Shops that ship</span>
-  <span>Auto repair</span><span>Detailers</span><span>Salons</span><span>Barbers</span><span>Contractors</span><span>Restaurants</span><span>Carryouts</span><span>Landscapers</span><span>Roasters</span><span>Bakeries</span><span>Studios</span><span>Shops that ship</span>
-</div></div>
-
-<section class="band coal" id="samples">
-  <div class="wrap">
-    <div class="workhead">
-      <h2 class="rv">The Best 4</h2>
-      <p class="sub rv" style="--d:.08s">Four sample sites to start from. Pick the one closest to your business and I rebuild it around you: your name, photos, prices, colors and the parts your customers need. Here you see a preview. The full site gets built once your job starts.</p>
+<section id="samples" class="py-16 sm:py-20 bg-white border-b border-slate-200/80">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-3xl rv">
+      <h2 class="font-display font-semibold text-3xl sm:text-4xl text-ink">The Best 4 sample sites</h2>
+      <p class="text-slate-600 mt-3 text-base leading-relaxed">Start from the layout closest to how your customers buy. Whichever you pick gets rebuilt around your business name, your photos, your prices, your colors and your service area. Here you see a preview. The full site gets built once your job starts.</p>
     </div>
-    <div class="sbar rv"><label for="sJump">Jump to a sample</label><select id="sJump"><option value="">Choose one</option><option value="1">Sample 1 · Mobile detailing</option><option value="2">Sample 2 · Shop that ships</option><option value="3">Sample 3 · Studio or professional</option><option value="4">Sample 4 · Auto repair</option></select></div>
-    <div class="gallery">
-      <article class="card rv" id="sample-1" data-n="1" data-k="mirrorline" style="--d:0.00s">
-        <div class="stage">
-          <button type="button" class="shot" data-prev aria-label="Preview Sample 1"><span class="bar">Sample 1 · preview</span><img src="img/mirrorline-desk.webp" alt="Desktop view of Sample 1, a mobile detailing site" width="1280" height="800" loading="lazy"></button>
-          <span class="ph"><img src="img/mirrorline-phone.webp" alt="" width="600" height="1298" loading="lazy"></span>
-        </div>
-        <div class="info">
-          <h3>Sample 1</h3>
-          <p class="kind">Mobile detailing</p>
-          <p class="best"><b>Best for:</b> businesses that travel to the customer and quote by the job.</p>
-          <ul><li>Quote builder that prices the job and texts it</li><li>Before and after slider</li><li>ZIP check for the service area</li></ul>
-          <div class="btns"><button type="button" class="btn ghost sm" data-prev>Preview</button><a class="btn primary sm" href="#start" data-pick="1">Start with Sample 1</a></div>
-          <p class="disc">Shown as Mirrorline Mobile Detail, a made-up business with stock photos and prices.</p>
-        </div>
-      </article>
-      <article class="card rv" id="sample-2" data-n="2" data-k="longhand" style="--d:0.08s">
-        <div class="stage">
-          <button type="button" class="shot" data-prev aria-label="Preview Sample 2"><span class="bar">Sample 2 · preview</span><img src="img/longhand-desk.webp" alt="Desktop view of Sample 2, a shop that ships site" width="1280" height="800" loading="lazy"></button>
-          <span class="ph"><img src="img/longhand-phone.webp" alt="" width="600" height="1298" loading="lazy"></span>
-        </div>
-        <div class="info">
-          <h3>Sample 2</h3>
-          <p class="kind">Shop that ships</p>
-          <p class="best"><b>Best for:</b> makers and shops that sell online and ship.</p>
-          <ul><li>Shop with filters and a bag</li><li>Subscription builder</li><li>Brew calculator with a timer</li></ul>
-          <div class="btns"><button type="button" class="btn ghost sm" data-prev>Preview</button><a class="btn primary sm" href="#start" data-pick="2">Start with Sample 2</a></div>
-          <p class="disc">Shown as Longhand Coffee Roasters, a made-up business with stock photos and prices.</p>
-        </div>
-      </article>
-      <article class="card rv" id="sample-3" data-n="3" data-k="larkmoor" style="--d:0.00s">
-        <div class="stage">
-          <button type="button" class="shot" data-prev aria-label="Preview Sample 3"><span class="bar">Sample 3 · preview</span><img src="img/larkmoor-desk.webp" alt="Desktop view of Sample 3, a studio site" width="1280" height="800" loading="lazy"></button>
-          <span class="ph"><img src="img/larkmoor-phone.webp" alt="" width="600" height="1298" loading="lazy"></span>
-        </div>
-        <div class="info">
-          <h3>Sample 3</h3>
-          <p class="kind">Studio or professional</p>
-          <p class="best"><b>Best for:</b> studios and professionals who work by appointment.</p>
-          <ul><li>Project grid with a filter and a viewer</li><li>Service tiers and a budget guide</li><li>Style quiz that ends in a palette</li></ul>
-          <div class="btns"><button type="button" class="btn ghost sm" data-prev>Preview</button><a class="btn primary sm" href="#start" data-pick="3">Start with Sample 3</a></div>
-          <p class="disc">Shown as Larkmoor Interiors, a made-up business with stock photos and prices.</p>
-        </div>
-      </article>
-      <article class="card rv" id="sample-4" data-n="4" data-k="hilltop" style="--d:0.08s">
-        <div class="stage">
-          <button type="button" class="shot" data-prev aria-label="Preview Sample 4"><span class="bar">Sample 4 · preview</span><img src="img/hilltop-desk.webp" alt="Desktop view of Sample 4, a auto repair site" width="1280" height="800" loading="lazy"></button>
-          <span class="ph"><img src="img/hilltop-phone.webp" alt="" width="600" height="1298" loading="lazy"></span>
-        </div>
-        <div class="info">
-          <h3>Sample 4</h3>
-          <p class="kind">Auto repair</p>
-          <p class="best"><b>Best for:</b> shops people call for a price before they drive over.</p>
-          <ul><li>Phone number and today's hours up top</li><li>Price list for common jobs</li><li>Quote form, service area and reviews</li></ul>
-          <div class="btns"><button type="button" class="btn ghost sm" data-prev>Preview</button><a class="btn primary sm" href="#start" data-pick="4">Start with Sample 4</a></div>
-          <p class="disc">Shown as Hilltop Auto Repair, a made-up business with stock photos and reviews.</p>
-        </div>
-      </article>
+    <div class="grid md:grid-cols-2 gap-8 mt-12">
+        <article id="sample-1" class="rv group rounded-2xl border border-slate-200 bg-[#f6f6f9] hover:border-navy-900 hover:shadow-lg transition-all overflow-hidden flex flex-col">
+          <button type="button" data-prev="1" aria-label="Preview Sample 1, mobile detailing" class="relative block w-full bg-slate-100 border-b border-slate-200 overflow-hidden">
+            <img src="img/mirrorline-desk.webp" alt="Desktop view of Sample 1, a mobile detailing site" width="1280" height="800" loading="lazy" class="w-full h-auto transition-transform duration-500 group-hover:scale-[1.03]">
+            <img src="img/mirrorline-phone.webp" alt="" width="600" height="1298" loading="lazy" class="absolute right-4 bottom-0 w-[18%] translate-y-[14%] rounded-t-xl border-4 border-navy-900 shadow-xl">
+            <span class="absolute left-4 top-4 px-3 py-1 rounded-full text-xs font-bold bg-navy-900 text-white">Sample 1</span>
+            <span class="absolute left-4 bottom-4 px-3 py-1.5 rounded-lg text-xs font-bold bg-white/95 text-ink shadow">Tap to preview</span>
+          </button>
+          <div class="p-7 grow">
+            <h3 class="font-display font-bold text-2xl text-ink">Mobile detailing and field services</h3>
+            <p class="text-sm text-slate-600 mt-2"><strong>Best for:</strong> Businesses that travel to the customer and quote by the job.</p>
+            <ul class="mt-5 space-y-2.5 text-sm text-slate-700"><li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 mt-2 rounded-full bg-teal-600 shrink-0"></span>Quote builder that prices the job and texts it</li><li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 mt-2 rounded-full bg-teal-600 shrink-0"></span>Before and after photo slider</li><li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 mt-2 rounded-full bg-teal-600 shrink-0"></span>ZIP check for your service area</li></ul>
+          </div>
+          <div class="px-7 py-4 bg-white border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+            <button type="button" data-prev="1" class="text-sm font-bold text-ink underline decoration-slate-300 underline-offset-4 hover:decoration-teal-500 py-2">Preview</button>
+            <a href="#start" data-sample="1" class="text-sm font-bold text-teal-600 hover:text-ink inline-flex items-center gap-1 py-2">Start with Sample 1 <span aria-hidden="true">&rarr;</span></a>
+          </div>
+          <p class="px-7 py-3 text-xs text-slate-500 bg-white border-t border-slate-100">Shown as Mirrorline Mobile Detail, a made-up business with stock photos and prices.</p>
+        </article>
+        <article id="sample-2" class="rv group rounded-2xl border border-slate-200 bg-[#f6f6f9] hover:border-navy-900 hover:shadow-lg transition-all overflow-hidden flex flex-col">
+          <button type="button" data-prev="2" aria-label="Preview Sample 2, shop that ships" class="relative block w-full bg-slate-100 border-b border-slate-200 overflow-hidden">
+            <img src="img/longhand-desk.webp" alt="Desktop view of Sample 2, a shop that ships site" width="1280" height="800" loading="lazy" class="w-full h-auto transition-transform duration-500 group-hover:scale-[1.03]">
+            <img src="img/longhand-phone.webp" alt="" width="600" height="1298" loading="lazy" class="absolute right-4 bottom-0 w-[18%] translate-y-[14%] rounded-t-xl border-4 border-navy-900 shadow-xl">
+            <span class="absolute left-4 top-4 px-3 py-1 rounded-full text-xs font-bold bg-navy-900 text-white">Sample 2</span>
+            <span class="absolute left-4 bottom-4 px-3 py-1.5 rounded-lg text-xs font-bold bg-white/95 text-ink shadow">Tap to preview</span>
+          </button>
+          <div class="p-7 grow">
+            <h3 class="font-display font-bold text-2xl text-ink">Shops that ship and makers</h3>
+            <p class="text-sm text-slate-600 mt-2"><strong>Best for:</strong> Makers, bakeries, roasters and shops that sell online and ship.</p>
+            <ul class="mt-5 space-y-2.5 text-sm text-slate-700"><li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 mt-2 rounded-full bg-teal-600 shrink-0"></span>Product shop with filters and a bag</li><li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 mt-2 rounded-full bg-teal-600 shrink-0"></span>Subscription builder</li><li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 mt-2 rounded-full bg-teal-600 shrink-0"></span>A helper tool of your own, like a brew calculator</li></ul>
+          </div>
+          <div class="px-7 py-4 bg-white border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+            <button type="button" data-prev="2" class="text-sm font-bold text-ink underline decoration-slate-300 underline-offset-4 hover:decoration-teal-500 py-2">Preview</button>
+            <a href="#start" data-sample="2" class="text-sm font-bold text-teal-600 hover:text-ink inline-flex items-center gap-1 py-2">Start with Sample 2 <span aria-hidden="true">&rarr;</span></a>
+          </div>
+          <p class="px-7 py-3 text-xs text-slate-500 bg-white border-t border-slate-100">Shown as Longhand Coffee Roasters, a made-up business with stock photos and prices.</p>
+        </article>
+        <article id="sample-3" class="rv group rounded-2xl border border-slate-200 bg-[#f6f6f9] hover:border-navy-900 hover:shadow-lg transition-all overflow-hidden flex flex-col">
+          <button type="button" data-prev="3" aria-label="Preview Sample 3, studio or professional" class="relative block w-full bg-slate-100 border-b border-slate-200 overflow-hidden">
+            <img src="img/larkmoor-desk.webp" alt="Desktop view of Sample 3, a studio or professional site" width="1280" height="800" loading="lazy" class="w-full h-auto transition-transform duration-500 group-hover:scale-[1.03]">
+            <img src="img/larkmoor-phone.webp" alt="" width="600" height="1298" loading="lazy" class="absolute right-4 bottom-0 w-[18%] translate-y-[14%] rounded-t-xl border-4 border-navy-900 shadow-xl">
+            <span class="absolute left-4 top-4 px-3 py-1 rounded-full text-xs font-bold bg-navy-900 text-white">Sample 3</span>
+            <span class="absolute left-4 bottom-4 px-3 py-1.5 rounded-lg text-xs font-bold bg-white/95 text-ink shadow">Tap to preview</span>
+          </button>
+          <div class="p-7 grow">
+            <h3 class="font-display font-bold text-2xl text-ink">Studio, salon or professional</h3>
+            <p class="text-sm text-slate-600 mt-2"><strong>Best for:</strong> Studios, salons, designers and consultants who work by appointment.</p>
+            <ul class="mt-5 space-y-2.5 text-sm text-slate-700"><li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 mt-2 rounded-full bg-teal-600 shrink-0"></span>Project grid with a filter and a full-screen viewer</li><li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 mt-2 rounded-full bg-teal-600 shrink-0"></span>Service tiers and a budget guide</li><li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 mt-2 rounded-full bg-teal-600 shrink-0"></span>Short quiz that helps a client pick a direction</li></ul>
+          </div>
+          <div class="px-7 py-4 bg-white border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+            <button type="button" data-prev="3" class="text-sm font-bold text-ink underline decoration-slate-300 underline-offset-4 hover:decoration-teal-500 py-2">Preview</button>
+            <a href="#start" data-sample="3" class="text-sm font-bold text-teal-600 hover:text-ink inline-flex items-center gap-1 py-2">Start with Sample 3 <span aria-hidden="true">&rarr;</span></a>
+          </div>
+          <p class="px-7 py-3 text-xs text-slate-500 bg-white border-t border-slate-100">Shown as Larkmoor Interiors, a made-up business with stock photos and prices.</p>
+        </article>
+        <article id="sample-4" class="rv group rounded-2xl border border-slate-200 bg-[#f6f6f9] hover:border-navy-900 hover:shadow-lg transition-all overflow-hidden flex flex-col">
+          <button type="button" data-prev="4" aria-label="Preview Sample 4, auto repair" class="relative block w-full bg-slate-100 border-b border-slate-200 overflow-hidden">
+            <img src="img/hilltop-desk.webp" alt="Desktop view of Sample 4, a auto repair site" width="1280" height="800" loading="lazy" class="w-full h-auto transition-transform duration-500 group-hover:scale-[1.03]">
+            <img src="img/hilltop-phone.webp" alt="" width="600" height="1298" loading="lazy" class="absolute right-4 bottom-0 w-[18%] translate-y-[14%] rounded-t-xl border-4 border-navy-900 shadow-xl">
+            <span class="absolute left-4 top-4 px-3 py-1 rounded-full text-xs font-bold bg-navy-900 text-white">Sample 4</span>
+            <span class="absolute left-4 bottom-4 px-3 py-1.5 rounded-lg text-xs font-bold bg-white/95 text-ink shadow">Tap to preview</span>
+          </button>
+          <div class="p-7 grow">
+            <h3 class="font-display font-bold text-2xl text-ink">Auto repair and walk-in shops</h3>
+            <p class="text-sm text-slate-600 mt-2"><strong>Best for:</strong> Shops people call for a price and hours before they drive over.</p>
+            <ul class="mt-5 space-y-2.5 text-sm text-slate-700"><li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 mt-2 rounded-full bg-teal-600 shrink-0"></span>Tap-to-call number and today's hours up top</li><li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 mt-2 rounded-full bg-teal-600 shrink-0"></span>Price list for common jobs</li><li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 mt-2 rounded-full bg-teal-600 shrink-0"></span>Quote form, service area map and your Google reviews</li></ul>
+          </div>
+          <div class="px-7 py-4 bg-white border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+            <button type="button" data-prev="4" class="text-sm font-bold text-ink underline decoration-slate-300 underline-offset-4 hover:decoration-teal-500 py-2">Preview</button>
+            <a href="#start" data-sample="4" class="text-sm font-bold text-teal-600 hover:text-ink inline-flex items-center gap-1 py-2">Start with Sample 4 <span aria-hidden="true">&rarr;</span></a>
+          </div>
+          <p class="px-7 py-3 text-xs text-slate-500 bg-white border-t border-slate-100">Shown as Hilltop Auto Repair, a made-up business with stock photos and reviews.</p>
+        </article>
     </div>
-    <p class="note">Don't see your kind of business? Any of the four can be reshaped for salons, barbers, contractors, restaurants, landscapers and shops that sell online. <a class="tlink" href="#plan">Plan yours below</a>.</p>
+    <p class="mt-10 text-sm text-slate-600 rv"><strong class="text-ink">Don't see your kind of business?</strong> Any of the four can be reshaped for salons, barbers, contractors, restaurants, landscapers and shops that sell online. <a href="#planner" class="font-bold text-teal-600 underline underline-offset-4">Plan yours below</a>.</p>
   </div>
 </section>
 
-<dialog id="prev" aria-labelledby="prevName">
-  <div class="dhead">
-    <b id="prevName">Sample 1<small>Preview</small></b>
-    <div class="seg" role="group" aria-label="Preview size"><button type="button" data-m="phone" aria-pressed="false">Phone</button><button type="button" data-m="desk" aria-pressed="true">Desktop</button></div>
-    <button class="x" id="prevX" aria-label="Close">×</button>
+<dialog id="prev" aria-labelledby="ptitle" class="w-[min(1100px,94vw)] max-w-none h-[90vh] p-0 rounded-2xl overflow-hidden bg-white shadow-2xl">
+  <div class="flex flex-col h-[90vh]">
+    <div class="flex items-center justify-between gap-3 px-4 sm:px-6 py-3 border-b border-slate-200">
+      <h2 id="ptitle" class="font-display font-bold text-ink text-base sm:text-lg">Sample 1 preview</h2>
+      <div class="flex items-center gap-2">
+        <div class="inline-flex rounded-lg border border-slate-300 overflow-hidden text-xs font-bold" role="group" aria-label="Screen size">
+          <button type="button" data-view="phone" aria-pressed="false" class="px-3 py-2.5 aria-pressed:bg-navy-900 aria-pressed:text-white">Phone</button>
+          <button type="button" data-view="desk" aria-pressed="true" class="px-3 py-2.5 aria-pressed:bg-navy-900 aria-pressed:text-white">Desktop</button>
+        </div>
+        <button type="button" id="pclose" aria-label="Close preview" class="w-11 h-11 rounded-lg border border-slate-300 text-xl text-ink">&times;</button>
+      </div>
+    </div>
+    <div id="pscroll" class="grow overflow-y-auto bg-slate-100 p-3 sm:p-6" tabindex="0">
+      <img id="pimg" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="1280" height="3400" class="mx-auto h-auto rounded-lg shadow border border-slate-200">
+      <div class="max-w-xl mx-auto text-center py-8">
+        <p class="text-sm text-slate-600">That's the preview. The full site is built for your business, with your name, photos and prices, once your job starts.</p>
+        <a href="#start" id="pstart" class="mt-4 inline-flex items-center justify-center px-5 py-3 text-sm font-bold text-white bg-navy-900 hover:bg-navy-800 rounded-full transition-colors">Start with Sample 1</a>
+      </div>
+    </div>
   </div>
-  <div class="dbody"><div class="pscroll" id="pscroll" tabindex="0" aria-label="Scrolling preview">
-    <img id="pimg" src="img/mirrorline-desk-preview.webp" alt="" width="1280" height="3400">
-    <div class="pend"><b>That's the preview.</b><span>The full site is built for your business, with your name, photos and prices, once your job starts.</span><a class="btn primary" id="pStart" href="#start" data-pick="1">Start with Sample 1</a></div>
-  </div></div>
 </dialog>
 
-<section class="band light" id="plan">
-  <div class="wrap">
-    <h2 class="rv">What would yours have on it?</h2>
-    <p class="sub rv" style="--d:.08s">Every business gets asked different questions, so every site gets different parts. Type your business name and pick what you do. You get a rough sketch and the plan I would start from.</p>
-    <noscript><p class="sub">The planner needs JavaScript. You can still <a class="tlink" href="#start">send an inquiry</a>.</p></noscript>
-    <div class="plan-grid" id="planner" hidden>
-      <div class="pl-in rv">
-        <div class="two">
-          <label class="fld">Your business name<input id="plName" maxlength="34" placeholder="Your Business" autocomplete="organization"></label>
-          <label class="fld">Town<input id="plTown" maxlength="24" placeholder="Waldorf" autocomplete="address-level2"></label>
-        </div>
-        <div class="fld" role="group" aria-labelledby="plT"><span id="plT">What kind of business?</span>
-          <div class="chips" id="plTypes"></div>
+<section id="planner" class="py-16 sm:py-20 bg-white border-b border-slate-200/80">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center bg-navy-900 text-white rounded-[22px] p-6 sm:p-10 lg:p-14">
+      <div class="lg:col-span-5 space-y-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-teal-400">30-second site planner</span>
+        <h2 class="font-display font-semibold text-3xl sm:text-4xl">What would yours have on it?</h2>
+        <p class="text-slate-300 text-sm leading-relaxed">Every business gets asked different questions, so every site gets different sections. Type your business in to see what your customers look for and which sample fits best.</p>
+        <div class="space-y-4 pt-2">
+          <div><label for="planBizName" class="block text-xs font-semibold text-slate-300 mb-1.5">Your business name</label><input type="text" id="planBizName" autocomplete="organization" placeholder="Southern MD Pressure Washing" class="w-full px-4 py-3 rounded-xl bg-navy-800 border border-slate-600 text-white placeholder-slate-400 text-base sm:text-sm focus:outline-none focus:border-teal-400"></div>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-3">
+            <div><label for="planTown" class="block text-xs font-semibold text-slate-300 mb-1.5">Town or area</label><input type="text" id="planTown" placeholder="Waldorf, MD" class="w-full px-4 py-3 rounded-xl bg-navy-800 border border-slate-600 text-white placeholder-slate-400 text-base sm:text-sm focus:outline-none focus:border-teal-400"></div>
+            <div><label for="planType" class="block text-xs font-semibold text-slate-300 mb-1.5">Business type</label>
+              <select id="planType" class="w-full px-4 py-3 rounded-xl bg-navy-800 border border-slate-600 text-white placeholder-slate-400 text-base sm:text-sm focus:outline-none focus:border-teal-400"><option value="mobile">Mobile service or detailing</option><option value="auto">Auto repair or walk-in shop</option><option value="contractor">Contractor or home services</option><option value="studio">Salon, barber or studio</option><option value="food">Restaurant or carryout</option><option value="shop">Shop that ships or bakery</option></select></div>
+          </div>
         </div>
       </div>
-      <div class="phone rv" style="--d:.12s" aria-hidden="true"><div class="scr" id="scr">
-        <div class="top"><b id="scName">Your Business</b><i></i></div>
-        <div class="hero2"><small id="scKind"></small><div class="nm" id="scBig">Your Business</div><p class="ln" id="scLine"></p><span class="act" id="scAct"></span></div>
-        <div class="blocks" id="scBlocks"></div>
-      </div></div>
-      <div class="pl-out rv" aria-live="polite">
-          <div><h3>Your customers ask</h3><ul class="asks" id="plAsks"></ul></div>
-          <div><h3>So your site gets</h3><ul class="gets" id="plGets"></ul></div>
-          <div class="btns"><button class="btn primary" type="button" id="plSend">Start with this plan</button></div>
-          <p class="pl-note">This is a rough sketch of the plan, not your design. Your real site starts from the sample you pick and is built around your own name, photos, prices and colors.</p>
+      <div class="lg:col-span-7">
+        <div class="bg-white text-ink rounded-2xl p-6 sm:p-8 shadow-2xl" aria-live="polite">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-5 border-b border-slate-200">
+            <div><span class="text-xs font-bold uppercase tracking-wider text-teal-700">Your site plan</span><h3 id="outBizTitle" class="font-display font-semibold text-2xl text-ink mt-0.5 break-words">Your business</h3></div>
+            <span id="outRecommendedSample" class="px-3 py-1.5 rounded-lg bg-teal-50 text-teal-800 border border-teal-200 text-xs font-bold">Closest fit: Sample 1 · Mobile detailing</span>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-6 py-6">
+            <div><h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">What your customers ask</h4><ul id="outQuestions" class="space-y-2.5 text-sm text-slate-700 font-medium"><li>"Do you come out to my ZIP code?"</li><li>"How much is a full detail?"</li><li>"Can I see before and after photos?"</li></ul></div>
+            <div><h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">So your site gets</h4><ul id="outFeatures" class="space-y-2.5 text-sm text-ink font-semibold"><li class="flex items-start gap-2"><span class="text-teal-600" aria-hidden="true">&#10003;</span>ZIP check for your service area</li><li class="flex items-start gap-2"><span class="text-teal-600" aria-hidden="true">&#10003;</span>Quote builder that prices the job</li><li class="flex items-start gap-2"><span class="text-teal-600" aria-hidden="true">&#10003;</span>Before and after photo slider</li></ul></div>
+          </div>
+          <div class="pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <p class="text-xs text-slate-500">A rough plan only. Your real site is built with your photos and colors.</p>
+            <a href="#start" id="usePlan" class="inline-flex items-center justify-center px-5 py-3 text-sm font-bold text-white bg-navy-900 hover:bg-navy-800 rounded-full transition-colors shrink-0">Use this plan <span class="ml-1" aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="band" id="services">
-  <div class="wrap split">
-    <div class="side"><h2 class="rv">What you get</h2><p class="sub rv" style="--d:.08s">I set it all up and keep it running. You do not need to learn any software.</p><div class="vals"><div class="rv"><b>No fake reviews, no ranking promises</b><span>Your real Google reviews only. Nobody can honestly guarantee the top spot.</span></div><div class="rv"><b>Built for phones first</b><span>Most people find a business on their phone, so that is where every site gets designed.</span></div><div class="rv"><b>Yours to keep</b><span>Your domain, photos and content stay in your name.</span></div></div></div>
-    <ol class="svc">
-      <li class="rv"><h3>Your website</h3><p>Your services, prices, hours, photos and reviews on one fast site, built for phones first.</p><span class="inc">Included in Shop Launch</span></li>
-      <li class="rv"><h3>Quote requests to your phone</h3><p>Customers fill in a short form. You get what they need and their number by text or email.</p><span class="inc">Included in Shop Launch</span></li>
-      <li class="rv"><h3>Google Business Profile tune-up</h3><p>Hours, services, photos and your website link set up right, so people nearby can find you and call.</p><span class="inc">Included in Shop Launch</span></li>
-      <li class="rv"><h3>Updates on request</h3><p>New prices, holiday hours, new photos. Text me and I change it.</p><span class="inc">Included in Shop Care</span></li>
-      <li class="rv"><h3>Review requests</h3><p>A simple way to ask every customer for a Google review. No incentives, no fake reviews.</p><span class="inc">Included in Shop Care</span></li>
+<section id="included" class="py-16 sm:py-20 bg-white border-b border-slate-200/80">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl rv">
+      <h2 class="font-display font-semibold text-3xl sm:text-4xl text-ink">Built to win local customers</h2>
+      <p class="text-slate-600 mt-3 text-base">No jargon, no retainer and no empty SEO promises.</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6 mt-10">
+        <div class="rv bg-white p-7 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="w-11 h-11 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center mb-4"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg></div>
+          <h3 class="font-sans font-semibold text-lg text-ink">Built for phones first</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">Most of your customers will find you on a phone. Every button, price list and tap-to-call bar is sized for a thumb and loads fast.</p>
+        </div>
+        <div class="rv bg-white p-7 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="w-11 h-11 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center mb-4"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div>
+          <h3 class="font-sans font-semibold text-lg text-ink">Yours to keep</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">Your domain is registered in your name, and your photos and words stay yours. Hosting is included, with no monthly fee to keep the site online.</p>
+        </div>
+        <div class="rv bg-white p-7 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="w-11 h-11 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center mb-4"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg></div>
+          <h3 class="font-sans font-semibold text-lg text-ink">No fake reviews, no ranking promises</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">Only your real Google reviews go on your site. Your Google Business Profile gets set up correctly so people searching for a business like yours can find you.</p>
+        </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="py-16 sm:py-20 bg-white border-b border-slate-200/80">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-3xl rv">
+      <h2 class="font-display font-semibold text-3xl sm:text-4xl text-ink">Two simple options. Only one is required.</h2>
+      <p class="text-slate-600 mt-3 text-base">Pay once to launch your site and keep it online. Add monthly upkeep only if you want someone else to handle the updates.</p>
+    </div>
+    <div class="grid lg:grid-cols-3 gap-8 mt-12 items-start">
+      <div class="rv rounded-2xl border-2 border-navy-900 bg-white p-7 sm:p-8 shadow-lg relative">
+        <span class="absolute -top-3.5 left-6 px-3 py-1 bg-navy-900 text-white font-semibold text-xs uppercase tracking-wider rounded-full">Introductory special</span>
+        <h3 class="font-display font-bold text-2xl text-ink">Shop Launch</h3>
+        <p class="text-sm text-slate-500 mt-1">The build, the launch and a Google tune-up</p>
+        <div class="mt-6 flex items-baseline gap-2.5"><span class="font-display font-semibold text-4xl text-ink">$249</span><span class="text-lg text-slate-500"><span class="sr-only">regularly </span><s>$349</s></span><span class="text-xs font-semibold text-slate-500">one time</span></div>
+        <p class="text-xs text-teal-700 font-medium mt-1">For a limited time. Half to start, half at launch.</p>
+        <ul class="mt-6 space-y-3 text-sm text-slate-700 border-t border-slate-100 pt-6"><li class="flex items-start gap-2.5"><span class="text-teal-600 font-bold" aria-hidden="true">&#10003;</span><span>Mobile-first site with your services, prices, hours and photos</span></li><li class="flex items-start gap-2.5"><span class="text-teal-600 font-bold" aria-hidden="true">&#10003;</span><span>Tap-to-call button and a quote form that sends requests to your phone</span></li><li class="flex items-start gap-2.5"><span class="text-teal-600 font-bold" aria-hidden="true">&#10003;</span><span>Service area map and your real Google reviews</span></li><li class="flex items-start gap-2.5"><span class="text-teal-600 font-bold" aria-hidden="true">&#10003;</span><span>Google Business Profile tune-up</span></li><li class="flex items-start gap-2.5"><span class="text-teal-600 font-bold" aria-hidden="true">&#10003;</span><span>Hosting included. No monthly fee to stay online</span></li><li class="flex items-start gap-2.5"><span class="text-teal-600 font-bold" aria-hidden="true">&#10003;</span><span>Fixes and small changes for 30 days after launch</span></li></ul>
+        <a href="#start" class="mt-8 w-full inline-flex items-center justify-center px-5 py-3.5 text-sm font-bold text-white bg-navy-900 hover:bg-navy-800 rounded-full transition-colors">Get started <span class="ml-1" aria-hidden="true">&rarr;</span></a>
+      </div>
+      <div class="rv rounded-2xl border border-slate-200 bg-[#f6f6f9] p-7 sm:p-8">
+        <span class="inline-block px-3 py-1 bg-slate-200 text-slate-700 font-bold text-xs uppercase tracking-wider rounded-full mb-3">Optional</span>
+        <h3 class="font-display font-bold text-2xl text-ink">Shop Care</h3>
+        <p class="text-sm text-slate-500 mt-1">Updates done for you and Google profile upkeep</p>
+        <div class="mt-6 flex items-baseline gap-2"><span class="font-display font-semibold text-4xl text-ink">$79</span><span class="text-xs font-semibold text-slate-500">a month</span></div>
+        <p class="text-xs text-slate-500 mt-1">Month to month. Cancel any time and your site stays online.</p>
+        <ul class="mt-6 space-y-3 text-sm text-slate-700 border-t border-slate-200 pt-6"><li class="flex items-start gap-2.5"><span class="text-teal-600 font-bold" aria-hidden="true">&#10003;</span><span>Changes whenever you text: prices, hours, holiday closures, photos</span></li><li class="flex items-start gap-2.5"><span class="text-teal-600 font-bold" aria-hidden="true">&#10003;</span><span>Google Business Profile kept current</span></li><li class="flex items-start gap-2.5"><span class="text-teal-600 font-bold" aria-hidden="true">&#10003;</span><span>A simple way to ask every real customer for a Google review</span></li><li class="flex items-start gap-2.5"><span class="text-teal-600 font-bold" aria-hidden="true">&#10003;</span><span>One-page report each month: what changed, quote requests, new reviews</span></li><li class="flex items-start gap-2.5"><span class="text-teal-600 font-bold" aria-hidden="true">&#10003;</span><span>Domain handling included (normally $25 a year)</span></li></ul>
+        <a href="#start" data-mode="ask" class="mt-8 w-full inline-flex items-center justify-center px-5 py-3.5 text-sm font-bold text-ink bg-white border border-slate-300 hover:border-navy-900 rounded-full transition-colors">Ask about Shop Care</a>
+      </div>
+      <form id="calc" class="rv rounded-2xl border border-slate-200 bg-slate-50 p-7 space-y-5" onsubmit="return false">
+        <h3 class="font-sans font-semibold text-lg text-ink">First-year cost estimator</h3>
+        <fieldset class="space-y-3 text-sm"><legend class="font-semibold text-slate-700 text-xs uppercase tracking-wider mb-3">1. Domain name</legend>
+          <label class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer"><input type="radio" name="domainOpt" value="self" checked class="accent-teal-600 w-4 h-4"><span>I buy and renew my own domain</span></label>
+          <label class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer"><input type="radio" name="domainOpt" value="managed" class="accent-teal-600 w-4 h-4"><span>Driftmark handles it ($25 a year)</span></label>
+        </fieldset>
+        <fieldset class="space-y-3 text-sm"><legend class="font-semibold text-slate-700 text-xs uppercase tracking-wider mb-3">2. After launch</legend>
+          <label class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer"><input type="radio" name="careOpt" value="none" checked class="accent-teal-600 w-4 h-4"><span>Launch only ($0 a month)</span></label>
+          <label class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer"><input type="radio" name="careOpt" value="care" class="accent-teal-600 w-4 h-4"><span>Add Shop Care ($79 a month)</span></label>
+        </fieldset>
+        <div class="bg-navy-900 text-white rounded-xl p-5 space-y-2" aria-live="polite">
+          <div class="flex justify-between text-xs text-slate-300"><span>Shop Launch, one time</span><span>$249</span></div>
+          <div class="flex justify-between text-xs text-slate-300"><span>Shop Care, each month</span><span id="estCare">Not added</span></div>
+          <div class="flex justify-between text-xs text-slate-300"><span>Domain</span><span id="estDomain">You cover its cost</span></div>
+          <div class="border-t border-slate-600 pt-2 mt-2 flex justify-between items-baseline"><span class="text-sm font-semibold">First 12 months</span><span id="estTotal" class="font-display font-semibold text-2xl text-teal-400">$249</span></div>
+          <p id="estNote" class="text-xs text-slate-300">Plus the cost of your own domain.</p>
+        </div>
+      </form>
+    </div>
+    <p class="mt-8 text-sm text-slate-600 max-w-3xl rv"><strong class="text-ink">Not included:</strong> your domain name (you cover its cost and it is registered in your name), changes after the first 30 days (that is what Shop Care is for), paid ads, logo design, photo shoots, and any promise about Google rankings.</p>
+  </div>
+</section>
+
+<section id="how-it-works" class="py-16 sm:py-20 bg-white border-b border-slate-200/80">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl rv">
+      <h2 class="font-display font-semibold text-3xl sm:text-4xl text-ink">From sample to live in four steps</h2>
+      <p class="text-slate-600 mt-3 text-base">All online until your job is confirmed.</p>
+    </div>
+    <ol class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-10">
+        <li class="rv bg-white p-6 rounded-2xl border border-slate-200">
+          <span class="inline-flex w-8 h-8 rounded-lg bg-navy-900 text-white font-bold text-sm items-center justify-center mb-4">1</span>
+          <h3 class="font-sans font-semibold text-lg text-ink">Pick a sample</h3>
+          <p class="text-sm text-slate-600 mt-2">Choose the one of the Best 4 closest to your business, or say you're not sure and I suggest one.</p>
+        </li>
+        <li class="rv bg-white p-6 rounded-2xl border border-slate-200">
+          <span class="inline-flex w-8 h-8 rounded-lg bg-navy-900 text-white font-bold text-sm items-center justify-center mb-4">2</span>
+          <h3 class="font-sans font-semibold text-lg text-ink">Send your details online</h3>
+          <p class="text-sm text-slate-600 mt-2">Use the form, a text or an email. I confirm the job and the price in writing within a day.</p>
+        </li>
+        <li class="rv bg-white p-6 rounded-2xl border border-slate-200">
+          <span class="inline-flex w-8 h-8 rounded-lg bg-navy-900 text-white font-bold text-sm items-center justify-center mb-4">3</span>
+          <h3 class="font-sans font-semibold text-lg text-ink">Deposit, then I build</h3>
+          <p class="text-sm text-slate-600 mt-2">Half starts the work. Now that the job is confirmed, we can meet in person if it helps. Cancel before you see the first version and the deposit comes back in full.</p>
+        </li>
+        <li class="rv bg-white p-6 rounded-2xl border border-slate-200">
+          <span class="inline-flex w-8 h-8 rounded-lg bg-navy-900 text-white font-bold text-sm items-center justify-center mb-4">4</span>
+          <h3 class="font-sans font-semibold text-lg text-ink">Look it over, then launch</h3>
+          <p class="text-sm text-slate-600 mt-2">You approve the final site and pay the balance. It goes live, I update your Google profile, and requests start reaching your phone.</p>
+        </li>
     </ol>
   </div>
 </section>
 
-<section class="band light" id="pricing">
-  <div class="wrap">
-    <h2 class="rv">What it costs</h2>
-    <p class="sub rv" style="--d:.08s">Two things, and you only need the first. Shop Launch gets your site built and online for one payment. Shop Care is optional monthly upkeep after that.</p>
-    <div class="plans">
-      <article class="plan feat rv">
-        <h3>Shop Launch <span class="tag">Start here</span></h3>
-        <div class="amt"><b class="lp">$249</b><s class="was sp-only">$349</s>one time</div>
-        <p class="fo sp-only"><b>Introductory special.</b> $249 instead of $349 for a limited time<span class="sp-end"></span>. Same site, same 30 days of fixes.</p>
-        <p class="txt">I build your business a website and put it online.</p>
-        <p class="who">For a business with no website, or one that is out of date.</p>
-        <h4>What you get</h4>
-        <ul><li>One mobile-first website with your services, prices, hours, photos and reviews</li><li>Tap-to-call button and a quote form that sends requests to your phone</li><li>Service area and map</li><li>Google Business Profile tune-up: hours, services, photos and your website link</li><li>Set up on your own domain name</li><li>Hosting included. No monthly fee to keep the site online</li><li>Fixes and small changes for 30 days after launch</li></ul>
-        <h4>Not included</h4>
-        <ul class="not"><li>Your domain name. You cover its cost, and it is registered in your name</li><li>Changes after the first 30 days (that is what Shop Care is for)</li><li>Paid ads, logo design or photo shoots</li><li>Any promise about Google rankings</li></ul>
-        <a class="btn primary" href="#start" data-mode="start">Get started</a>
-      </article>
-      <article class="plan rv" style="--d:.1s">
-        <h3>Shop Care</h3>
-        <div class="amt"><b>$79</b>per month, optional</div>
-        <p class="txt">I keep the site and your Google profile up to date so you never have to touch them.</p>
-        <p class="who">For a business that already has its Driftmark site and wants it kept current.</p>
-        <p class="value">That is about $2.60 a day. A wrong holiday hour or an old price on Google can cost you a customer. I keep those right, so the site is one thing you never have to think about.</p>
-        <h4>What you get</h4>
-        <ul><li>Changes whenever you text me: prices, hours, holiday closures, photos, services</li><li>Google Business Profile kept current</li><li>A simple way to ask every real customer for a Google review</li><li>One-page report each month: what changed, quote requests and new reviews</li><li>Domain handling included (normally $25 a year)</li></ul>
-        <h4>Not included</h4>
-        <ul class="not"><li>A full redesign or a second website</li><li>Paid ads</li><li>Any promise about Google rankings</li></ul>
-        <p class="fineprint">Month to month. Cancel any time and your site stays online and stays yours.</p>
-        <a class="btn ghost" href="#start" data-mode="ask">Ask about Shop Care</a>
-      </article>
-    </div>
-
-    <div class="calc rv" id="calc" hidden>
-      <div>
-        <h3>Add it up</h3>
-                <fieldset><legend>Your domain name</legend>
-          <label class="opt"><input type="radio" name="cDom" value="own" checked>I buy and renew my own domain</label>
-          <label class="opt"><input type="radio" name="cDom" value="tru">Driftmark handles it for me ($25 a year)</label>
-        </fieldset>
-        <fieldset><legend>After launch</legend>
-          <label class="opt"><input type="radio" name="cCare" value="0" checked>Launch only. The site stays online</label>
-          <label class="opt"><input type="radio" name="cCare" value="1">Add Shop Care ($79 a month)</label>
-        </fieldset>
-      </div>
-      <div class="rcpt" aria-live="polite">
-        <h4><span>Driftmark</span><span>Your estimate</span></h4>
-        <dl>
-          <div><dt>Shop Launch, once</dt><dd id="rL">$249</dd></div>
-          <div><dt>Shop Care, each month</dt><dd id="rC">Not added</dd></div>
-          <div><dt>Domain handling, each year</dt><dd id="rD">You handle it</dd></div>
-          <div class="tot"><dt>First 12 months</dt><dd id="rT">$249</dd></div>
-        </dl>
-        <p id="rN">Your domain is separate. You cover its cost and it is registered in your name.</p>
-      </div>
-    </div>
-
-    <dl class="qa"><div><dt>Launch only?</dt><dd>That works. You pay <span class="lp">$249</span> once<span class="sp-only"> while the introductory special runs ($349 after)</span> plus the cost of your own domain, and the site stays online.</dd></div><div><dt>After day 30 without Shop Care?</dt><dd>Nothing changes and nothing is switched off. If you need an update later, text me and I quote it before I touch anything.</dd></div><div><dt>Rather not deal with the domain?</dt><dd>I register and renew it for you, in your name, for a flat $25 a year. It is free while you are on Shop Care.</dd></div><div><dt>Want Shop Care later?</dt><dd>Add it or drop it any month.</dd></div></dl>
-  </div>
-</section>
-
-<section class="band coal" id="process">
-  <div class="wrap split">
-    <div class="side"><h2 class="rv">How it works</h2><p class="sub rv" style="--d:.08s">Four steps, all online until your job is confirmed.</p></div>
-    <ol class="steps" id="steps">
-      <span class="rail" aria-hidden="true"><i></i></span>
-      <li><small>Step 1</small><b>Pick a sample.</b><span>Choose the one of the Best 4 closest to what you want, or tell me you're not sure and I suggest one.</span></li>
-      <li><small>Step 2</small><b>Send your details online.</b><span>Use the form, a text or an email. I confirm the job and the price in writing within a day.</span></li>
-      <li><small>Step 3</small><b>Deposit, then I build.</b><span>Half starts the work. Now that the job is confirmed, we can meet in person if it helps.</span></li>
-      <li><small>Step 4</small><b>Look it over, then launch.</b><span>You approve the final site. It goes live, I update your Google profile, and requests start reaching your phone.</span></li>
-    </ol>
-  </div>
-</section>
-
-<section class="band light" id="pay">
-  <div class="wrap">
-    <h2 class="rv">Pay online</h2>
-    <p class="sub rv" style="--d:.08s">For businesses whose job is confirmed. Pick what you are paying for, then finish on Stripe's secure checkout page. Your card number is typed on Stripe, never on this site, and Stripe emails you a receipt.</p>
-    <p class="paid" id="paidNote" role="status" hidden><b>Payment received. Thank you.</b> Stripe has emailed your receipt. You get a text within a day about next steps.</p>
-    <div class="calc paybox rv" id="payBox">
-      <div>
-        <h3>What are you paying for?</h3>
-        <fieldset><legend>Your site</legend>
-          <label class="opt"><input type="radio" name="pItem" value="dep" checked><span>Deposit to start <small>Half the package. Paid once you say go.</small></span><em class="pp" data-p="dep">$125</em></label>
-          <label class="opt"><input type="radio" name="pItem" value="bal"><span>Balance at launch <small>The other half, the day your site goes live.</small></span><em class="pp" data-p="bal">$124</em></label>
-        </fieldset>
-                <fieldset><legend>After launch</legend>
-          <label class="opt"><input type="radio" name="pItem" value="care"><span>Shop Care <small>Monthly, billed automatically. Cancel any time.</small></span><em>$79/mo</em></label>
-          <label class="opt"><input type="radio" name="pItem" value="dom"><span>Domain handling <small>I register and renew it in your name. Free on Shop Care.</small></span><em>$25/yr</em></label>
-        </fieldset>
-      </div>
-      <div class="rcpt payslip" aria-live="polite">
-        <h4><span>Driftmark</span><span>Checkout</span></h4>
-        <dl>
-          <div><dt>Paying for</dt><dd id="pFor">Shop Launch deposit</dd></div>
-          <div><dt id="pTotL">Package total</dt><dd id="pTot">$249</dd></div>
-          <div><dt id="pLeftL">Left at launch</dt><dd id="pLeft">$124</dd></div>
-          <div class="tot"><dt>Due now</dt><dd id="pNow">$125</dd></div>
-        </dl>
-        <a class="btn primary paybtn" id="pGo" href="sms:+18548552155">Text to pay</a>
-        <p id="pNote">Card, Apple Pay or Google Pay on Stripe's checkout page.</p>
-        <p class="lock"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="7" width="11" height="7.5" rx="1.5"/><path d="M5 7V5a3 3 0 016 0v2"/></svg>Payments are handled by Stripe. Driftmark never sees or stores your card number.</p>
-      </div>
-    </div>
-    <dl class="qa"><div><dt>When do I pay?</dt><dd>Once your job is confirmed in writing, half starts the work and the rest is due the day your site goes live.</dd></div><div><dt>Change your mind?</dt><dd>Cancel before I show you the first version and I refund the deposit in full.</dd></div><div><dt>Rather pay in person?</dt><dd>Cash, check or card in person all work. <a href="tel:+18548552155">Call or text (854) 855-2155</a> and you get a written receipt.</dd></div><div><dt>Stopping Shop Care?</dt><dd>Text me and I cancel it before your next bill. Your site stays online.</dd></div></dl>
-  </div>
-</section>
-
-<section class="band coal" id="faq">
-  <div class="wrap split">
-    <div class="side"><h2 class="rv">Common questions</h2><p class="sub rv" style="--d:.08s">Something else? Call or text any time.</p></div>
-    <div id="faqs">
-      <details open><summary>What does it cost?</summary><p>Shop Launch is $349, paid once. <span class="sp-only">For a limited time it is $249 as an introductory special<span class="sp-end"></span>. </span>It covers building the site, putting it online and 30 days of fixes. Shop Care is optional at $79 a month for ongoing changes, Google profile upkeep, review requests and a monthly report. Your domain name is registered in your name and you cover its cost. You can buy it yourself, or I handle it for a flat $25 a year. That fee is waived while you are on Shop Care.</p></details>
-      <details><summary>Do I have to sign up for Shop Care?</summary><p>No. Shop Launch stands on its own and your site stays online with no monthly fee. Shop Care is there if you want me to keep it updated. It is month to month and you can cancel any time.</p></details>
-      <details><summary>What happens after the first 30 days if I skip Shop Care?</summary><p>Your site stays online exactly as it is, with no monthly fee. If you need a change later, text me and I give you a price before doing anything. You can also start Shop Care in any month.</p></details>
-      <details><summary>Do I see anything before I pay?</summary><p>Yes. The Best 4 samples show what you get. Once you pick one and I confirm the job in writing, you pay half to start and the rest the day your site goes live. Cancel before I show you the first version and the deposit comes back in full. You can <a href="#pay">pay online</a>, or in person.</p></details>
-      <details><summary>Can I change the sample I pick?</summary><p>Yes. The sample is the starting point. Colors, fonts, photos, sections and wording all change to fit your business, and parts from another sample can be added.</p></details>
-      <details><summary>Can we meet in person?</summary><p>Yes, once your job is confirmed. Until then, everything is handled online: the form on this page, a text or an email. It keeps things quick for both of us.</p></details>
-      <details><summary>Will this put my business at the top of Google?</summary><p>No one can honestly guarantee rankings. Your site and Google Business Profile are set up correctly, so customers searching for a business like yours can find you and get in touch.</p></details>
-      <details><summary>What do you need from me?</summary><p>A logo or a photo of your business, 5 to 10 photos of your work, your services with prices (or "call for quote"), your hours and service area, and where quote requests should be sent. Once your job is confirmed you get a short intake form that asks for all of it.</p></details>
-      <details><summary>Who owns the website?</summary><p>You do. Your domain is registered in your name, and your photos and content remain yours.</p></details>
-      <details><summary>I already have a Facebook page. Why add a website?</summary><p>Keep the Facebook page. A website appears when customers search Google, reaches people who do not use Facebook, and puts your prices, hours and quote form in one place.</p></details>
+<section id="faq" class="py-16 sm:py-20 bg-white border-b border-slate-200/80">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="font-display font-semibold text-3xl text-ink">Common questions</h2>
+    <p class="text-slate-600 mt-2 text-sm">Straight answers before you spend a dime.</p>
+    <div class="mt-8 space-y-3">
+        <details class="group bg-[#f6f6f9] border border-slate-200 rounded-xl" open>
+          <summary class="font-sans font-semibold text-ink cursor-pointer flex justify-between items-center gap-4 p-5">What does it cost?<span class="text-teal-600 group-open:rotate-45 transition-transform text-2xl leading-none" aria-hidden="true">+</span></summary>
+          <p class="text-sm text-slate-600 px-5 pb-5 leading-relaxed max-w-[68ch]">Shop Launch is $349, paid once. For a limited time it is $249 as an introductory special. It covers building the site, putting it online and 30 days of fixes. Shop Care is optional at $79 a month for ongoing changes, Google profile upkeep, review requests and a monthly report. Your domain name is registered in your name and you cover its cost. You can buy it yourself, or I handle it for a flat $25 a year. That fee is waived while you are on Shop Care.</p>
+        </details>
+        <details class="group bg-[#f6f6f9] border border-slate-200 rounded-xl">
+          <summary class="font-sans font-semibold text-ink cursor-pointer flex justify-between items-center gap-4 p-5">Do I have to sign up for Shop Care?<span class="text-teal-600 group-open:rotate-45 transition-transform text-2xl leading-none" aria-hidden="true">+</span></summary>
+          <p class="text-sm text-slate-600 px-5 pb-5 leading-relaxed max-w-[68ch]">No. Shop Launch stands on its own and your site stays online with no monthly fee. Shop Care is there if you want me to keep it updated. It is month to month and you can cancel any time.</p>
+        </details>
+        <details class="group bg-[#f6f6f9] border border-slate-200 rounded-xl">
+          <summary class="font-sans font-semibold text-ink cursor-pointer flex justify-between items-center gap-4 p-5">What happens after the first 30 days if I skip Shop Care?<span class="text-teal-600 group-open:rotate-45 transition-transform text-2xl leading-none" aria-hidden="true">+</span></summary>
+          <p class="text-sm text-slate-600 px-5 pb-5 leading-relaxed max-w-[68ch]">Your site stays online exactly as it is, with no monthly fee. If you need a change later, text me and I give you a price before doing anything. You can also start Shop Care in any month.</p>
+        </details>
+        <details class="group bg-[#f6f6f9] border border-slate-200 rounded-xl">
+          <summary class="font-sans font-semibold text-ink cursor-pointer flex justify-between items-center gap-4 p-5">Do I see anything before I pay?<span class="text-teal-600 group-open:rotate-45 transition-transform text-2xl leading-none" aria-hidden="true">+</span></summary>
+          <p class="text-sm text-slate-600 px-5 pb-5 leading-relaxed max-w-[68ch]">Yes. The Best 4 samples show what you get. Once you pick one and I confirm the job in writing, you pay half to start and the rest the day your site goes live. Cancel before I show you the first version and the deposit comes back in full. You can pay online with a secure link, or in person.</p>
+        </details>
+        <details class="group bg-[#f6f6f9] border border-slate-200 rounded-xl">
+          <summary class="font-sans font-semibold text-ink cursor-pointer flex justify-between items-center gap-4 p-5">Can I change the sample I pick?<span class="text-teal-600 group-open:rotate-45 transition-transform text-2xl leading-none" aria-hidden="true">+</span></summary>
+          <p class="text-sm text-slate-600 px-5 pb-5 leading-relaxed max-w-[68ch]">Yes. The sample is the starting point. Colors, fonts, photos, sections and wording all change to fit your business, and parts from another sample can be added.</p>
+        </details>
+        <details class="group bg-[#f6f6f9] border border-slate-200 rounded-xl">
+          <summary class="font-sans font-semibold text-ink cursor-pointer flex justify-between items-center gap-4 p-5">Can we meet in person?<span class="text-teal-600 group-open:rotate-45 transition-transform text-2xl leading-none" aria-hidden="true">+</span></summary>
+          <p class="text-sm text-slate-600 px-5 pb-5 leading-relaxed max-w-[68ch]">Yes, once your job is confirmed. Until then, everything is handled online: the form on this page, a text or an email. It keeps things quick for both of us.</p>
+        </details>
+        <details class="group bg-[#f6f6f9] border border-slate-200 rounded-xl">
+          <summary class="font-sans font-semibold text-ink cursor-pointer flex justify-between items-center gap-4 p-5">Will this put my business at the top of Google?<span class="text-teal-600 group-open:rotate-45 transition-transform text-2xl leading-none" aria-hidden="true">+</span></summary>
+          <p class="text-sm text-slate-600 px-5 pb-5 leading-relaxed max-w-[68ch]">No one can honestly guarantee rankings. Your site and Google Business Profile are set up correctly, so customers searching for a business like yours can find you and get in touch.</p>
+        </details>
+        <details class="group bg-[#f6f6f9] border border-slate-200 rounded-xl">
+          <summary class="font-sans font-semibold text-ink cursor-pointer flex justify-between items-center gap-4 p-5">What do you need from me?<span class="text-teal-600 group-open:rotate-45 transition-transform text-2xl leading-none" aria-hidden="true">+</span></summary>
+          <p class="text-sm text-slate-600 px-5 pb-5 leading-relaxed max-w-[68ch]">A logo or a photo of your business, 5 to 10 photos of your work, your services with prices (or "call for quote"), your hours and service area, and where quote requests should be sent. Once your job is confirmed you get a short intake form that asks for all of it.</p>
+        </details>
+        <details class="group bg-[#f6f6f9] border border-slate-200 rounded-xl">
+          <summary class="font-sans font-semibold text-ink cursor-pointer flex justify-between items-center gap-4 p-5">Who owns the website?<span class="text-teal-600 group-open:rotate-45 transition-transform text-2xl leading-none" aria-hidden="true">+</span></summary>
+          <p class="text-sm text-slate-600 px-5 pb-5 leading-relaxed max-w-[68ch]">You do. Your domain is registered in your name, and your photos and content remain yours.</p>
+        </details>
+        <details class="group bg-[#f6f6f9] border border-slate-200 rounded-xl">
+          <summary class="font-sans font-semibold text-ink cursor-pointer flex justify-between items-center gap-4 p-5">I already have a Facebook page. Why add a website?<span class="text-teal-600 group-open:rotate-45 transition-transform text-2xl leading-none" aria-hidden="true">+</span></summary>
+          <p class="text-sm text-slate-600 px-5 pb-5 leading-relaxed max-w-[68ch]">Keep the Facebook page. A website appears when customers search Google, reaches people who do not use Facebook, and puts your prices, hours and quote form in one place.</p>
+        </details>
     </div>
   </div>
 </section>
 
-<section class="band contact" id="start">
-  <svg class="drift2" viewBox="0 0 1100 520" aria-hidden="true"><path d="M-20 430C330 430 400 90 1120 90"/><path d="M-20 510C380 510 470 170 1120 170"/></svg>
-  <div class="wrap">
-    <div>
-      <h2 class="rv">Get started</h2>
-      <p class="sub rv" style="--d:.08s">Pick a sample, send a few details online, and I reply within a day with the price and next steps in writing.</p>
-      <ol class="how rv" style="--d:.12s" aria-label="How getting started works">
-        <li><b>Pick a sample.</b><span>One of the Best 4, or "not sure yet".</span></li>
-        <li><b>Send your details online.</b><span>The form, a text or an email. No meeting needed.</span></li>
-        <li><b>Get it in writing.</b><span>I confirm the job and the price. In-person meetings happen once your job is confirmed.</span></li>
-      </ol>
-      <div class="ways rv" style="--d:.14s">
-        <a class="way" href="sms:+18548552155"><span><b>Text (854) 855-2155</b><small>The fastest way to reach me</small></span><i aria-hidden="true">→</i></a>
-        <a class="way" href="mailto:driftmarkmd@gmail.com"><span><b>driftmarkmd@gmail.com</b><small>For detailed questions</small></span><i aria-hidden="true">→</i></a>
-        <a class="way" href="tel:+18548552155"><span><b>Call (854) 855-2155</b><small>Leave a voicemail any time</small></span><i aria-hidden="true">→</i></a>
+<section id="start" class="py-16 sm:py-20 bg-white">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden grid lg:grid-cols-12">
+      <div class="lg:col-span-5 bg-navy-900 text-white p-7 sm:p-10 flex flex-col justify-between">
+        <div>
+          <h2 class="font-display font-semibold text-3xl">Get started</h2>
+          <p class="text-slate-300 text-sm mt-3 leading-relaxed">Pick a sample and send a few details. You get the job and the price confirmed in writing within a day. Everything is handled online until your job is confirmed.</p>
+          <div class="mt-8 space-y-4">
+            <a href="sms:+18548552155" class="block p-4 rounded-xl bg-navy-800 hover:bg-navy-700 border border-slate-600 transition-colors"><span class="block text-xs text-teal-400 font-bold uppercase">Fastest</span><span class="block text-base font-bold mt-0.5">Text (854) 855-2155 <span aria-hidden="true">&rarr;</span></span></a>
+            <a href="mailto:driftmarkmd@gmail.com" class="block p-4 rounded-xl bg-navy-800 hover:bg-navy-700 border border-slate-600 transition-colors"><span class="block text-xs text-teal-400 font-bold uppercase">Email</span><span class="block text-base font-bold mt-0.5 break-all">driftmarkmd@gmail.com <span aria-hidden="true">&rarr;</span></span></a>
+            <a href="tel:+18548552155" class="block p-4 rounded-xl bg-navy-800 hover:bg-navy-700 border border-slate-600 transition-colors"><span class="block text-xs text-teal-400 font-bold uppercase">Call or voicemail</span><span class="block text-base font-bold mt-0.5">(854) 855-2155 <span aria-hidden="true">&rarr;</span></span></a>
+          </div>
+        </div>
+        <p class="pt-6 mt-8 border-t border-slate-700 text-xs text-slate-300">Half starts the work, the rest is due the day your site goes live. Cancel before you see the first version and the deposit comes back in full.</p>
+      </div>
+      <div class="lg:col-span-7 p-7 sm:p-10">
+        <div class="inline-flex rounded-xl border border-slate-300 overflow-hidden text-sm font-bold mb-5" role="group" aria-label="What are you sending">
+          <button type="button" data-mode="start" aria-pressed="true" class="px-4 py-2.5 aria-pressed:bg-navy-900 aria-pressed:text-white">Get started</button>
+          <button type="button" data-mode="ask" aria-pressed="false" class="px-4 py-2.5 aria-pressed:bg-navy-900 aria-pressed:text-white">Inquiry</button>
+        </div>
+        <h3 id="formTitle" class="font-display font-bold text-2xl text-ink">Send your project details</h3>
+        <p class="text-xs text-slate-500 mt-1">Nothing is stored or sent by this page. The buttons open your own text or email app with your message filled in.</p>
+        <form id="inquiryForm" class="mt-6 space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div><label for="formSample" class="block text-xs font-semibold text-slate-700 mb-1">Which sample?</label><select id="formSample" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 bg-white text-base sm:text-sm focus:outline-none focus:border-teal-600"><option value="Not sure yet, recommend one">Not sure yet, recommend one</option><option value="Sample 1 · Mobile detailing">Sample 1 · Mobile detailing</option><option value="Sample 2 · Shop that ships">Sample 2 · Shop that ships</option><option value="Sample 3 · Studio or professional">Sample 3 · Studio or professional</option><option value="Sample 4 · Auto repair">Sample 4 · Auto repair</option></select></div>
+            <div><label for="formBiz" class="block text-xs font-semibold text-slate-700 mb-1">Business name</label><input type="text" id="formBiz" autocomplete="organization" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 bg-white text-base sm:text-sm focus:outline-none focus:border-teal-600"></div>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div><label for="formName" class="block text-xs font-semibold text-slate-700 mb-1">Your name</label><input type="text" id="formName" autocomplete="name" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 bg-white text-base sm:text-sm focus:outline-none focus:border-teal-600"></div>
+            <div><label for="formTown" class="block text-xs font-semibold text-slate-700 mb-1">Town or city</label><input type="text" id="formTown" placeholder="Indian Head, MD" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 bg-white text-base sm:text-sm focus:outline-none focus:border-teal-600"></div>
+          </div>
+          <div><label for="formNotes" id="notesLabel" class="block text-xs font-semibold text-slate-700 mb-1">What do you need? (optional)</label><textarea id="formNotes" rows="3" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 bg-white text-base sm:text-sm focus:outline-none focus:border-teal-600"></textarea></div>
+          <div class="pt-2 flex flex-col sm:flex-row gap-3">
+            <button type="button" id="sendSms" class="flex-1 inline-flex items-center justify-center px-5 py-3.5 text-sm font-bold text-white bg-navy-900 hover:bg-navy-800 rounded-full shadow-sm transition-colors">Send by text</button>
+            <button type="submit" class="flex-1 inline-flex items-center justify-center px-5 py-3.5 text-sm font-bold text-ink bg-slate-100 hover:bg-slate-200 rounded-full transition-colors">Send by email</button>
+          </div>
+        </form>
       </div>
     </div>
-    <form id="form" class="rv" style="--d:.1s" data-mode="start" novalidate>
-      <div class="seg mode" role="group" aria-label="What do you want to do?"><button type="button" data-mode="start" aria-pressed="true">Get started</button><button type="button" data-mode="ask" aria-pressed="false">Inquiry</button></div>
-      <h3><span class="m-start">Start your site</span><span class="m-ask">Send an inquiry</span></h3>
-      <p class="small"><span class="m-start">A few details and I reply with the price and next steps.</span><span class="m-ask">Questions about pricing, samples or Shop Care.</span> Nothing is stored on this site: the button opens your own text or email app with everything filled in.</p>
-      <label class="f m-start">Which sample?<select name="p"><option value="">Not sure yet</option><option value="1">Sample 1 · Mobile detailing</option><option value="2">Sample 2 · Shop that ships</option><option value="3">Sample 3 · Studio or professional</option><option value="4">Sample 4 · Auto repair</option></select></label>
-      <label class="f m-start">Business name<input name="s" autocomplete="organization"></label>
-      <label class="f m-ask">Your question<textarea name="q" placeholder="Can the coffee sample work for a bakery?"></textarea></label>
-      <label class="f">Your phone or email<input name="c" autocomplete="tel" placeholder="So I can reply"></label>
-      <details class="more m-start" id="more"><summary>Add details (optional)</summary><div class="in">
-        <label class="f">Your name<input name="n" autocomplete="name"></label>
-        <div class="row"><label class="f">Type of business<select name="t"><option value="">Choose one</option><option>Auto repair</option><option>Detailing</option><option>Salon or barber</option><option>Contractor or home services</option><option>Restaurant or food</option><option>Shop that ships</option><option>Studio or professional</option><option>Something else</option></select></label><label class="f">Town<input name="w" placeholder="Waldorf" autocomplete="address-level2"></label></div>
-        <label class="f">Anything else I should know?<textarea name="m" placeholder="We have a Facebook page but no website."></textarea></label>
-      </div></details>
-      <p class="online"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="2"/><path d="M2 4.5l6 4.5 6-4.5"/></svg>Online inquiries only. I meet in person once your job is confirmed.</p>
-      <p class="err" id="formErr" role="alert" hidden></p>
-      <div class="send"><button class="btn primary" type="submit" value="sms">Send by text</button><button class="btn ghost" type="submit" value="mail">Send by email</button></div>
-    </form>
   </div>
 </section>
-
 </main>
 
-<footer id="foot">
-  <div class="wrap">
-    <div class="fgrid">
-      <div><a class="logo" href="#top" aria-label="Driftmark, back to top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 5h9.5a11 11 0 010 22H7z" fill="#7c5cff"/><path d="M7 21c5 0 6-10 12-10M7 26c7 0 8-10 15-10" fill="none" stroke="#0d0d10" stroke-width="2.6" stroke-linecap="round"/></svg><span class="wm">Driftmark</span></a><p style="margin-top:10px">Websites for small businesses. Serving the DMV · Based in Southern Maryland.</p></div>
-      <div><h3>On this page</h3><ul><li><a href="#samples">Sample sites</a></li><li><a href="#plan">Plan yours</a></li><li><a href="#services">What you get</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#process">How it works</a></li><li><a href="#faq">Questions</a></li><li><a href="#pay">Pay online</a></li></ul></div>
-      <div><h3>The Best 4</h3><ul><li><a href="#sample-1" data-go="1">Sample 1 · Mobile detailing</a></li><li><a href="#sample-2" data-go="2">Sample 2 · Shop that ships</a></li><li><a href="#sample-3" data-go="3">Sample 3 · Studio or professional</a></li><li><a href="#sample-4" data-go="4">Sample 4 · Auto repair</a></li></ul></div>
-      <div><h3>Reach Driftmark</h3><ul><li><a href="sms:+18548552155">Text (854) 855-2155</a></li><li><a href="tel:+18548552155">Call (854) 855-2155</a></li><li><a href="mailto:driftmarkmd@gmail.com">driftmarkmd@gmail.com</a></li></ul></div>
+<footer class="bg-navy-900 text-slate-300 pt-14 pb-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 text-sm">
+      <div class="lg:col-span-2"><span class="font-display font-semibold text-4xl sm:text-5xl text-white tracking-tight">Driftmark</span><p class="mt-3 max-w-sm">Websites for small businesses. Serving DC, Maryland and Virginia. Based in Indian Head, MD.</p></div>
+      <div><h3 class="font-sans font-semibold text-white mb-3">On this page</h3><ul class="space-y-2"><li><a href="#samples" class="hover:text-white">The Best 4</a></li><li><a href="#planner" class="hover:text-white">Site planner</a></li><li><a href="#pricing" class="hover:text-white">Pricing</a></li><li><a href="#how-it-works" class="hover:text-white">How it works</a></li><li><a href="#faq" class="hover:text-white">Questions</a></li></ul></div>
+      <div><h3 class="font-sans font-semibold text-white mb-3">Reach Driftmark</h3><ul class="space-y-2"><li><a href="sms:+18548552155" class="text-teal-400 hover:text-teal-300">Text (854) 855-2155</a></li><li><a href="tel:+18548552155" class="hover:text-white">Call (854) 855-2155</a></li><li><a href="mailto:driftmarkmd@gmail.com" class="hover:text-white">driftmarkmd@gmail.com</a></li></ul></div>
     </div>
-    <p class="legal"><span>© <span id="yr">2026</span> Driftmark · Indian Head, Maryland</span><span>Sample sites are shown with made-up businesses, stock photos and sample prices.</span></p>
+    <p class="text-xs mt-10 pt-6 border-t border-slate-700">&copy; <span id="yr">2026</span> Driftmark. The four samples show made-up businesses with stock photos.</p>
   </div>
-  <div class="bigwm" aria-hidden="true">Driftmark</div>
 </footer>
 
-<div class="mbar" id="mbar"><a class="btn ghost" href="sms:+18548552155">Text</a><a class="btn ghost" href="#start" data-mode="ask">Inquiry</a><a class="btn primary" href="#start" data-mode="start">Get started</a></div>
+<div class="md:hidden fixed bottom-0 inset-x-0 z-40 glass-nav border-t border-slate-200 grid grid-cols-3 gap-2 p-2 pb-[max(.5rem,env(safe-area-inset-bottom))]">
+  <a href="sms:+18548552155" class="inline-flex items-center justify-center h-12 rounded-full border border-slate-300 bg-white text-sm font-bold text-ink">Text</a>
+  <a href="#start" data-mode="ask" class="inline-flex items-center justify-center h-12 rounded-full border border-slate-300 bg-white text-sm font-bold text-ink">Inquiry</a>
+  <a href="#start" data-mode="start" class="inline-flex items-center justify-center h-12 rounded-full bg-navy-900 text-sm font-bold text-white">Get started</a>
+</div>
 
 <script>
-/* =====================================================================
-   SETTINGS. All other copy is plain HTML above.
-   SPECIAL: the introductory offer. Set on:false to end it now, or put a date in ends
-   ('2027-01-31') and it ends by itself after that day. The end date then shows on the page.
-   When it is off, every element marked sp-only disappears and prices go back to $349.
-   ===================================================================== */
-const SPECIAL={on:true,price:249,regular:349,ends:''};
-const CONTACT={name:'Driftmark',tel:'+18548552155',email:'driftmarkmd@gmail.com'};
-
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+(function(){
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const TEL='+18548552155',MAIL='driftmarkmd@gmail.com';
+const SAMPLES=[{k:'mirrorline',n:'Mobile detailing'},{k:'longhand',n:'Shop that ships'},{k:'larkmoor',n:'Studio or professional'},{k:'hilltop',n:'Auto repair'}];
 $('#yr').textContent=new Date().getFullYear();
 
-/* introductory special */
-const spOn=SPECIAL.on&&(!SPECIAL.ends||new Date()<=new Date(SPECIAL.ends+'T23:59:59'));
-const LAUNCH=spOn?SPECIAL.price:SPECIAL.regular;
-if(spOn){if(SPECIAL.ends){const d=new Date(SPECIAL.ends+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric'});$$('.sp-end').forEach(e=>e.textContent=', ends '+d)}}
-else{$$('.sp-only').forEach(e=>e.remove());$$('.lp').forEach(e=>e.textContent='$'+LAUNCH)}
+/* nav: dropdown, phone menu, active section */
+const ddb=$('#ddb'),ddm=$('#ddm'),burger=$('#burger'),menu=$('#menu');
+const dd=o=>{ddm.hidden=!o;ddb.setAttribute('aria-expanded',o)};
+ddb.addEventListener('click',e=>{e.stopPropagation();dd(ddm.hidden)});
+document.addEventListener('click',e=>{if(!ddm.hidden&&!ddm.contains(e.target))dd(false)});
+ddm.addEventListener('click',()=>dd(false));
+const mm=o=>{menu.hidden=!o;burger.setAttribute('aria-expanded',o)};
+burger.addEventListener('click',()=>mm(menu.hidden));
+menu.addEventListener('click',e=>{if(e.target.closest('a'))mm(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){dd(false);mm(false)}});
+const links=$$('#mainnav a[href^="#"]').filter(a=>!ddm.contains(a));
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.setAttribute('aria-current',a.hash==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+  ['top','samples','planner','included','pricing','how-it-works','faq','start'].forEach(id=>io.observe(document.getElementById(id)));
+  const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rv.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+  $$('.rv').forEach(e=>rv.observe(e));
+}else $$('.rv').forEach(e=>e.classList.add('in'));
 
-/* reveals */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
-$$('.rv').forEach(e=>io.observe(e));
+/* sample preview dialog */
+const dlg=$('#prev'),pimg=$('#pimg');let cur=1,view='desk';
+function show(){const s=SAMPLES[cur-1],ph=view==='phone';
+  pimg.src='img/'+s.k+'-'+(ph?'phone':'desk')+'-preview.webp';pimg.width=ph?585:1280;pimg.height=ph?4050:3400;
+  pimg.style.maxWidth=ph?'390px':'100%';pimg.style.width='100%';
+  pimg.alt='Sample '+cur+', '+s.n.toLowerCase()+', on a '+(ph?'phone':'desktop')+' screen';
+  $('#ptitle').textContent='Sample '+cur+' · '+s.n;$('#pstart').textContent='Start with Sample '+cur;
+  $$('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===view));$('#pscroll').scrollTop=0}
+$$('[data-prev]').forEach(b=>b.addEventListener('click',()=>{cur=+b.dataset.prev;view=matchMedia('(max-width:767px)').matches?'phone':'desk';show();dlg.showModal()}));
+$$('[data-view]').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.view;show()}));
+$('#pclose').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+$('#pstart').addEventListener('click',()=>{pick(cur);dlg.close()});
 
-/* nav: active section, mobile menu */
-const links=$$('#mainnav > a'), ddb=$('#ddb');
-const spy=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;links.forEach(a=>a.getAttribute('href')==='#'+e.target.id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));e.target.id==='samples'?ddb.setAttribute('aria-current','true'):ddb.removeAttribute('aria-current')}),{rootMargin:'-45% 0px -50% 0px'});
-$$('main section[id]').forEach(s=>spy.observe(s));
-const burger=$('#burger'), menu=$('#menu');
-const setMenu=o=>{burger.setAttribute('aria-expanded',o);menu.classList.toggle('open',o);document.body.style.overflow=o?'hidden':''};
-burger.addEventListener('click',()=>setMenu(burger.getAttribute('aria-expanded')!=='true'));
-menu.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
-addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(menu.classList.contains('open')){setMenu(false);burger.focus()}if(ddb.getAttribute('aria-expanded')==='true'){setDD(false);ddb.focus()}});
-const setDD=o=>ddb.setAttribute('aria-expanded',o);
-ddb.addEventListener('click',()=>setDD(ddb.getAttribute('aria-expanded')!=='true'));
-document.addEventListener('click',e=>{if(!e.target.closest('#dd'))setDD(false)});
-$('#dd').addEventListener('focusout',e=>{if(!e.currentTarget.contains(e.relatedTarget))setDD(false)});
-matchMedia('(min-width:1021px)').addEventListener('change',()=>setMenu(false));
+/* form */
+const fs=$('#formSample');
+function pick(i){fs.selectedIndex=i}
+$$('[data-sample]').forEach(a=>a.addEventListener('click',()=>pick(+a.dataset.sample)));
+let mode='start';
+function setMode(m){mode=m;$$('button[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));
+  $('#formTitle').textContent=m==='ask'?'Send an inquiry':'Send your project details';
+  $('#notesLabel').textContent=m==='ask'?'Your question':'What do you need? (optional)'}
+$$('[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+function send(how){
+  const v=id=>$('#'+id).value.trim(),L=[mode==='ask'?'Hi Driftmark, I have a question about a website.':'Hi Driftmark, I want to get started on a website.'];
+  if(mode!=='ask'||fs.selectedIndex)L.push('Sample: '+fs.value);
+  [['Business','formBiz'],['Name','formName'],['Town','formTown'],[mode==='ask'?'Question':'Details','formNotes']].forEach(([k,id])=>{if(v(id))L.push(k+': '+v(id))});
+  if(plan)L.push('Site plan: '+plan);
+  const body=encodeURIComponent(L.join('\n'));
+  location.href=how==='sms'?'sms:'+TEL+'?&body='+body:'mailto:'+MAIL+'?subject='+encodeURIComponent('Website '+(mode==='ask'?'inquiry':'request')+(v('formBiz')?': '+v('formBiz'):''))+'&body='+body}
+$('#sendSms').addEventListener('click',()=>send('sms'));
+$('#inquiryForm').addEventListener('submit',e=>{e.preventDefault();send('email')});
 
-/* Best 4: jump to a sample (nav dropdown, menu, hero phones, footer, in-page select) */
-function goSample(n){
-  const c=$('#sample-'+n);if(!c)return;
-  setDD(false);document.activeElement&&document.activeElement.blur&&document.activeElement.closest('#dd')&&document.activeElement.blur();
-  c.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});
-  $$('.card').forEach(x=>x.classList.toggle('flash',x===c));setTimeout(()=>c.classList.remove('flash'),2200);
-  $('#sJump').value=String(n);
-}
-$$('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();setMenu(false);goSample(a.dataset.go)}));
-$('#sJump').addEventListener('change',e=>{if(e.target.value)goSample(e.target.value)});
-
-/* Best 4: preview. A tall screenshot in a scrolling frame, never the full working site. */
-const pdlg=$('#prev'), pscroll=$('#pscroll'), pimg=$('#pimg');
-let pcur=null, pmode='desk';
-function drawPrev(){
-  const k=pcur.dataset.k, n=pcur.dataset.n, ph=pmode==='phone';
-  pimg.src=`img/${k}-${ph?'phone':'desk'}-preview.webp`;pimg.width=ph?585:1280;pimg.height=ph?4050:3400;
-  pimg.alt=`Preview of Sample ${n}, ${pcur.querySelector('.kind').textContent}, ${ph?'phone':'desktop'} view`;
-  pscroll.classList.toggle('ph-mode',ph);pscroll.scrollTop=0;
-  $$('#prev .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===pmode));
-}
-function openPrev(card){
-  pcur=card;pmode=innerWidth<760?'phone':'desk';
-  $('#prevName').firstChild.textContent='Sample '+card.dataset.n;
-  $('#prevName small').textContent=card.querySelector('.kind').textContent+' · preview';
-  $('#pStart').dataset.pick=card.dataset.n;$('#pStart').textContent='Start with Sample '+card.dataset.n;
-  drawPrev();pdlg.showModal();pscroll.focus({preventScroll:true});
-}
-if(pdlg.showModal){
-  $$('[data-prev]').forEach(b=>b.addEventListener('click',()=>openPrev(b.closest('.card'))));
-  $$('#prev .seg button').forEach(b=>b.addEventListener('click',()=>{pmode=b.dataset.m;drawPrev()}));
-  $('#prevX').addEventListener('click',()=>pdlg.close());
-  pdlg.addEventListener('click',e=>{if(e.target===pdlg)pdlg.close()});
-}else $$('[data-prev]').forEach(b=>b.hidden=true);
-
-
-const TYPES=[
-  {k:'Auto repair',bg:'#f4f2ee',ink:'#16161a',ac:'#c8271a',on:'#fff',line:'Repairs priced before we start.',act:'Call the shop',
-   asks:['How much for brakes?','Are you open right now?','Can you look at it today?'],
-   gets:[['Price list for common jobs'],['Open-now status and today\'s hours',1],['Quote form that asks for the vehicle and the problem',1],['Photos of the shop and the work'],['Map, directions and Google reviews'],['Questions people call about']]},
-  {k:'Detailing',bg:'#0f0f11',ink:'#f1ede4',ac:'#ffd400',on:'#111',line:'We come to you with our own water and power.',act:'Book a detail',
-   asks:['How much for my car?','Do you come to me?','When can you fit me in?'],
-   gets:[['Packages with prices and add-ons'],['Quote builder that totals the job',1],['ZIP check for your service area',1],['Before and after photos'],['Booking request with vehicle details'],['Questions people ask first']]},
-  {k:'Salon or barber',bg:'#f7efe9',ink:'#2a1b1b',ac:'#7a2e3a',on:'#fff',line:'Cuts, color and walk-ins welcome.',act:'Book a chair',
-   asks:['What do you charge?','Who would I be sitting with?','Can I get in this week?'],
-   gets:[['Service menu with prices',1],['Your stylists or barbers and their days'],['Booking link or request form',1],['Photo wall of real work'],['Hours with open-now status'],['Where to park and how to find you']]},
-  {k:'Contractor or home services',bg:'#eef0ea',ink:'#18201b',ac:'#1f5a3d',on:'#fff',line:'Licensed work, quoted in writing.',act:'Get an estimate',
-   asks:['Do you do my kind of job?','Do you work in my town?','Roughly what will it cost?'],
-   gets:[['Project gallery sorted by job type',1],['Service-area check',1],['Price ranges for common jobs'],['Estimate request that takes photos of the job'],['Your real license and insurance details'],['How a job goes, step by step']]},
-  {k:'Restaurant or food',bg:'#fff6e6',ink:'#231a10',ac:'#d9480f',on:'#fff',line:'Hot, fresh and ready when you get here.',act:'Call in an order',
-   asks:['What is on the menu?','Are you open right now?','Can I order ahead?'],
-   gets:[['Full menu with prices and filters',1],['Open-now status and today\'s hours',1],['Call-ahead button or your ordering link'],['Photos of the food'],['Map, parking and catering details'],['Specials you can change by text']]},
-  {k:'Shop that ships',bg:'#f3ecdf',ink:'#1b1712',ac:'#e8501c',on:'#fff',line:'Made in small batches, shipped to your door.',act:'Shop now',
-   asks:['What is it like?','When does it ship and what does shipping cost?','Can I reorder easily?'],
-   gets:[['Product grid with filters',1],['Bag that links to your checkout',1],['Shipping days, costs and returns'],['How it is made, with photos'],['Subscription or reorder builder'],['Wholesale or bulk inquiry form']]},
-  {k:'Studio or professional',bg:'#ece7dc',ink:'#20241f',ac:'#2f4a3c',on:'#f4efe4',line:'By appointment. Start with a conversation.',act:'Start a project',
-   asks:['Is your work my style?','What does it cost?','How does working with you go?'],
-   gets:[['Project viewer with filters',1],['Service tiers with price ranges'],['Your process, step by step'],['Short fit check or quiz',1],['About you, with real credentials'],['Inquiry form with the right questions']]},
-  {k:'Something else',bg:'#15151a',ink:'#f1ede4',ac:'#7c5cff',on:'#fff',line:'Tell me what you do and I plan it around that.',act:'Get in touch',
-   asks:['What exactly do you do?','Where are you and when are you open?','What does it cost?'],
-   gets:[['What you do, in plain words'],['Prices or price ranges'],['One tool built for your customers',1],['Photos of your real work'],['Hours, area and open-now status',1],['The questions you get asked every day']]}
-];
-let plType=TYPES[0];
-const plName=$('#plName'), plTown=$('#plTown'), scr=$('#scr');
-$('#planner').hidden=false;
-$('#plTypes').innerHTML=TYPES.map((t,i)=>`<button type="button" class="chip" aria-pressed="${i===0}" data-i="${i}">${esc(t.k)}</button>`).join('');
-function names(){const n=plName.value.trim()||'Your Business';$('#scName').textContent=n;$('#scBig').textContent=n;$('#scKind').textContent=plType.k+(plTown.value.trim()?' · '+plTown.value.trim():'')}
-function drawPlan(){
-  const t=plType;
-  scr.style.cssText=`--s-bg:${t.bg};--s-ink:${t.ink};--s-ac:${t.ac};--s-on:${t.on}`;
-  $('#scLine').textContent=t.line;$('#scAct').textContent=t.act;
-  $('#plAsks').innerHTML=t.asks.map(a=>`<li>“${esc(a)}”</li>`).join('');
-  $('#plGets').innerHTML=t.gets.map(([g,u])=>`<li><span>${esc(g)}</span>${u?'<em>They can use it</em>':''}</li>`).join('');
-  $('#scBlocks').innerHTML=t.gets.map(([g,u],i)=>{
-    const vis=/photo|gallery|grid|viewer/i.test(g)?'<span class="tiles"><i></i><i></i><i></i><i></i></span>':/price|menu|package|tier/i.test(g)?'<span class="rows"><i></i><i></i><i></i></span>':'<s></s>';
-    return `<div class="bl" style="--i:${i};--w:${[72,54,84,46,66,58][i]}%"><b>${esc(g.split(/ with | that | and |,/)[0])}</b>${u?'<u>Try it</u>':''}${vis}</div>`}).join('');
-  names();
-}
-$('#plTypes').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;plType=TYPES[b.dataset.i];$$('#plTypes .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));drawPlan()});
-plName.addEventListener('input',names);plTown.addEventListener('input',names);
-drawPlan();
-const form=$('#form');
-/* get started / inquiry: one form, two modes. Any link with data-mode or data-pick sets it. */
-function setMode(m){form.dataset.mode=m;$$('#form .mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));$('#formErr').hidden=true}
-$$('#form .mode button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
-$$('a[data-mode],a[data-pick]').forEach(a=>a.addEventListener('click',()=>{
-  setMode(a.dataset.pick?'start':a.dataset.mode);
-  if(a.dataset.pick)form.p.value=a.dataset.pick;
-  if(pdlg.open)pdlg.close();setMenu(false);
-}));
-$('#plSend').addEventListener('click',()=>{
-  setMode('start');form.s.value=plName.value.trim();form.w.value=plTown.value.trim();form.t.value=plType.k;
-  if(!form.m.value)form.m.value='Planner: '+plType.gets.map(g=>g[0]).slice(0,3).join('; ')+'.';
-  $('#start').scrollIntoView({behavior:calm?'auto':'smooth'});
-  $('#more').open=true;
-  setTimeout(()=>form.c.focus({preventScroll:true}),calm?0:700);
-});
-
-/* cost calculator */
-$('#calc').hidden=false;
-function addUp(){
-  const own=$('input[name=cDom]:checked').value==='own', care=$('input[name=cCare]:checked').value==='1';
-  const launch=LAUNCH, dom=(!own&&!care)?25:0;
-  $('#rL').textContent='$'+launch;
-  $('#rC').textContent=care?'$79':'Not added';
-  $('#rD').textContent=own?'You handle it':care?'Free with Shop Care':'$25';
-  $('#rT').textContent='$'+(launch+dom+(care?79*12:0)).toLocaleString('en-US');
-  $('#rN').textContent=own?'Your domain is separate. You cover its cost and it is registered in your name.':'I register and renew your domain for you, in your name.'+(care?' The $25 fee is waived while you are on Shop Care.':'');
-}
-$('#calc').addEventListener('change',addUp);addUp();
-
-/* pay online. PAY: paste each Stripe Payment Link (https://buy.stripe.com/...) between the quotes.
-   An empty link falls back to "Text to pay", so nothing breaks before the links exist.
-   In Stripe, set each link's "After payment" redirect to https://driftmarkmd.com/?paid=1#pay */
-const PAY={
-  launchDeposit:'',   // Shop Launch deposit, $175 one time (regular price)
-  launchBalance:'',   // Shop Launch balance, $174 one time (regular price)
-  introDeposit:'',    // Introductory special deposit, $125 one time
-  introBalance:'',    // Introductory special balance, $124 one time
-  care:'',            // Shop Care, $79 per month (recurring)
-  domain:''           // Domain handling, $25 per year (recurring)
+/* site planner */
+const PLAN={
+ mobile:{s:1,q:['Do you come out to my ZIP code?','How much is a full detail?','Can I see before and after photos?'],f:['ZIP check for your service area','Quote builder that prices the job','Before and after photo slider']},
+ auto:{s:4,q:['Are you open right now?','What do common repairs cost?','Where are you and what is your number?'],f:['Open-now status and tap-to-call','Price list for common jobs','Map, directions and your Google reviews']},
+ contractor:{s:1,q:['Do you work in my town?','Can I see jobs you finished recently?','How fast can I get an estimate?'],f:['Service area map and town list','Project photo gallery','Estimate request form that reaches your phone']},
+ studio:{s:3,q:['What do you charge?','Whose work is this and is it my style?','How do I book?'],f:['Service menu with prices','Photo wall of real work, with a filter','Booking link or request form']},
+ food:{s:4,q:['What is on the menu and what does it cost?','Are you open right now?','Can I call in an order?'],f:['Menu with prices that is easy to read on a phone','Open-now status and today\'s hours','Tap-to-call ordering and directions']},
+ shop:{s:2,q:['What can I order today?','When does it ship and what does shipping cost?','Which one is right for me?'],f:['Product grid with filters and a bag','Shipping days, costs and returns','A helper that points to the right product']}
 };
-(()=>{
-  const half=t=>Math.ceil(t/2), money=n=>'$'+n;
-  if(/[?&]paid=1/.test(location.search))$('#paidNote').hidden=false;
-  function draw(){
-    const item=$('input[name=pItem]:checked').value, sp=spOn;
-    const tot=LAUNCH, dep=half(tot), bal=tot-dep;
-    $$('.pp[data-p=dep]').forEach(e=>e.textContent=money(dep));$$('.pp[data-p=bal]').forEach(e=>e.textContent=money(bal));
-    const name=sp?'Shop Launch (introductory special)':'Shop Launch';
-    const r={dep:[name+' deposit','Package total',money(tot),'Left at launch',money(bal),money(dep),sp?'introDeposit':'launchDeposit'],
-      bal:[name+' balance','Package total',money(tot),'Deposit already paid',money(dep),money(bal),sp?'introBalance':'launchBalance'],
-      care:['Shop Care','Price','$79 a month','Billed','Monthly, cancel any time','$79','care'],
-      dom:['Domain handling','Price','$25 a year','Billed','Yearly, free on Shop Care','$25','domain']}[item];
-    $('#pFor').textContent=r[0];$('#pTotL').textContent=r[1];$('#pTot').textContent=r[2];$('#pLeftL').textContent=r[3];$('#pLeft').textContent=r[4];$('#pNow').textContent=r[5];
-    const url=PAY[r[6]], go=$('#pGo');
-    if(url){go.href=url;go.textContent='Pay '+r[5]+' securely';$('#pNote').textContent="Opens Stripe's checkout page. Card, Apple Pay or Google Pay.";}
-    else{go.href='sms:'+CONTACT.tel+'?&body='+encodeURIComponent('Hi Driftmark, I want to pay for: '+r[0]+' ('+r[5]+').');go.textContent='Text to pay '+r[5];$('#pNote').textContent='Online checkout is being set up. Text me and I send you a secure payment link.';}
-  }
-  $('#payBox').addEventListener('change',draw);draw();
+let plan='';const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function upd(){const n=$('#planBizName').value.trim(),t=$('#planTown').value.trim(),d=PLAN[$('#planType').value],s=SAMPLES[d.s-1];
+  $('#outBizTitle').textContent=(n||'Your business')+(t?' · '+t:'');
+  $('#outRecommendedSample').textContent='Closest fit: Sample '+d.s+' · '+s.n;
+  $('#outQuestions').innerHTML=d.q.map(q=>'<li>"'+esc(q)+'"</li>').join('');
+  $('#outFeatures').innerHTML=d.f.map(f=>'<li class="flex items-start gap-2"><span class="text-teal-600" aria-hidden="true">&#10003;</span>'+esc(f)+'</li>').join('');
+  return d}
+['planBizName','planTown'].forEach(id=>$('#'+id).addEventListener('input',upd));$('#planType').addEventListener('change',upd);
+$('#usePlan').addEventListener('click',()=>{const d=upd(),n=$('#planBizName').value.trim(),t=$('#planTown').value.trim();
+  if(n)$('#formBiz').value=n;if(t)$('#formTown').value=t;pick(d.s);plan=d.f.join('; ');setMode('start')});
+
+/* cost estimator */
+function calc(){const f=$('#calc'),care=f.careOpt.value==='care',man=f.domainOpt.value==='managed';let t=249+(care?79*12:0)+(man&&!care?25:0);
+  $('#estCare').textContent=care?'$79 x 12':'Not added';
+  $('#estDomain').textContent=man?(care?'Handled, free with Shop Care':'Handled, $25 a year'):'You cover its cost';
+  $('#estTotal').textContent='$'+t.toLocaleString('en-US');
+  $('#estNote').textContent=man?'Driftmark registers and renews your domain for you, in your name.':'Plus the cost of your own domain.'}
+$('#calc').addEventListener('change',calc);
 })();
-
-
-/* form: opens the visitor's own text or email app with the request filled in. Nothing is sent from this page. */
-form.addEventListener('submit',e=>{
-  e.preventDefault();const d=new FormData(form), v=k=>(d.get(k)||'').trim();
-  const ask=form.dataset.mode==='ask', err=$('#formErr');
-  const miss=ask?(!v('q')?['q','Write your question so I know what to answer.']:!v('c')?['c','Add your phone or email so I can reply.']:null)
-    :(!v('s')?['s','Add your business name so I know who it is for.']:null);
-  if(miss){err.textContent=miss[1];err.hidden=false;form[miss[0]].focus();return}
-  err.hidden=true;
-  const opt=form.p.selectedOptions[0], sample=v('p')?opt.textContent:'Not sure yet';
-  const body=ask?[`Hi ${CONTACT.name}, I have a question (online inquiry).`,v('q'),v('c')&&`Reach me at: ${v('c')}`].filter(Boolean).join('\n')
-    :[`Hi ${CONTACT.name}, I'd like to get started on a website.`,`Sample: ${sample}`,`Business: ${v('s')}${v('t')?' ('+v('t')+')':''}`,v('c')&&`Reach me at: ${v('c')}`,v('n')&&`Name: ${v('n')}`,v('w')&&`Town: ${v('w')}`,v('m')].filter(Boolean).join('\n');
-  const subject=ask?'Website inquiry':'Get started: '+v('s');
-  const mail=e.submitter&&e.submitter.value==='mail';
-  const link=mail?`mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
-    :`sms:${CONTACT.tel}${/iPhone|iPad|Mac/.test(navigator.userAgent)?'&':'?'}body=${encodeURIComponent(body)}`;
-  form.dataset.last=link;location.href=link;
-});
-
-/* one scroll handler: hero parallax, steps progress, mobile bar, footer wordmark */
-const fan=$('#fan'), steps=$('#steps'), lis=$$('#steps li'), mbar=$('#mbar'), foot=$('#foot'), contact=$('#start');
-let tick=false;
-function frame(){
-  tick=false;const vh=innerHeight;
-  if(!calm&&scrollY<vh*1.3)fan.style.setProperty('--p',Math.min(1,scrollY/vh).toFixed(3));
-  const r=steps.getBoundingClientRect();
-  if(r.top<vh&&r.bottom>0){
-    steps.style.setProperty('--prog',Math.max(0,Math.min(1,(vh*.6-r.top)/r.height)).toFixed(3));
-    lis.forEach(li=>li.classList.toggle('on',li.getBoundingClientRect().top<vh*.62));
-  }
-  const fr=foot.getBoundingClientRect();
-  if(fr.top<vh)foot.style.setProperty('--foot',Math.max(0,Math.min(1,(vh-fr.top)/fr.height)).toFixed(3));
-  mbar.classList.toggle('on',scrollY>vh*.7&&contact.getBoundingClientRect().top>vh*.5);
-}
-addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(frame)}},{passive:true});
-addEventListener('resize',frame);frame();
 </script>
 </body>
 </html>
