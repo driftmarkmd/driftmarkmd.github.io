@@ -272,7 +272,7 @@ details[open] summary::after{content:"−"}details p{padding-bottom:14px}
   <div class="dm-in">
     <div>
       <p class="dm-k">Free sample by Driftmark</p>
-      <p class="dm-t">Trushaun made this page to show Coleman&#x27;s Automotive Repair what their own site could look like. A real one uses your photos and your say on every word. No contract. Pay only if you like it.</p>
+      <p class="dm-t">Driftmark made this page to show Coleman&#x27;s Automotive Repair what their own site could look like. A real one uses your photos and your say on every word. No contract. Pay only if you like it.</p>
       <a class="dm-btn" href="https://driftmarkmd.com/#pricing">See Driftmark pricing</a>
     </div>
     <img src="driftmark_qr.png" alt="QR code to driftmarkmd.com" width="112" height="112" loading="lazy">
@@ -284,7 +284,7 @@ details[open] summary::after{content:"−"}details p{padding-bottom:14px}
     <svg class="wr" viewBox="0 0 600 120" aria-hidden="true"><path d="M70 20a40 40 0 1 0 0 80c14 0 26-7 33-18h394c7 11 19 18 33 18a40 40 0 1 0 0-80c-14 0-26 7-33 18H103C96 27 84 20 70 20zm-8 22h22v36H62zm474 0h22v36h-22z" fill-rule="evenodd"/></svg>
     <p>12399 Waldorf Business Square · <a href="tel:+13016326952">(301) 632-6952</a> · Mon to Fri 8 to 6</p>
   </div>
-  <div class="fine"><p>Sample site made by Driftmark. Not Coleman&#x27;s Automotive Repair's official site. Details from their public listings (Google; Facebook page), checked Dec 2026. Photos: Unsplash stock, credited in the kit. Sample by Trushaun, Driftmark, <a href="tel:+18548552155">(854) 855-2155</a>, <a href="https://driftmarkmd.com">driftmarkmd.com</a>.</p></div>
+  <div class="fine"><p>Sample site made by Driftmark. Not Coleman&#x27;s Automotive Repair's official site. Details from their public listings (Google; Facebook page), checked Dec 2026. Photos: Unsplash stock, credited in the kit. Sample by Driftmark, <a href="tel:+18548552155">(854) 855-2155</a>, <a href="https://driftmarkmd.com">driftmarkmd.com</a>.</p></div>
 </footer>
 <div class="actbar" id="actbar"><a class="ab pri" href="tel:+13016326952">Call</a><a class="ab" href="#second">2nd opinion</a><a class="ab" href="https://www.google.com/maps?cid=8072942511935673450" target="_blank" rel="noopener">Directions</a></div>
 <dialog id="lb" aria-label="Photo viewer"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""><div class="lb-cap"><span></span><button type="button" class="lb-x">Close</button></div></dialog>
@@ -316,6 +316,7 @@ if(row){row.classList.add('today');var v=row.lastElementChild.textContent,msg,op
 var lb=$('#lb');D.addEventListener('click',function(e){var b=e.target.closest('.gi');if(!b||!lb.showModal)return;var i=$('img',b);$('img',lb).src=i.currentSrc||i.src;$('img',lb).alt=i.alt;$('.lb-cap span',lb).textContent=(b.dataset.cap||i.alt)+' (sample photo)';lb.showModal()});
 lb.addEventListener('click',function(e){if(e.target===lb||e.target.closest('.lb-x'))lb.close()});
 })();
+function ETD(){try{var q={};new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date()).forEach(function(x){q[x.type]=x.value});return new Date(+q.year,+q.month-1,+q.day)}catch(e){return new Date()}}
 function smsAll(sel,msg){$$(sel).forEach(function(a){if(CFG.tel)a.href='sms:'+CFG.tel+'?&body='+encodeURIComponent(msg)})}
 
 (function(){

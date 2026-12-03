@@ -258,7 +258,7 @@ summary::-webkit-details-marker{display:none}summary::after{content:"+";font:800
   <div class="dm-in">
     <div>
       <p class="dm-k">Free sample by Driftmark</p>
-      <p class="dm-t">Trushaun made this page to show Gilroy&#x27;s Towing &amp; Auto Repair what their own site could look like. A real one uses your photos and your say on every word. No contract. Pay only if you like it.</p>
+      <p class="dm-t">Driftmark made this page to show Gilroy&#x27;s Towing &amp; Auto Repair what their own site could look like. A real one uses your photos and your say on every word. No contract. Pay only if you like it.</p>
       <a class="dm-btn" href="https://driftmarkmd.com/#pricing">See Driftmark pricing</a>
     </div>
     <img src="driftmark_qr.png" alt="QR code to driftmarkmd.com" width="112" height="112" loading="lazy">
@@ -270,7 +270,7 @@ summary::-webkit-details-marker{display:none}summary::after{content:"+";font:800
     <p class="ft-big" aria-hidden="true">GILROY&rsquo;S</p>
     <p>Towing &amp; Auto Repair · 4760 Crain Hwy, White Plains · <a href="tel:+13014613636">(301) 461-3636</a></p>
   </div>
-  <div class="fine"><p>Sample site made by Driftmark. Not Gilroy&#x27;s Towing &amp; Auto Repair's official site. Details from their public listings (Google), checked Dec 2026. Photos: Unsplash stock, credited in the kit. Sample by Trushaun, Driftmark, <a href="tel:+18548552155">(854) 855-2155</a>, <a href="https://driftmarkmd.com">driftmarkmd.com</a>.</p></div>
+  <div class="fine"><p>Sample site made by Driftmark. Not Gilroy&#x27;s Towing &amp; Auto Repair's official site. Details from their public listings (Google), checked Dec 2026. Photos: Unsplash stock, credited in the kit. Sample by Driftmark, <a href="tel:+18548552155">(854) 855-2155</a>, <a href="https://driftmarkmd.com">driftmarkmd.com</a>.</p></div>
 </footer>
 <div class="actbar" id="actbar"><a class="ab pri" href="tel:+13014613636">Call dispatch</a><a class="ab" href="#stuck">Text</a></div>
 <dialog id="lb" aria-label="Photo viewer"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""><div class="lb-cap"><span></span><button type="button" class="lb-x">Close</button></div></dialog>
@@ -302,6 +302,7 @@ if(row){row.classList.add('today');var v=row.lastElementChild.textContent,msg,op
 var lb=$('#lb');D.addEventListener('click',function(e){var b=e.target.closest('.gi');if(!b||!lb.showModal)return;var i=$('img',b);$('img',lb).src=i.currentSrc||i.src;$('img',lb).alt=i.alt;$('.lb-cap span',lb).textContent=(b.dataset.cap||i.alt)+' (sample photo)';lb.showModal()});
 lb.addEventListener('click',function(e){if(e.target===lb||e.target.closest('.lb-x'))lb.close()});
 })();
+function ETD(){try{var q={};new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date()).forEach(function(x){q[x.type]=x.value});return new Date(+q.year,+q.month-1,+q.day)}catch(e){return new Date()}}
 function smsAll(sel,msg){$$(sel).forEach(function(a){if(CFG.tel)a.href='sms:'+CFG.tel+'?&body='+encodeURIComponent(msg)})}
 
 (function(){
