@@ -96,7 +96,7 @@
           <a href="get-started/?mode=ask" data-mode="ask" class="inline-flex items-center justify-center px-6 py-3.5 text-base font-semibold text-ink bg-white hover:bg-slate-50 border border-slate-300 rounded-full shadow-sm transition-all">Send a quick inquiry</a>
         </div>
         <div class="pt-5 grid sm:grid-cols-3 gap-4 border-t border-slate-200/80 text-sm">
-          <div class="flex items-start gap-2.5"><svg class="w-5 h-5 text-teal-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span><strong class="text-ink">$249 launch special</strong><br><span class="text-slate-500 text-xs">One-time build (regularly $349)</span></span></div><div class="flex items-start gap-2.5"><svg class="w-5 h-5 text-teal-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span><strong class="text-ink">You own it</strong><br><span class="text-slate-500 text-xs">No contract, no lock-in</span></span></div><div class="flex items-start gap-2.5"><svg class="w-5 h-5 text-teal-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span><strong class="text-ink">Online first</strong><br><span class="text-slate-500 text-xs">In person once your job is confirmed</span></span></div>
+          <div class="flex items-start gap-2.5"><svg class="w-5 h-5 text-teal-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span><strong class="text-ink">$249 launch special</strong><br><span class="text-slate-500 text-xs">One-time build (regularly $349)</span></span></div><div class="flex items-start gap-2.5"><svg class="w-5 h-5 text-teal-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span><strong class="text-ink">First-draft guarantee</strong><br><span class="text-slate-500 text-xs">Not what you want? Your deposit comes back.</span></span></div><div class="flex items-start gap-2.5"><svg class="w-5 h-5 text-teal-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span><strong class="text-ink">You own it</strong><br><span class="text-slate-500 text-xs">No monthly fee to stay online</span></span></div>
         </div>
       </div>
 
@@ -272,8 +272,8 @@ if(form){
 /* cost estimator (Pricing page) */
 const cf=$('#calc');
 if(cf){
-  const calc=()=>{const care=cf.careOpt.value==='care',man=cf.domainOpt.value==='managed',t=249+(care?79*12:0)+(man&&!care?25:0);
-    $('#estCare').textContent=care?'$79 x 12':'Not added';
+  const calc=()=>{const lv=cf.careOpt.value,care=lv==='care',lite=lv==='lite',man=cf.domainOpt.value==='managed',t=249+(care?79*12:lite?39*12:0)+(man&&!care?25:0);
+    $('#estCare').textContent=care?'$79 x 12':lite?'$39 x 12 (Lite)':'Not added';
     $('#estDomain').textContent=man?(care?'Handled, free with Shop Care':'Handled, $25 a year'):'You cover its cost';
     $('#estTotal').textContent='$'+t.toLocaleString('en-US');
     $('#estNote').textContent=man?'Driftmark registers and renews your domain for you, in your name.':'Plus the cost of your own domain.'};

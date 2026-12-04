@@ -35,6 +35,7 @@
         <label class="flex items-center gap-3 p-4 rounded-xl bg-white border border-slate-200 cursor-pointer has-[:checked]:border-navy-900"><input type="radio" name="pItem" value="bal" class="accent-teal-600 w-4 h-4 shrink-0"><span class="grow"><span class="block font-semibold text-ink">Balance at launch</span><span class="block text-sm text-slate-600">The other half, the day your site goes live.</span></span><span class="font-semibold text-ink whitespace-nowrap" data-p="bal">$124</span></label>
       </fieldset>
       <fieldset class="space-y-3"><legend class="font-semibold text-slate-700 text-xs uppercase tracking-wider mb-3">After launch</legend>
+        <label class="flex items-center gap-3 p-4 rounded-xl bg-white border border-slate-200 cursor-pointer has-[:checked]:border-navy-900"><input type="radio" name="pItem" value="lite" class="accent-teal-600 w-4 h-4 shrink-0"><span class="grow"><span class="block font-semibold text-ink">Shop Care Lite</span><span class="block text-sm text-slate-600">Monthly, billed automatically. Cancel any time.</span></span><span class="font-semibold text-ink whitespace-nowrap">$39 a month</span></label>
         <label class="flex items-center gap-3 p-4 rounded-xl bg-white border border-slate-200 cursor-pointer has-[:checked]:border-navy-900"><input type="radio" name="pItem" value="care" class="accent-teal-600 w-4 h-4 shrink-0"><span class="grow"><span class="block font-semibold text-ink">Shop Care</span><span class="block text-sm text-slate-600">Monthly, billed automatically. Cancel any time.</span></span><span class="font-semibold text-ink whitespace-nowrap">$79 a month</span></label>
         <label class="flex items-center gap-3 p-4 rounded-xl bg-white border border-slate-200 cursor-pointer has-[:checked]:border-navy-900"><input type="radio" name="pItem" value="dom" class="accent-teal-600 w-4 h-4 shrink-0"><span class="grow"><span class="block font-semibold text-ink">Domain handling</span><span class="block text-sm text-slate-600">Registered and renewed in your name. Free on Shop Care.</span></span><span class="font-semibold text-ink whitespace-nowrap">$25 a year</span></label>
       </fieldset>
@@ -54,7 +55,7 @@
   </form>
   <dl class="grid sm:grid-cols-2 gap-x-10 gap-y-6 mt-14 pt-10 border-t border-slate-200">
     <div><dt class="font-semibold text-ink">When do I pay?</dt><dd class="text-sm text-slate-600 mt-1">Once your job is confirmed in writing, half starts the work and the rest is due the day your site goes live.</dd></div>
-    <div><dt class="font-semibold text-ink">Change your mind?</dt><dd class="text-sm text-slate-600 mt-1">Cancel before I show you the first version and I refund the deposit in full.</dd></div>
+    <div><dt class="font-semibold text-ink">Change your mind?</dt><dd class="text-sm text-slate-600 mt-1">Not happy with the first draft? Tell me in writing before you approve it, and I refund the deposit within 5 business days.</dd></div>
     <div><dt class="font-semibold text-ink">Rather pay in person?</dt><dd class="text-sm text-slate-600 mt-1">Cash, check or card in person all work. <a href="tel:+18548552155" class="font-semibold text-teal-600 underline underline-offset-4">Call or text (854) 855-2155</a> and you get a written receipt.</dd></div>
     <div><dt class="font-semibold text-ink">Stopping Shop Care?</dt><dd class="text-sm text-slate-600 mt-1">Text me and I cancel it before your next bill. Your site stays online.</dd></div>
   </dl>
@@ -76,6 +77,7 @@ const PAY={
   launchBalance:'',   // Shop Launch balance, $174 one time (regular price)
   introDeposit:'',    // Introductory special deposit, $125 one time
   introBalance:'',    // Introductory special balance, $124 one time
+  careLite:'',        // Shop Care Lite, $39 per month (recurring)
   care:'',            // Shop Care, $79 per month (recurring)
   domain:''           // Domain handling, $25 per year (recurring)
 };
@@ -89,6 +91,7 @@ const PAY={
     const item=$('input[name=pItem]:checked').value,name=sp?'Shop Launch (introductory special)':'Shop Launch';
     const r={dep:[name+' deposit','Package total',money(tot),'Left at launch',money(bal),money(dep),sp?'introDeposit':'launchDeposit'],
       bal:[name+' balance','Package total',money(tot),'Deposit already paid',money(dep),money(bal),sp?'introBalance':'launchBalance'],
+      lite:['Shop Care Lite','Price','$39 a month','Billed','Monthly, cancel any time','$39','careLite'],
       care:['Shop Care','Price','$79 a month','Billed','Monthly, cancel any time','$79','care'],
       dom:['Domain handling','Price','$25 a year','Billed','Yearly, free on Shop Care','$25','domain']}[item];
     $('#pFor').textContent=r[0];$('#pTotL').textContent=r[1];$('#pTot').textContent=r[2];$('#pLeftL').textContent=r[3];$('#pLeft').textContent=r[4];$('#pNow').textContent=r[5];

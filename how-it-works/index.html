@@ -79,12 +79,12 @@
         <li class="rv bg-white p-6 rounded-2xl border border-slate-200">
           <span class="inline-flex w-8 h-8 rounded-lg bg-navy-900 text-white font-bold text-sm items-center justify-center mb-4">2</span>
           <h3 class="font-sans font-semibold text-lg text-ink">Send your details online</h3>
-          <p class="text-sm text-slate-600 mt-2">Use the form, a text or an email. I confirm the job and the price in writing within a day.</p>
+          <p class="text-sm text-slate-600 mt-2">Use the form, a text or an email. I confirm the job and the price in writing within a day. Once your photos, prices and details are in, you get your launch date in writing.</p>
         </li>
         <li class="rv bg-white p-6 rounded-2xl border border-slate-200">
           <span class="inline-flex w-8 h-8 rounded-lg bg-navy-900 text-white font-bold text-sm items-center justify-center mb-4">3</span>
           <h3 class="font-sans font-semibold text-lg text-ink">Deposit, then I build</h3>
-          <p class="text-sm text-slate-600 mt-2">Half starts the work. Now that the job is confirmed, we can meet in person if it helps. Cancel before you see the first version and the deposit comes back in full.</p>
+          <p class="text-sm text-slate-600 mt-2">Half starts the work. Now that the job is confirmed, we can meet in person if it helps. Not happy with the first draft? Tell me before you approve it and the deposit comes back in full.</p>
         </li>
         <li class="rv bg-white p-6 rounded-2xl border border-slate-200">
           <span class="inline-flex w-8 h-8 rounded-lg bg-navy-900 text-white font-bold text-sm items-center justify-center mb-4">4</span>
@@ -212,8 +212,8 @@ if(form){
 /* cost estimator (Pricing page) */
 const cf=$('#calc');
 if(cf){
-  const calc=()=>{const care=cf.careOpt.value==='care',man=cf.domainOpt.value==='managed',t=249+(care?79*12:0)+(man&&!care?25:0);
-    $('#estCare').textContent=care?'$79 x 12':'Not added';
+  const calc=()=>{const lv=cf.careOpt.value,care=lv==='care',lite=lv==='lite',man=cf.domainOpt.value==='managed',t=249+(care?79*12:lite?39*12:0)+(man&&!care?25:0);
+    $('#estCare').textContent=care?'$79 x 12':lite?'$39 x 12 (Lite)':'Not added';
     $('#estDomain').textContent=man?(care?'Handled, free with Shop Care':'Handled, $25 a year'):'You cover its cost';
     $('#estTotal').textContent='$'+t.toLocaleString('en-US');
     $('#estNote').textContent=man?'Driftmark registers and renews your domain for you, in your name.':'Plus the cost of your own domain.'};
