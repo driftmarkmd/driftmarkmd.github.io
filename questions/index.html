@@ -74,6 +74,10 @@
           <p class="text-sm text-slate-600 px-5 pb-5 leading-relaxed max-w-[68ch]">$349 once to build and launch. For a limited time it is $249 as an introductory special. Shop Care is optional: Lite at $39 a month or full Shop Care at $79 a month. Setting up your domain is included, in your name. After the first year you renew it yourself, or Shop Care renews it for you.</p>
         </details>
         <details class="group bg-[#f6f6f9] border border-slate-200 rounded-xl">
+          <summary class="font-sans font-semibold text-ink cursor-pointer flex justify-between items-center gap-4 p-5">I already have a site on Wix or another builder. Can you work on it?<span class="text-teal-600 group-open:rotate-45 transition-transform text-2xl leading-none" aria-hidden="true">+</span></summary>
+          <p class="text-sm text-slate-600 px-5 pb-5 leading-relaxed max-w-[68ch]">Yes. Driftmark improves the site you already have on Wix, Squarespace, GoDaddy or a similar builder. You add Driftmark as a collaborator on your account, so you never share a password. Your site stays on your platform and your plan, and nothing is rebuilt or moved. It is $149 once, with the work list confirmed in writing before anything starts. After that, Shop Care Lite or Shop Care can keep it updated, and both are optional.</p>
+        </details>
+        <details class="group bg-[#f6f6f9] border border-slate-200 rounded-xl">
           <summary class="font-sans font-semibold text-ink cursor-pointer flex justify-between items-center gap-4 p-5">Do I have to pay monthly?<span class="text-teal-600 group-open:rotate-45 transition-transform text-2xl leading-none" aria-hidden="true">+</span></summary>
           <p class="text-sm text-slate-600 px-5 pb-5 leading-relaxed max-w-[68ch]">No. Shop Launch is one payment and your site stays online with no monthly fee. Shop Care is optional. Add or drop it any month.</p>
         </details>
@@ -237,6 +241,7 @@ if(form){
   const sa=$('#stepAsk');if(sa)sa.addEventListener('click',()=>setMode('ask'));
   /* what the visitor chose on another page */
   const sn=+Q.get('sample');if(sn>=1&&sn<=SAMPLES.length)fs.selectedIndex=sn;
+  if(Q.get('have'))fs.selectedIndex=fs.options.length-1;
   if(Q.get('biz'))$('#formBiz').value=Q.get('biz').slice(0,120);
   if(Q.get('town'))$('#formTown').value=Q.get('town').slice(0,120);
   if(PLAN[Q.get('plan')])plan=PLAN[Q.get('plan')].f.join('; ');

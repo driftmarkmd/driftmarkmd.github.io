@@ -269,6 +269,7 @@ if(form){
   const sa=$('#stepAsk');if(sa)sa.addEventListener('click',()=>setMode('ask'));
   /* what the visitor chose on another page */
   const sn=+Q.get('sample');if(sn>=1&&sn<=SAMPLES.length)fs.selectedIndex=sn;
+  if(Q.get('have'))fs.selectedIndex=fs.options.length-1;
   if(Q.get('biz'))$('#formBiz').value=Q.get('biz').slice(0,120);
   if(Q.get('town'))$('#formTown').value=Q.get('town').slice(0,120);
   if(PLAN[Q.get('plan')])plan=PLAN[Q.get('plan')].f.join('; ');

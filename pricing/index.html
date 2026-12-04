@@ -114,6 +114,16 @@
         <tbody><tr class="border-t border-slate-200 align-top"><th scope="row" class="py-2.5 pr-3 text-left font-semibold text-ink">To stay online</th><td class="py-2.5 pr-3 text-slate-600">A monthly fee for as long as the site is up</td><td class="py-2.5 text-ink">No monthly fee. Hosting is included</td></tr><tr class="border-t border-slate-200 align-top"><th scope="row" class="py-2.5 pr-3 text-left font-semibold text-ink">If you stop paying</th><td class="py-2.5 pr-3 text-slate-600">The site goes offline</td><td class="py-2.5 text-ink">Nothing to stop. Shop Launch is paid once</td></tr><tr class="border-t border-slate-200 align-top"><th scope="row" class="py-2.5 pr-3 text-left font-semibold text-ink">Who builds it</th><td class="py-2.5 pr-3 text-slate-600">Usually you, from a template</td><td class="py-2.5 text-ink">Built for you, with 3 rounds of revisions</td></tr><tr class="border-t border-slate-200 align-top"><th scope="row" class="py-2.5 pr-3 text-left font-semibold text-ink">If you leave</th><td class="py-2.5 pr-3 text-slate-600">The site often stays with their builder</td><td class="py-2.5 text-ink">You get the site files, and the domain is in your name</td></tr></tbody>
       </table>
     </div>
+    <div id="existing" class="rv mt-8 rounded-2xl border border-slate-200 bg-[#f6f6f9] p-7 sm:p-8 grid lg:grid-cols-12 gap-6 items-center">
+      <div class="lg:col-span-8">
+        <span class="inline-block px-3 py-1 bg-slate-200 text-slate-700 font-bold text-xs uppercase tracking-wider rounded-full mb-3">Already have a website?</span>
+        <h3 class="font-display font-bold text-2xl text-ink">Keep your site. Driftmark improves it.</h3>
+        <p class="text-sm text-slate-600 mt-2 leading-relaxed max-w-[70ch]">On Wix, Squarespace, GoDaddy or a similar builder? You add Driftmark as a collaborator on your account, so you never share a password. Your site stays on your platform and your plan. Nothing is rebuilt or moved.</p>
+        <p class="text-sm text-slate-600 mt-2 leading-relaxed max-w-[70ch]">Typical work: clearer services and prices, better photos and layout on phones, a quote form that reaches you, and your Google Business Profile linked up.</p>
+        <p class="text-xs text-slate-500 mt-3">$149 once for the refresh, with the work list confirmed in writing before anything starts. After that, Shop Care Lite ($39 a month) or Shop Care ($79 a month) can keep it updated. Both are optional.</p>
+      </div>
+      <div class="lg:col-span-4"><a href="../get-started/?have=1" class="w-full inline-flex items-center justify-center px-5 py-3.5 text-sm font-bold text-white bg-navy-900 hover:bg-navy-800 rounded-full transition-colors">Ask about your site</a></div>
+    </div>
     <p class="mt-8 text-sm text-slate-600 max-w-3xl rv"><strong class="text-ink">Not included:</strong> domain renewal after the first year (you renew it yourself, or Shop Care does it for you), revisions after the third round and changes after the first 30 days (quoted first, or covered by Shop Care), paid ads, logo design, photo shoots, and any promise about Google rankings.</p>
   </div>
 </section>
@@ -218,6 +228,7 @@ if(form){
   const sa=$('#stepAsk');if(sa)sa.addEventListener('click',()=>setMode('ask'));
   /* what the visitor chose on another page */
   const sn=+Q.get('sample');if(sn>=1&&sn<=SAMPLES.length)fs.selectedIndex=sn;
+  if(Q.get('have'))fs.selectedIndex=fs.options.length-1;
   if(Q.get('biz'))$('#formBiz').value=Q.get('biz').slice(0,120);
   if(Q.get('town'))$('#formTown').value=Q.get('town').slice(0,120);
   if(PLAN[Q.get('plan')])plan=PLAN[Q.get('plan')].f.join('; ');
