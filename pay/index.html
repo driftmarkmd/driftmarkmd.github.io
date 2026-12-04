@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pay online · Driftmark</title>
-<meta name="description" content="Pay your Driftmark deposit, balance or Shop Care online once your job is confirmed.">
+<meta name="description" content="Pay your Driftmark deposit, balance, Shop Refresh or Shop Care online once your job is confirmed.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://driftmarkmd.com/pay/">
 <meta name="theme-color" content="#ffffff">
@@ -33,6 +33,9 @@
       <fieldset class="space-y-3"><legend class="font-semibold text-slate-700 text-xs uppercase tracking-wider mb-3">Your site</legend>
         <label class="flex items-center gap-3 p-4 rounded-xl bg-white border border-slate-200 cursor-pointer has-[:checked]:border-navy-900"><input type="radio" name="pItem" value="dep" checked class="accent-teal-600 w-4 h-4 shrink-0"><span class="grow"><span class="block font-semibold text-ink">Deposit to start</span><span class="block text-sm text-slate-600">Half the package. Paid once you say go.</span></span><span class="font-semibold text-ink whitespace-nowrap" data-p="dep">$125</span></label>
         <label class="flex items-center gap-3 p-4 rounded-xl bg-white border border-slate-200 cursor-pointer has-[:checked]:border-navy-900"><input type="radio" name="pItem" value="bal" class="accent-teal-600 w-4 h-4 shrink-0"><span class="grow"><span class="block font-semibold text-ink">Balance at launch</span><span class="block text-sm text-slate-600">The other half, the day your site goes live.</span></span><span class="font-semibold text-ink whitespace-nowrap" data-p="bal">$124</span></label>
+      </fieldset>
+      <fieldset class="space-y-3"><legend class="font-semibold text-slate-700 text-xs uppercase tracking-wider mb-3">A site you already have</legend>
+        <label class="flex items-center gap-3 p-4 rounded-xl bg-white border border-slate-200 cursor-pointer has-[:checked]:border-navy-900"><input type="radio" name="pItem" value="ref" class="accent-teal-600 w-4 h-4 shrink-0"><span class="grow"><span class="block font-semibold text-ink">Shop Refresh</span><span class="block text-sm text-slate-600">One-time refresh of your existing site. Paid once the work list is agreed.</span></span><span class="font-semibold text-ink whitespace-nowrap">$149</span></label>
       </fieldset>
       <fieldset class="space-y-3"><legend class="font-semibold text-slate-700 text-xs uppercase tracking-wider mb-3">After launch</legend>
         <label class="flex items-center gap-3 p-4 rounded-xl bg-white border border-slate-200 cursor-pointer has-[:checked]:border-navy-900"><input type="radio" name="pItem" value="lite" class="accent-teal-600 w-4 h-4 shrink-0"><span class="grow"><span class="block font-semibold text-ink">Shop Care Lite</span><span class="block text-sm text-slate-600">Monthly, billed automatically. Cancel any time.</span></span><span class="font-semibold text-ink whitespace-nowrap">$39 a month</span></label>
@@ -78,6 +81,7 @@ const PAY={
   introBalance:'https://square.link/u/zUXeT3CY',    // Introductory special balance, $124 one time
   careLite:'https://square.link/u/o2zOR7OK',        // Shop Care Lite, $39 per month (recurring)
   care:'https://square.link/u/QuOlug6a',            // Shop Care, $79 per month (recurring)
+  refresh:'https://square.link/u/xQthx7Ka'          // Shop Refresh, $149 one time
 };
 (()=>{
   const $=s=>document.querySelector(s),money=n=>'$'+n,sp=SPECIAL.on;
@@ -89,6 +93,7 @@ const PAY={
     const item=$('input[name=pItem]:checked').value,name=sp?'Shop Launch (introductory special)':'Shop Launch';
     const r={dep:[name+' deposit','Package total',money(tot),'Left at launch',money(bal),money(dep),sp?'introDeposit':'launchDeposit'],
       bal:[name+' balance','Package total',money(tot),'Deposit already paid',money(dep),money(bal),sp?'introBalance':'launchBalance'],
+      ref:['Shop Refresh','Price','$149','Billed','One time','$149','refresh'],
       lite:['Shop Care Lite','Price','$39 a month','Billed','Monthly, cancel any time','$39','careLite'],
       care:['Shop Care','Price','$79 a month','Billed','Monthly, cancel any time','$79','care']}[item];
     $('#pFor').textContent=r[0];$('#pTotL').textContent=r[1];$('#pTot').textContent=r[2];$('#pLeftL').textContent=r[3];$('#pLeft').textContent=r[4];$('#pNow').textContent=r[5];
