@@ -44,7 +44,7 @@
         </div>
         <a href="../planner/" aria-current="true" class="py-2 hover:text-ink transition-colors">Site planner</a>
         <a href="../pricing/" class="py-2 hover:text-ink transition-colors">Pricing</a>
-        <a href="../questions/" class="py-2 hover:text-ink transition-colors">Questions</a>
+        <a href="../questions/" class="py-2 hover:text-ink transition-colors"><svg class="inline-block w-4 h-4 mr-1.5 align-[-0.15em]" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M6.2 6.3a1.9 1.9 0 113 1.5c-.7.5-1.2.9-1.2 1.7"/><path d="M8 11.6v.1"/></svg>Questions</a>
       </nav>
       <div class="flex items-center gap-3">
         <a href="tel:+18548552155" class="hidden lg:inline-flex items-center gap-1.5 text-sm font-semibold text-ink hover:text-teal-600 transition-colors">
@@ -57,7 +57,7 @@
   </div>
   <div id="menu" hidden class="md:hidden border-t border-slate-200 bg-white px-4 py-3 text-base font-medium text-ink max-h-[75vh] overflow-auto">
     <a href="../sample-sites/" class="block py-2.5">Sample sites</a><a href="../sample-sites/#sample-1" class="block py-2.5 pl-4 text-slate-600">Sample 1 · Mobile detailing</a><a href="../sample-sites/#sample-2" class="block py-2.5 pl-4 text-slate-600">Sample 2 · Shop that ships</a><a href="../sample-sites/#sample-3" class="block py-2.5 pl-4 text-slate-600">Sample 3 · Studio or professional</a><a href="../sample-sites/#sample-4" class="block py-2.5 pl-4 text-slate-600">Sample 4 · Auto repair</a>
-    <a href="../planner/" class="block py-2.5">Site planner</a><a href="../pricing/" class="block py-2.5">Pricing</a><a href="../questions/" class="block py-2.5">Questions</a>
+    <a href="../planner/" class="block py-2.5">Site planner</a><a href="../pricing/" class="block py-2.5">Pricing</a><a href="../questions/" class="block py-2.5"><svg class="inline-block w-4 h-4 mr-1.5 align-[-0.15em]" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M6.2 6.3a1.9 1.9 0 113 1.5c-.7.5-1.2.9-1.2 1.7"/><path d="M8 11.6v.1"/></svg>Questions</a>
     <a href="../pay/" class="block py-2.5">Pay online</a>
     <a href="../get-started/" class="block py-2.5 text-teal-600 font-bold">Get started</a>
   </div>
@@ -111,7 +111,7 @@
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 text-sm">
       <div class="lg:col-span-2"><span class="font-display font-semibold text-4xl sm:text-5xl text-white tracking-tight">Driftmark</span><p class="mt-3 max-w-sm">Websites for small businesses. Serving DC, Maryland and Virginia. Based in Indian Head, MD.</p></div>
-      <div><h3 class="font-sans font-semibold text-white mb-3">Pages</h3><ul class="space-y-2"><li><a href="../sample-sites/" class="hover:text-white">The Best 4</a></li><li><a href="../planner/" class="hover:text-white">Site planner</a></li><li><a href="../pricing/" class="hover:text-white">Pricing</a></li><li><a href="../questions/" class="hover:text-white">Questions</a></li><li><a href="../auto-shops/" class="hover:text-white">For auto shops</a></li><li><a href="../pay/" class="hover:text-white">Pay online</a></li><li><a href="../terms/" class="hover:text-white">Terms and privacy</a></li></ul></div>
+      <div><h3 class="font-sans font-semibold text-white mb-3">Pages</h3><ul class="space-y-2"><li><a href="../sample-sites/" class="hover:text-white">The Best 4</a></li><li><a href="../planner/" class="hover:text-white">Site planner</a></li><li><a href="../pricing/" class="hover:text-white">Pricing</a></li><li><a href="../questions/" class="hover:text-white"><svg class="inline-block w-4 h-4 mr-1.5 align-[-0.15em]" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M6.2 6.3a1.9 1.9 0 113 1.5c-.7.5-1.2.9-1.2 1.7"/><path d="M8 11.6v.1"/></svg>Questions</a></li><li><a href="../auto-shops/" class="hover:text-white">For auto shops</a></li><li><a href="../pay/" class="hover:text-white">Pay online</a></li><li><a href="../terms/" class="hover:text-white">Terms and privacy</a></li></ul></div>
       <div><h3 class="font-sans font-semibold text-white mb-3">Reach Driftmark</h3><ul class="space-y-2"><li><a href="tel:+18548552155" class="text-teal-400 hover:text-teal-300">Call (854) 855-2155</a></li><li><a href="mailto:driftmarkmd@gmail.com" class="hover:text-white">driftmarkmd@gmail.com</a></li></ul></div>
     </div>
     <p class="text-xs mt-10 pt-6 border-t border-slate-700">&copy; <span id="yr">2026</span> Driftmark. The four samples show made-up businesses with stock photos.</p>
@@ -219,7 +219,7 @@ if(form){
     const v=id=>$('#'+id).value.trim(),c=v('formContact');
     if(!/@|\d{7}/.test(c.replace(/[\s().-]/g,''))){err.textContent='Add an email or phone number so Driftmark can reply.';err.hidden=false;$('#formContact').focus();return}
     err.hidden=true;btn.disabled=true;btn.textContent='Sending...';
-    const d=new URLSearchParams({mode,sample:(mode!=='ask'||fs.selectedIndex)?fs.value:'',biz:v('formBiz'),name:v('formName'),town:v('formTown'),contact:c,notes:v('formNotes'),plan,site:v('formSite')});
+    const d=new URLSearchParams({mode,sample:(mode!=='ask'||fs.selectedIndex)?fs.value:'',biz:v('formBiz'),name:v('formName'),town:v('formTown'),contact:c,notes:v('formNotes'),plan});
     fetch(FORM_URL,{method:'POST',body:d}).then(r=>r.json()).then(r=>{if(!r.ok)throw 0;
       form.hidden=true;const ok=$('#formDone');ok.hidden=false;ok.focus()})
     .catch(()=>{btn.disabled=false;btn.textContent='Send';
