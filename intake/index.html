@@ -128,14 +128,13 @@ form>.sec:first-child{border-top:0;padding-top:0}
       <p class="err" role="alert" hidden></p>
       <div class="send" style="grid-template-columns:1fr"><button class="btn" value="mail">Send by email</button></div>
     </form>
-  <p class="lede" style="font-size:15px">Questions? Text <a href="sms:+18548552155">(854) 855-2155</a> or email <a href="mailto:driftmarkmd@gmail.com">driftmarkmd@gmail.com</a>.</p>
+  <p class="lede" style="font-size:15px">Questions? Email <a href="mailto:driftmarkmd@gmail.com">driftmarkmd@gmail.com</a> or call <a href="tel:+18548552155">(854) 855-2155</a>.</p>
 </div>
 <script>
-const TEL='+18548552155', EMAIL='driftmarkmd@gmail.com';
+const EMAIL='driftmarkmd@gmail.com';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-function send(subject,body,mail){
-  location.href=mail?`mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
-    :`sms:${TEL}${/iPhone|iPad|Mac/.test(navigator.userAgent)?'&':'?'}body=${encodeURIComponent(body)}`;
+function send(subject,body){
+  location.href=`mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 /* forms 1 and 3: every named field becomes a "Label: answer" line */
 $$('form[data-subject]').forEach(f=>f.addEventListener('submit',e=>{
@@ -146,7 +145,7 @@ $$('form[data-subject]').forEach(f=>f.addEventListener('submit',e=>{
   const d=new FormData(f), seen={}, lines=[];
   for(const [k,v] of d){if(!String(v).trim())continue;if(seen[k]!==undefined)lines[seen[k]]+=', '+v;else{seen[k]=lines.length;lines.push(k+': '+v)}}
   const body=['Hi Driftmark. '+f.dataset.hello,...lines].join('\n');
-  send(f.dataset.subject+': '+(d.get('Business')||''),body,'mailonly' in f.dataset||(e.submitter&&e.submitter.value==='mail'));
+  send(f.dataset.subject+': '+(d.get('Business')||''),body);
 }));
 </script>
 </body>
