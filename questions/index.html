@@ -147,7 +147,7 @@
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 text-sm">
       <div class="lg:col-span-2"><span class="font-display font-semibold text-4xl sm:text-5xl text-white tracking-tight">Driftmark</span><p class="mt-3 max-w-sm">Websites for small businesses. Serving DC, Maryland and Virginia. Based in Indian Head, MD.</p></div>
-      <div><h3 class="font-sans font-semibold text-white mb-3">Pages</h3><ul class="space-y-2"><li><a href="../sample-sites/" class="hover:text-white">The Best 4</a></li><li><a href="../planner/" class="hover:text-white">Site planner</a></li><li><a href="../pricing/" class="hover:text-white">Pricing</a></li><li><a href="../questions/" class="hover:text-white">Questions</a></li><li><a href="../pay/" class="hover:text-white">Pay online</a></li><li><a href="../terms/" class="hover:text-white">Terms and privacy</a></li></ul></div>
+      <div><h3 class="font-sans font-semibold text-white mb-3">Pages</h3><ul class="space-y-2"><li><a href="../sample-sites/" class="hover:text-white">The Best 4</a></li><li><a href="../planner/" class="hover:text-white">Site planner</a></li><li><a href="../pricing/" class="hover:text-white">Pricing</a></li><li><a href="../questions/" class="hover:text-white">Questions</a></li><li><a href="../auto-shops/" class="hover:text-white">For auto shops</a></li><li><a href="../pay/" class="hover:text-white">Pay online</a></li><li><a href="../terms/" class="hover:text-white">Terms and privacy</a></li></ul></div>
       <div><h3 class="font-sans font-semibold text-white mb-3">Reach Driftmark</h3><ul class="space-y-2"><li><a href="tel:+18548552155" class="text-teal-400 hover:text-teal-300">Call (854) 855-2155</a></li><li><a href="mailto:driftmarkmd@gmail.com" class="hover:text-white">driftmarkmd@gmail.com</a></li></ul></div>
     </div>
     <p class="text-xs mt-10 pt-6 border-t border-slate-700">&copy; <span id="yr">2026</span> Driftmark. The four samples show made-up businesses with stock photos.</p>
@@ -267,6 +267,11 @@ if(form){
 const sb=$('#steps');
 if(sb){const show=n=>{$$('[data-step]',sb).forEach(b=>b.setAttribute('aria-pressed',b.dataset.step===n));$$('[data-panel]',sb).forEach(p=>p.classList.toggle('on',p.dataset.panel===n))};
   sb.addEventListener('click',e=>{const b=e.target.closest('[data-step]');if(b)show(b.dataset.step)})}
+
+/* auto shops page: repair shop or mobile detailer */
+const sh=$('#shops');
+if(sh)sh.addEventListener('click',e=>{const b=e.target.closest('[data-shop]');if(!b)return;
+  $$('[data-shop]',sh).forEach(x=>x.setAttribute('aria-pressed',x===b));$$('[data-shopview]',sh).forEach(v=>v.classList.toggle('on',v.dataset.shopview===b.dataset.shop))});
 
 /* cost estimator (Pricing page) */
 const cf=$('#calc');
