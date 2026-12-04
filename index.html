@@ -68,6 +68,7 @@
       <div class="flex items-center gap-3">
         <a href="tel:+18548552155" class="hidden lg:inline-flex items-center gap-1.5 text-sm font-semibold text-ink hover:text-teal-600 transition-colors">
           <svg class="w-4 h-4 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>(854) 855-2155</a>
+        <a href="pay/" class="inline-flex items-center justify-center px-4 py-2.5 text-sm font-semibold text-ink border border-slate-300 hover:border-navy-900 rounded-full transition-colors">Pay</a>
         <a href="get-started/" class="hidden sm:inline-flex items-center justify-center px-4 py-2.5 text-sm font-semibold text-white bg-navy-900 hover:bg-navy-800 rounded-full shadow-sm transition-all">Get started · $249</a>
         <button type="button" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu" class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-full border border-slate-300 text-ink"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       </div>
@@ -250,6 +251,7 @@ if(form){
     $('#formTitle').textContent=m==='ask'?'Send an inquiry':'Send your project details';
     $('#notesLabel').textContent=m==='ask'?'Your question':'What do you need? (optional)'};
   $$('button[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+  const sa=$('#stepAsk');if(sa)sa.addEventListener('click',()=>setMode('ask'));
   /* what the visitor chose on another page */
   const sn=+Q.get('sample');if(sn>=1&&sn<=SAMPLES.length)fs.selectedIndex=sn;
   if(Q.get('biz'))$('#formBiz').value=Q.get('biz').slice(0,120);
