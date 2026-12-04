@@ -70,7 +70,7 @@
     <div class="mt-8 space-y-3">
         <details class="group bg-[#f6f6f9] border border-slate-200 rounded-xl" open>
           <summary class="font-sans font-semibold text-ink cursor-pointer flex justify-between items-center gap-4 p-5">How much does it cost?<span class="text-teal-600 group-open:rotate-45 transition-transform text-2xl leading-none" aria-hidden="true">+</span></summary>
-          <p class="text-sm text-slate-600 px-5 pb-5 leading-relaxed max-w-[68ch]">$349 once to build and launch. For a limited time it is $249 as an introductory special. Shop Care is optional: Lite at $39 a month or full Shop Care at $79 a month. Your domain is separate: you cover its cost, or I handle it for a flat $25 a year, free with Shop Care.</p>
+          <p class="text-sm text-slate-600 px-5 pb-5 leading-relaxed max-w-[68ch]">$349 once to build and launch. For a limited time it is $249 as an introductory special. Shop Care is optional: Lite at $39 a month or full Shop Care at $79 a month. Setting up your domain is included, in your name. After the first year you renew it yourself, or Shop Care renews it for you.</p>
         </details>
         <details class="group bg-[#f6f6f9] border border-slate-200 rounded-xl">
           <summary class="font-sans font-semibold text-ink cursor-pointer flex justify-between items-center gap-4 p-5">Do I have to pay monthly?<span class="text-teal-600 group-open:rotate-45 transition-transform text-2xl leading-none" aria-hidden="true">+</span></summary>
@@ -78,7 +78,7 @@
         </details>
         <details class="group bg-[#f6f6f9] border border-slate-200 rounded-xl">
           <summary class="font-sans font-semibold text-ink cursor-pointer flex justify-between items-center gap-4 p-5">What happens if I stop Shop Care?<span class="text-teal-600 group-open:rotate-45 transition-transform text-2xl leading-none" aria-hidden="true">+</span></summary>
-          <p class="text-sm text-slate-600 px-5 pb-5 leading-relaxed max-w-[68ch]">Your site stays online and stays yours. Hosting is included with no monthly fee. The only yearly cost is your domain renewal, which you pay directly, or Driftmark handles it for $25 a year.</p>
+          <p class="text-sm text-slate-600 px-5 pb-5 leading-relaxed max-w-[68ch]">Your site stays online and stays yours. Hosting is included with no monthly fee. Your domain is in your name, so after the first year you renew it yourself with the registrar. Driftmark does not bill you for it.</p>
         </details>
         <details class="group bg-[#f6f6f9] border border-slate-200 rounded-xl">
           <summary class="font-sans font-semibold text-ink cursor-pointer flex justify-between items-center gap-4 p-5">What happens after the first 30 days?<span class="text-teal-600 group-open:rotate-45 transition-transform text-2xl leading-none" aria-hidden="true">+</span></summary>
@@ -118,7 +118,7 @@
         </details>
         <details class="group bg-[#f6f6f9] border border-slate-200 rounded-xl">
           <summary class="font-sans font-semibold text-ink cursor-pointer flex justify-between items-center gap-4 p-5">Where is my site hosted, and who pays for it?<span class="text-teal-600 group-open:rotate-45 transition-transform text-2xl leading-none" aria-hidden="true">+</span></summary>
-          <p class="text-sm text-slate-600 px-5 pb-5 leading-relaxed max-w-[68ch]">Driftmark hosts it, and hosting is included in Shop Launch. There is no hosting bill and no monthly fee to stay online. The only yearly cost is your domain renewal.</p>
+          <p class="text-sm text-slate-600 px-5 pb-5 leading-relaxed max-w-[68ch]">Driftmark hosts it, and hosting is included in Shop Launch. There is no hosting bill and no monthly fee to stay online. Setting up your domain is included too. After the first year you renew the domain yourself, unless you are on Shop Care.</p>
         </details>
         <details class="group bg-[#f6f6f9] border border-slate-200 rounded-xl">
           <summary class="font-sans font-semibold text-ink cursor-pointer flex justify-between items-center gap-4 p-5">Can I move my site somewhere else?<span class="text-teal-600 group-open:rotate-45 transition-transform text-2xl leading-none" aria-hidden="true">+</span></summary>
@@ -276,11 +276,9 @@ if(sh)sh.addEventListener('click',e=>{const b=e.target.closest('[data-shop]');if
 /* cost estimator (Pricing page) */
 const cf=$('#calc');
 if(cf){
-  const calc=()=>{const lv=cf.careOpt.value,care=lv==='care',lite=lv==='lite',man=cf.domainOpt.value==='managed',t=249+(care?79*12:lite?39*12:0)+(man&&!care?25:0);
+  const calc=()=>{const lv=cf.careOpt.value,care=lv==='care',lite=lv==='lite',t=249+(care?79*12:lite?39*12:0);
     $('#estCare').textContent=care?'$79 x 12':lite?'$39 x 12 (Lite)':'Not added';
-    $('#estDomain').textContent=man?(care?'Handled, free with Shop Care':'Handled, $25 a year'):'You cover its cost';
-    $('#estTotal').textContent='$'+t.toLocaleString('en-US');
-    $('#estNote').textContent=man?'Driftmark registers and renews your domain for you, in your name.':'Plus the cost of your own domain.'};
+    $('#estTotal').textContent='$'+t.toLocaleString('en-US');};
   cf.addEventListener('change',calc);
 }
 })();

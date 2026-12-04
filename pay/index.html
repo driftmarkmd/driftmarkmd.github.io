@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pay online · Driftmark</title>
-<meta name="description" content="Pay your Driftmark deposit, balance, Shop Care or domain handling online once your job is confirmed.">
+<meta name="description" content="Pay your Driftmark deposit, balance or Shop Care online once your job is confirmed.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://driftmarkmd.com/pay/">
 <meta name="theme-color" content="#ffffff">
@@ -26,8 +26,8 @@
 </header>
 <main id="main" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
   <h1 class="font-display font-semibold text-4xl sm:text-5xl text-ink">Pay online</h1>
-  <p class="text-slate-600 mt-4 text-base sm:text-lg leading-relaxed max-w-2xl">For businesses whose job is confirmed. Pick what you are paying for. Card payments are taken on Stripe's secure checkout page, never on this site, and Stripe emails you a receipt.</p>
-  <p id="paidNote" role="status" hidden class="mt-6 p-4 rounded-xl bg-[#f6f6f9] border border-slate-200 text-sm"><b>Payment received. Thank you.</b> Stripe has emailed your receipt. You get an email within a day about next steps.</p>
+  <p class="text-slate-600 mt-4 text-base sm:text-lg leading-relaxed max-w-2xl">For businesses whose job is confirmed. Pick what you are paying for. Card payments are taken on Square's secure checkout page, never on this site, and Square emails you a receipt.</p>
+  <p id="paidNote" role="status" hidden class="mt-6 p-4 rounded-xl bg-[#f6f6f9] border border-slate-200 text-sm"><b>Payment received. Thank you.</b> Square sends your receipt by email. You get an email within a day about next steps.</p>
   <form id="payBox" onsubmit="return false" class="grid lg:grid-cols-5 gap-8 mt-10 items-start">
     <div class="lg:col-span-3 space-y-6">
       <fieldset class="space-y-3"><legend class="font-semibold text-slate-700 text-xs uppercase tracking-wider mb-3">Your site</legend>
@@ -37,7 +37,6 @@
       <fieldset class="space-y-3"><legend class="font-semibold text-slate-700 text-xs uppercase tracking-wider mb-3">After launch</legend>
         <label class="flex items-center gap-3 p-4 rounded-xl bg-white border border-slate-200 cursor-pointer has-[:checked]:border-navy-900"><input type="radio" name="pItem" value="lite" class="accent-teal-600 w-4 h-4 shrink-0"><span class="grow"><span class="block font-semibold text-ink">Shop Care Lite</span><span class="block text-sm text-slate-600">Monthly, billed automatically. Cancel any time.</span></span><span class="font-semibold text-ink whitespace-nowrap">$39 a month</span></label>
         <label class="flex items-center gap-3 p-4 rounded-xl bg-white border border-slate-200 cursor-pointer has-[:checked]:border-navy-900"><input type="radio" name="pItem" value="care" class="accent-teal-600 w-4 h-4 shrink-0"><span class="grow"><span class="block font-semibold text-ink">Shop Care</span><span class="block text-sm text-slate-600">Monthly, billed automatically. Cancel any time.</span></span><span class="font-semibold text-ink whitespace-nowrap">$79 a month</span></label>
-        <label class="flex items-center gap-3 p-4 rounded-xl bg-white border border-slate-200 cursor-pointer has-[:checked]:border-navy-900"><input type="radio" name="pItem" value="dom" class="accent-teal-600 w-4 h-4 shrink-0"><span class="grow"><span class="block font-semibold text-ink">Domain handling</span><span class="block text-sm text-slate-600">Registered and renewed in your name. Free on Shop Care.</span></span><span class="font-semibold text-ink whitespace-nowrap">$25 a year</span></label>
       </fieldset>
     </div>
     <div class="lg:col-span-2 bg-navy-900 text-white rounded-[22px] p-6 sm:p-7 lg:sticky lg:top-28" aria-live="polite">
@@ -49,8 +48,8 @@
         <div class="flex justify-between items-baseline gap-4 border-t border-slate-600 pt-3 mt-3 text-white"><dt class="font-semibold">Due now</dt><dd id="pNow" class="font-display font-bold text-3xl">$125</dd></div>
       </dl>
       <a id="pGo" href="mailto:driftmarkmd@gmail.com" class="mt-5 w-full inline-flex items-center justify-center px-5 h-14 text-base font-bold text-ink bg-white hover:bg-slate-100 rounded-full transition-colors">Email to pay</a>
-      <p id="pNote" class="text-xs text-slate-300 mt-3">Card, Apple Pay or Google Pay on Stripe's checkout page.</p>
-      <p class="text-xs text-slate-300 mt-3 pt-3 border-t border-slate-600">Payments are handled by Stripe. Driftmark never sees or stores your card number. Paying means you agree to the <a href="../terms/" class="underline underline-offset-2 text-white">terms</a>.</p>
+      <p id="pNote" class="text-xs text-slate-300 mt-3">Card payments on Square's secure checkout page.</p>
+      <p class="text-xs text-slate-300 mt-3 pt-3 border-t border-slate-600">Payments are handled by Square. Driftmark never sees or stores your card number. Paying means you agree to the <a href="../terms/" class="underline underline-offset-2 text-white">terms</a>.</p>
     </div>
   </form>
   <dl class="grid sm:grid-cols-2 gap-x-10 gap-y-6 mt-14 pt-10 border-t border-slate-200">
@@ -67,19 +66,18 @@
   </div>
 </footer>
 <script>
-/* PAY: paste each Stripe Payment Link (https://buy.stripe.com/...) between the quotes.
+/* PAY: paste each Square payment link (https://square.link/u/...) between the quotes.
    An empty link falls back to "Email to pay", so nothing breaks before the links exist.
-   In Stripe, set each link's "After payment" redirect to https://driftmarkmd.com/pay/?paid=1
+   In Square, set each link's redirect after checkout to https://driftmarkmd.com/pay/?paid=1
    SPECIAL mirrors the hub: when off, the regular $349 price and links are used. */
 const SPECIAL={on:true,price:249,regular:349};
 const PAY={
   launchDeposit:'',   // Shop Launch deposit, $175 one time (regular price)
   launchBalance:'',   // Shop Launch balance, $174 one time (regular price)
-  introDeposit:'',    // Introductory special deposit, $125 one time
-  introBalance:'',    // Introductory special balance, $124 one time
-  careLite:'',        // Shop Care Lite, $39 per month (recurring)
-  care:'',            // Shop Care, $79 per month (recurring)
-  domain:''           // Domain handling, $25 per year (recurring)
+  introDeposit:'https://square.link/u/xgybvzWn',    // Introductory special deposit, $125 one time
+  introBalance:'https://square.link/u/zUXeT3CY',    // Introductory special balance, $124 one time
+  careLite:'https://square.link/u/o2zOR7OK',        // Shop Care Lite, $39 per month (recurring)
+  care:'https://square.link/u/QuOlug6a',            // Shop Care, $79 per month (recurring)
 };
 (()=>{
   const $=s=>document.querySelector(s),money=n=>'$'+n,sp=SPECIAL.on;
@@ -92,11 +90,10 @@ const PAY={
     const r={dep:[name+' deposit','Package total',money(tot),'Left at launch',money(bal),money(dep),sp?'introDeposit':'launchDeposit'],
       bal:[name+' balance','Package total',money(tot),'Deposit already paid',money(dep),money(bal),sp?'introBalance':'launchBalance'],
       lite:['Shop Care Lite','Price','$39 a month','Billed','Monthly, cancel any time','$39','careLite'],
-      care:['Shop Care','Price','$79 a month','Billed','Monthly, cancel any time','$79','care'],
-      dom:['Domain handling','Price','$25 a year','Billed','Yearly, free on Shop Care','$25','domain']}[item];
+      care:['Shop Care','Price','$79 a month','Billed','Monthly, cancel any time','$79','care']}[item];
     $('#pFor').textContent=r[0];$('#pTotL').textContent=r[1];$('#pTot').textContent=r[2];$('#pLeftL').textContent=r[3];$('#pLeft').textContent=r[4];$('#pNow').textContent=r[5];
     const url=PAY[r[6]],go=$('#pGo');
-    if(url){go.href=url;go.textContent='Pay '+r[5]+' securely';$('#pNote').textContent="Opens Stripe's checkout page. Card, Apple Pay or Google Pay."}
+    if(url){go.href=url;go.textContent='Pay '+r[5]+' securely';$('#pNote').textContent="Opens Square's secure checkout page."}
     else{go.href='mailto:driftmarkmd@gmail.com?subject='+encodeURIComponent('Payment: '+r[0])+'&body='+encodeURIComponent('Hi Driftmark, I want to pay for: '+r[0]+' ('+r[5]+').');go.textContent='Email to pay '+r[5];$('#pNote').textContent='Online checkout is being set up. Email me and I send you a secure payment link.'}
   }
   $('#payBox').addEventListener('change',draw);draw();
