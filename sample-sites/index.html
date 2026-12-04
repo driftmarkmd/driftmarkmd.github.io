@@ -144,7 +144,8 @@
           <p class="px-7 py-3 text-xs text-slate-500 bg-white border-t border-slate-100">Shown as Hilltop Auto Repair, a made-up business with stock photos and reviews.</p>
         </article>
     </div>
-    <p class="mt-10 text-sm text-slate-600 rv"><strong class="text-ink">Don't see your kind of business?</strong> Any of the four can be reshaped for salons, barbers, contractors, restaurants, landscapers and shops that sell online. <a href="../planner/" class="font-bold text-teal-600 underline underline-offset-4">Plan yours below</a>.</p>
+    <p class="mt-10 text-sm text-slate-600 rv"><strong class="text-ink">None of the four fit?</strong> <a href="../get-started/?custom=1" class="font-bold text-teal-600 underline underline-offset-4">Ask for a custom site</a> and describe what you want. Custom sites start at the Shop Launch price, and you get the price in writing before any work starts.</p>
+    <p class="mt-3 text-sm text-slate-600 rv"><strong class="text-ink">Don't see your kind of business?</strong> Any of the four can be reshaped for salons, barbers, contractors, restaurants, landscapers and shops that sell online. <a href="../planner/" class="font-bold text-teal-600 underline underline-offset-4">Plan yours below</a>.</p>
   </div>
 </section>
 <dialog id="prev" aria-labelledby="ptitle" class="w-[min(1100px,94vw)] max-w-none h-[90vh] p-0 rounded-2xl overflow-hidden bg-white shadow-2xl">
@@ -264,12 +265,16 @@ if(form){
   const fs=$('#formSample');let mode='start',plan='';
   const setMode=m=>{mode=m;$$('button[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));
     $('#formTitle').textContent=m==='ask'?'Send an inquiry':'Send your project details';
-    $('#notesLabel').textContent=m==='ask'?'Your question':'What do you need? (optional)'};
+    notes()};
+  const CUSTOM='Custom: none of the samples fit',notes=()=>{const c=fs.value===CUSTOM&&mode!=='ask';$('#notesLabel').textContent=mode==='ask'?'Your question':c?'Describe the site you want':'What do you need? (optional)';
+    $('#customNote').hidden=!c;$('#formNotes').placeholder=c?'What the business does, the pages you want, and any sites you like the look of.':''};
+  fs.addEventListener('change',notes);
   $$('button[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
   const sa=$('#stepAsk');if(sa)sa.addEventListener('click',()=>setMode('ask'));
   /* what the visitor chose on another page */
   const sn=+Q.get('sample');if(sn>=1&&sn<=SAMPLES.length)fs.selectedIndex=sn;
   if(Q.get('have'))fs.selectedIndex=fs.options.length-1;
+  if(Q.get('custom')){fs.value=CUSTOM;notes()}
   if(Q.get('biz'))$('#formBiz').value=Q.get('biz').slice(0,120);
   if(Q.get('town'))$('#formTown').value=Q.get('town').slice(0,120);
   if(PLAN[Q.get('plan')])plan=PLAN[Q.get('plan')].f.join('; ');
