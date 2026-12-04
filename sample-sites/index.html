@@ -279,7 +279,7 @@ if(form){
     const body=encodeURIComponent(L.join('\n'));
     location.href='mailto:'+MAIL+'?subject='+encodeURIComponent('Website '+(mode==='ask'?'inquiry':'request')+(v('formBiz')?': '+v('formBiz'):''))+'&body='+body};
   /* FORM_URL set: send from the page through the Google script on the Driftmark Gmail, and say so. Empty: open the visitor's email app. */
-  const FORM_URL='',btn=$('button[type=submit]',form),err=$('#formErr');
+  const FORM_URL='https://script.google.com/macros/s/AKfycbwP9mNXF740G6YkJsNa5djawkEkFIQcuSoAf1CRzaBKFWDU4wcm9bBK8O6gcI_ZivEU/exec',btn=$('button[type=submit]',form),err=$('#formErr');
   if(FORM_URL){$('#contactRow').hidden=false;btn.textContent='Send';
     $('#formNote').textContent="Goes straight to Driftmark's inbox. You get a reply within a day.";}
   const post=()=>{
@@ -290,7 +290,8 @@ if(form){
     fetch(FORM_URL,{method:'POST',body:d}).then(r=>r.json()).then(r=>{if(!r.ok)throw 0;
       form.hidden=true;const ok=$('#formDone');ok.hidden=false;ok.focus()})
     .catch(()=>{btn.disabled=false;btn.textContent='Send';
-      err.innerHTML='That did not send. Try again, or email <a class="font-semibold underline" href="mailto:'+MAIL+'">'+MAIL+'</a> or call (854) 855-2155.';err.hidden=false})};
+      err.innerHTML='That did not send. Try again, <button type="button" id="formMail" class="font-semibold underline">send it from your email app</button>, or call (854) 855-2155.';err.hidden=false;
+      $('#formMail').addEventListener('click',()=>send('email'))})};
   form.addEventListener('submit',e=>{e.preventDefault();FORM_URL?post():send('email')});
 }
 
