@@ -171,7 +171,7 @@ summary::after{content:"+";font:400 24px/1 var(--display);color:var(--acc)}detai
 <header class="nav" id="nav">
   <div class="nav-in">
     <a class="logo" href="#top"><span class="lg">Grinder&rsquo;s</span><span class="lg2">Seafood · Indian Head</span></a>
-    <nav id="menu" aria-label="Sections"><a href="#table">Plan a crab night</a><a href="#menu">Menu</a><a href="#how">How it’s done</a><a href="#days">Hours</a></nav>
+    <nav id="menu" aria-label="Sections"><a href="#table">Plan a crab night</a><a href="#food">Menu</a><a href="#how">How it’s done</a><a href="#days">Hours</a></nav>
     <a class="nav-call" href="tel:+13017437344"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" width="18" height="18"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>Call ahead</span></a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
   </div>
@@ -216,7 +216,7 @@ summary::after{content:"+";font:400 24px/1 var(--display);color:var(--acc)}detai
   </div>
 </section>
 
-<section class="menu" id="menu">
+<section class="menu" id="food">
   <div class="w mn-in">
     <div class="mn-h">
       <h2 class="rv">What&rsquo;s on the table</h2>
@@ -306,7 +306,7 @@ try{var o={};new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekda
 var dow=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(o.weekday),mins=(+o.hour%24)*60+(+o.minute),row=$('.hours tr[data-d="'+dow+'"]');
 if(row){row.classList.add('today');var v=row.lastElementChild.textContent,msg,open=false,mm=v.match(/(\d+)(?::(\d+))?\s*(AM|PM)\s*to\s*(\d+)(?::(\d+))?\s*(AM|PM)/);
  function t(h,mi,ap){h=+h%12+(ap==='PM'?12:0);return h*60+(+mi||0)}
- if(v==='Closed')msg='Closed today';else if(mm){var a=t(mm[1],mm[2],mm[3]),b=t(mm[4],mm[5],mm[6]);open=mins>=a&&mins<b;msg=open?'Open now until '+mm[4]+(mm[5]?':'+mm[5]:'')+' '+mm[6]:(mins<a?'Opens today at '+mm[1]+(mm[2]?':'+mm[2]:'')+' '+mm[3]:'Closed for the day')}else msg='Today: '+v;
+ if(v==='Closed')msg='Closed today';else if(mm){var a=t(mm[1],mm[2],mm[3]),b=t(mm[4],mm[5],mm[6]);if(b<=a)b+=1440;open=mins>=a&&mins<b;msg=open?'Open now until '+mm[4]+(mm[5]?':'+mm[5]:'')+' '+mm[6]:(mins<a?'Opens today at '+mm[1]+(mm[2]?':'+mm[2]:'')+' '+mm[3]:'Closed for the day')}else msg='Today: '+v;
  $$('[data-status]').forEach(function(s){s.textContent=msg;s.closest('.status')&&s.closest('.status').classList.toggle('open',open)})}}catch(e){}
 /* lightbox */
 var lb=$('#lb');D.addEventListener('click',function(e){var b=e.target.closest('.gi');if(!b||!lb.showModal)return;var i=$('img',b);$('img',lb).src=i.currentSrc||i.src;$('img',lb).alt=i.alt;$('.lb-cap span',lb).textContent=(b.dataset.cap||i.alt)+' (sample photo)';lb.showModal()});
